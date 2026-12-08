@@ -1,0 +1,22 @@
+-- UNTESTED until TAP login (anonymous ESA TAP returned HTTP 429 on 2026-12-02).
+-- Columns confirmed against docs/schema/{dr3_neighbourhood,gaia_source}.md.
+-- Upload: tap_upload.ids with one column dr3_source_id (from data_inputs/tmts_dsct_hads_dr3.csv).
+-- Run:  dr4kit.tap.query_with_ids(ids, open(this).read(), column="dr3_source_id")
+-- Keeps every neighbourhood candidate; reduce with dr4kit.xmatch.best_match (prefers probable_match,
+-- then smallest angular_distance) and check magnitude_difference.
+-- Corrected parallax = parallax - tentative_parallax_bias  (ESA: "note the minus sign!").
+SELECT u.dr3_source_id, n.source_id, n.angular_distance, n.magnitude_difference,
+       n.proper_motion_propagation, n.probable_match,
+       g.ra, g.dec, g.ref_epoch, g.l, g.b, g.ecl_lat,
+       g.parallax, g.parallax_error, g.parallax_over_error, g.tentative_parallax_bias,
+       g.pmra, g.pmra_error, g.pmdec, g.pmdec_error,
+       g.pseudocolour, g.pseudocolour_error, g.nu_eff_used_in_astrometry, g.astrometric_params,
+       g.astrometry_origin, g.unreliable_astrometry, g.blended,
+       g.ruwe, g.astrometric_excess_noise, g.ipd_frac_multi_peak, g.ipd_gof_harmonic_amplitude,
+       g.visibility_periods_used,
+       g.phot_g_mean_mag, g.phot_g_mean_flux_over_error, g.phot_bp_mean_mag, g.phot_rp_mean_mag, g.bp_rp,
+       g.unreliable_g_photometry, g.phot_variable_flag, g.phot_variable_best_class,
+       g.ap_origin, g.teff, g.logg, g.mh, g.extinction_origin, g.ag, g.ebpminrp, g.distance_gspphot
+FROM tap_upload.ids AS u
+JOIN gaiadr4.dr3_neighbourhood AS n ON n.dr3_source_id = u.dr3_source_id
+JOIN gaiadr4.gaia_source AS g ON g.source_id = n.source_id

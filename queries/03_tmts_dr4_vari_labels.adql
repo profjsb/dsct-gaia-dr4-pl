@@ -1,0 +1,8 @@
+-- UNTESTED until TAP login.
+-- Columns confirmed against docs/schema/{vari_classifier_result,vari_short_timescale}.md.
+-- Upload: tap_upload.ids with one column source_id (DR4 IDs).
+-- One row per (source, classifier_name); pivot in pandas. Independent check of the TMTS class.
+SELECT u.source_id, c.classifier_name, c.classifier_best_class_name, c.classifier_best_class_prob,
+       c.used_in_training, c.prob_dsct_sxphe, c.prob_gdor, c.prob_rr, c.prob_ecl, c.prob_ew, c.prob_ea_eb
+FROM tap_upload.ids AS u
+JOIN gaiadr4.vari_classifier_result AS c ON c.source_id = u.source_id

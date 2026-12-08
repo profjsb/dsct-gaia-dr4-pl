@@ -1,0 +1,7 @@
+-- UNTESTED until TAP login.
+-- Columns confirmed against docs/schema/vari_short_timescale.md.
+-- Gaia frequency for a period cross-check against the TMTS period (Per, hours).
+SELECT u.source_id, s.frequency, s.amplitude_estimate, s.number_of_fov_transits,
+       s.mean_of_fov_abbe_values, s.variogram_char_timescales
+FROM tap_upload.ids AS u
+JOIN gaiadr4.vari_short_timescale AS s ON s.source_id = u.source_id

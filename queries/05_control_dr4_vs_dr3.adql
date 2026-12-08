@@ -1,0 +1,18 @@
+-- Control sample for the DR4-vs-DR3 parallax pull (experiment 1, 2026-12-03).
+-- Random 0.1% of the sky by random_index, non-variable, G 11.5-16, north of dec -10 (TMTS footprint).
+-- ~22,400 stars before the DR3 join. No upload. Run with scripts/fetch_control.py, which saves
+-- results/control_dr4_vs_dr3.parquet for exp1_pulls.py.
+SELECT g.source_id, n.dr3_source_id, n.probable_match, n.angular_distance,
+       g.ra, g.dec, g.l, g.b, g.ecl_lat,
+       g.parallax, g.parallax_error, g.tentative_parallax_bias, g.ruwe, g.astrometric_params,
+       g.astrometric_excess_noise, g.ipd_frac_multi_peak, g.ipd_gof_harmonic_amplitude,
+       g.visibility_periods_used, g.phot_g_mean_mag, g.bp_rp, g.phot_variable_flag,
+       h.parallax AS plx3, h.parallax_error AS e3, h.ruwe AS ruwe3,
+       h.astrometric_params_solved AS ap3, h.nu_eff_used_in_astrometry AS nu3,
+       h.pseudocolour AS pc3, h.ecl_lat AS elat3, h.phot_g_mean_mag AS g3
+FROM gaiadr4.gaia_source AS g
+JOIN gaiadr4.dr3_neighbourhood AS n ON n.source_id = g.source_id
+JOIN gaiadr3.gaia_source AS h ON h.source_id = n.dr3_source_id
+WHERE g.random_index < 2000000 AND g.phot_g_mean_mag BETWEEN 11.5 AND 16
+  AND g.phot_variable_flag = 'NON_VARIABLE' AND g.parallax IS NOT NULL AND g.dec > -10
+  AND n.probable_match = 'True'

@@ -1,0 +1,14 @@
+-- UNTESTED until TAP login.
+-- Columns confirmed against docs/schema/{ap_xp,ap_rvs}.md.
+-- Upload: tap_upload.ids with one column source_id (DR4 IDs from query 01 after best_match).
+-- XP (GSP-Phot) metallicities are expected to be weakest for hot (A/F) stars: compare with LAMOST
+-- [Fe/H] for the 494 Guo+2025 stars that have it (data_inputs/guo2025_tablea1.csv, column [Fe/H]).
+SELECT u.source_id,
+       x.teff_gspphot, x.logg_gspphot,
+       x.mh_gspphot, x.mh_gspphot_lower, x.mh_gspphot_upper,
+       x.feh_gspphot, x.feh_gspphot_lower, x.feh_gspphot_upper,
+       r.mh_gspspec_calib, r.mh_gspspec_lower_calib, r.mh_gspspec_upper_calib,
+       r.alphafe_gspspec_calib
+FROM tap_upload.ids AS u
+LEFT OUTER JOIN gaiadr4.ap_xp  AS x ON x.source_id = u.source_id
+LEFT OUTER JOIN gaiadr4.ap_rvs AS r ON r.source_id = u.source_id

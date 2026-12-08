@@ -1,0 +1,23 @@
+\begin{deluxetable}{lr}
+\tablecaption{Sample Selection and Cross-Match Summary\label{tab:sample}}
+\tablehead{\colhead{Selection Step} & \colhead{$N$}}
+\startdata
+\citet{Guo2025} Table A.1 & \val{n.stars} \\
+\quad Low-amplitude $\delta$~Sct / HADS & \val{n.dsct} / \val{n.hads} \\
+\quad Photometric measurements (\val{n.bands} bands) & \val{n.mags} \\
+Gaia DR3 counterpart within \val{c.cone}\arcsec & \val{dr3.n} \\
+Gaia DR4 counterpart (\texttt{dr3\_neighbourhood}) & \val{dr4.n} \\
+\quad Retaining DR3 \texttt{source\_id} & \val{dr4.nsame} \\
+\quad No DR4 parallax (acceleration / orbital NSS) & \val{dr4.nacc} / \val{dr4.norbit} \\
+With DR4 parallax & \val{dr4.nplx} \\
+With DR4 parallax and \texttt{tentative\_parallax\_bias} & \val{dr4.nusable} \\
+Fit sample (also DR3 $Z_5$, match $<\val{c.sep}\arcsec$) & \val{n.fit} \\
+\quad Photometric measurements & \val{n.fit.mags} \\
+\quad Clean subset (RUWE $<\val{c.ruwe}$ in both releases) & \val{n.ruwe} \\
+\quad Strict astrometric quality cut (Section~\ref{sec:excess}) & \val{n.cut} \\
+\quad With LAMOST [Fe/H] & \val{n.fit.lamost} \\
+\quad With Gaia XP [M/H] & \val{n.fit.xp} \\
+Non-variable control sample (color-restricted) & \val{ctrl.n}
+\enddata
+\tablecomments{All \val{n.ruwe} stars in the clean subset (RUWE $<\val{c.ruwe}$ in both releases) also have five- or six-parameter Gaia DR4 solutions. NSS denotes non-single-star astrometric solutions.}
+\end{deluxetable}

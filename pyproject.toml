@@ -1,0 +1,24 @@
+[project]
+name = "dsct-gaia-dr4-pl"
+version = "0.1.0"
+description = "Reproducible analysis, committed outputs, and provenance archive for Multiband Period-Luminosity Relations of delta Scuti Stars with Gaia DR4 Parallaxes"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "arviz>=0.19",
+    "astropy>=6.1",
+    "dustmaps>=1.0.13",
+    "gaiadr3-zeropoint>=0.1.0",
+    "healpy>=1.17",
+    "matplotlib>=3.9",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "pymc>=5.16",
+    "scipy>=1.13",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
