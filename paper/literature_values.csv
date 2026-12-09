@@ -62,3 +62,11 @@ lit.gdr4.G.alpha,-3.73,2,,"Gaia Collaboration, Clementini et al. 2026","Sect. 3.
 lit.gdr4.G.alphasd,0.04,2,,"Gaia Collaboration, Clementini et al. 2026","Sect. 3.1, Eq. 5 (HADS, linear)",https://arxiv.org/pdf/2612.03531.pdf,verified verbatim in PDF (Sect. 3.1 Eq. 5 p. 8; 2026-12-08)
 lit.gdr4.G.zp,1.775,3,,"Gaia Collaboration, Clementini et al. 2026","Sect. 3.1, Eq. 5 (HADS, linear)",https://arxiv.org/pdf/2612.03531.pdf,verified verbatim in PDF (Sect. 3.1 Eq. 5 p. 8; 2026-12-08)
 lit.gdr4.G.zpsd,0.005,3,,"Gaia Collaboration, Clementini et al. 2026","Sect. 3.1, Eq. 5 (HADS, linear)",https://arxiv.org/pdf/2612.03531.pdf,verified verbatim in PDF (Sect. 3.1 Eq. 5 p. 8; 2026-12-08)
+lit.wc19.W1.av,0.039,3,,Wang & Chen 2019,"Table 3 (WISE W1 A_lambda/A_V)",https://arxiv.org/pdf/1904.04575.pdf,verified verbatim in PDF (Table 3 p. 12; 2026-12-08)
+lit.wc19.W2.av,0.026,3,,Wang & Chen 2019,"Table 3 (WISE W2 A_lambda/A_V)",https://arxiv.org/pdf/1904.04575.pdf,verified verbatim in PDF (Table 3 p. 12; 2026-12-08)
+lit.wc19.W3.av,0.040,3,,Wang & Chen 2019,"Table 3 (WISE W3 A_lambda/A_V)",https://arxiv.org/pdf/1904.04575.pdf,verified verbatim in PDF (Table 3 p. 12; 2026-12-08)
+lit.ccm.ir.a,0.574,3,,"Cardelli, Clayton & Mathis 1989","Eq. (2a) (IR a(x) coefficient)",https://doi.org/10.1086/167900,verified against scripts/model.py ccm89_ab
+lit.ccm.ir.b,-0.527,3,1,"Cardelli, Clayton & Mathis 1989","Eq. (2b) (IR b(x) coefficient)",https://doi.org/10.1086/167900,verified against scripts/model.py ccm89_ab
+lit.ccm.ir.p,1.61,2,,"Cardelli, Clayton & Mathis 1989","Eq. (2a)-(2b) (IR power-law exponent)",https://doi.org/10.1086/167900,verified against scripts/model.py ccm89_ab
+lit.ccm.ir.xmin,0.3,1,,"Cardelli, Clayton & Mathis 1989","Sect. IIIa (lower wavenumber validity bound, um^-1)",https://doi.org/10.1086/167900,verified against scripts/model.py ccm89_ab
+lit.ccm.ir.xmax,1.1,1,,"Cardelli, Clayton & Mathis 1989","Sect. IIIa (upper IR wavenumber boundary, um^-1)",https://doi.org/10.1086/167900,verified against scripts/model.py ccm89_ab

@@ -58,6 +58,8 @@ WRITER = {  # which script wrote each source file
     "results/paper_sample_stats.json": "paper/sample_stats.py",
     "results/dust_compare.json": "scripts/dust_compare.py",
     "results/exp4_review.json": "scripts/exp4_review.py",
+    "results/exp5_mcmc.json": "scripts/exp5_mcmc.py",
+    "results/exp5_review2.json": "scripts/exp5_review2.py",
     "paper/literature_values.csv": "(transcribed; see the row's source and URL)",
 }
 
@@ -767,6 +769,326 @@ def define_runtime() -> None:
     from_code("c.cores", 1, "scripts/model.py", r"cores=chains", note="one CPU core per chain")
 
 
+def define_review2() -> None:
+    """Valency Review 2 checks (scripts/exp5_mcmc.py -> results/exp5_mcmc.json;
+    scripts/exp5_review2.py -> results/exp5_review2.json)."""
+    M, E = "results/exp5_mcmc.json", "results/exp5_review2.json"
+    jm = lambda key, path, nd=None, scale=1.0, sign=False: from_json(key, M, path, nd, scale, sign)  # noqa: E731
+    je = lambda key, path, nd=None, scale=1.0, sign=False: from_json(key, E, path, nd, scale, sign)  # noqa: E731
+    d = derived
+    mj, ej = _json(M), _json(E)
+
+    # --- W1: LSST saturation distances ---
+    je("r2.lsst.r1kpc", "lsst_saturation/r_at_1kpc_P0_E0", 1)
+    je("r2.lsst.dsat.p0", "lsst_saturation/d_sat_kpc_P0_E0", 1)
+    je("r2.lsst.dsat.pmin", "lsst_saturation/by_period_E0/d_sat_Pmin_kpc", 1)
+    je("r2.lsst.dsat.p05", "lsst_saturation/by_period_E0/d_sat_Pp05_kpc", 1)
+    je("r2.lsst.dsat.p95", "lsst_saturation/by_period_E0/d_sat_Pp95_kpc", 1)
+    je("r2.lsst.dsat.pmax", "lsst_saturation/by_period_E0/d_sat_Pmax_kpc", 1)
+    je("r2.lsst.per.p05", "lsst_saturation/by_period_E0/P_p05_h", 2)
+    je("r2.lsst.per.p95", "lsst_saturation/by_period_E0/P_p95_h", 2)
+    je("r2.lsst.dsat.emed", "lsst_saturation/by_ebv_P0/d_sat_ebv_med_kpc", 1)
+    je("r2.lsst.dsat.ep95", "lsst_saturation/by_ebv_P0/d_sat_ebv_p95_kpc", 1)
+    je("r2.lsst.dsat.e1", "lsst_saturation/by_ebv_P0/d_sat_ebv_1p0_kpc", 1)
+    je("r2.lsst.ebv.p95", "lsst_saturation/by_ebv_P0/ebv_p95", 2)
+    je("r2.lsst.nr", "lsst_saturation/sample_rmag/n_with_r")
+    je("r2.lsst.nsat", "lsst_saturation/sample_rmag/n_sat_lt16")
+    je("r2.lsst.nunsat", "lsst_saturation/sample_rmag/n_unsat_ge16")
+    je("r2.lsst.pctsat", "lsst_saturation/sample_rmag/pct_sat_lt16", 1)
+    je("r2.lsst.rmed", "lsst_saturation/sample_rmag/r_med", 1)
+    je("r2.lsst.dsat.stmed", "lsst_saturation/sample_rmag/d_sat_star_med_kpc", 1)
+    je("r2.lsst.dsat.stp05", "lsst_saturation/sample_rmag/d_sat_star_p05_kpc", 1)
+    je("r2.lsst.dsat.stp95", "lsst_saturation/sample_rmag/d_sat_star_p95_kpc", 1)
+
+    # --- W2 & W10: Exact parallax-space ML, direct PyMC block bootstrap, coverage sim, and error-model margins ---
+    je("r2.B", "B")
+    jm("r2.Bpymc", "pymc_block_boot/B")
+    je("r2.ex.maxdiff.all", "exact_paired/point_vs_pymc/max_abs_dM0_all", 4)
+    je("r2.ex.maxdiff.ir", "exact_paired/point_vs_pymc/max_abs_dM0_ir", 4)
+    je("r2.ex.dM0.Ks", "exact_paired/point_vs_pymc/dM0_Ks_exact", 3, sign=True)
+    je("r2.ex.rmse50", "exact_paired/pymc_vs_exact_50draws/rmse_all", 4)
+    je("r2.ex.rmse50.Ks", "exact_paired/pymc_vs_exact_50draws/rmse_Ks", 4)
+    je("r2.ex.max50.all", "exact_paired/pymc_vs_exact_50draws/max_abs_all", 4)
+    jm("r2.pymc.rhat", "pymc_block_boot/rhat_max", 3)
+    jm("r2.pymc.margin.ir", "pymc_block_boot/margin_ir_90", 3)
+    jm("r2.pymc.margin.all", "pymc_block_boot/margin_all_90", 3)
+    jm("r2.pymc.Ks.sd", "pymc_block_boot/by_band/Ks/dM0_sd", 3)
+    jm("r2.pymc.Ks.p2p5", "pymc_block_boot/by_band/Ks/dM0_p2.5", 3, sign=True)
+    jm("r2.pymc.Ks.p97p5", "pymc_block_boot/by_band/Ks/dM0_p97.5", 3, sign=True)
+    jm("r2.pymc.i.sd", "pymc_block_boot/by_band/i/dM0_sd", 3)
+    jm("r2.pymc.i.p2p5", "pymc_block_boot/by_band/i/dM0_p2.5", 3, sign=True)
+    jm("r2.pymc.i.p97p5", "pymc_block_boot/by_band/i/dM0_p97.5", 3, sign=True)
+    jm("r2.pymc.Ks.sd4", "pymc_block_boot/by_band/Ks/M0_dr4_sd", 3)
+
+    # ExactML nominal + floor15 + tau + tau_floor15 margins & Ks stats
+    for tag, prefix in (
+        ("nom", "exact_paired/nominal"),
+        ("f15", "paired_error_models/floor15"),
+        ("tau", "paired_error_models/tau"),
+        ("tauf15", "paired_error_models/tau_floor15"),
+    ):
+        je(f"r2.em.{tag}.mir", f"{prefix}/margin_ir_90", 3)
+        je(f"r2.em.{tag}.mall", f"{prefix}/margin_all_90", 3)
+        je(f"r2.em.{tag}.Ks", f"{prefix}/hpx4/by_band/Ks/dM0", 3, sign=True)
+        je(f"r2.em.{tag}.Ks.sd", f"{prefix}/hpx4/by_band/Ks/dM0_sd", 3)
+        je(f"r2.em.{tag}.Ks.sdstar", f"{prefix}/star/by_band/Ks/dM0_sd", 3)
+        je(f"r2.em.{tag}.Ks.sd8", f"{prefix}/hpx8/by_band/Ks/dM0_sd", 3)
+        je(f"r2.em.{tag}.Ks.dev2p5", f"{prefix}/hpx4/by_band/Ks/dM0_dev2.5", 4, sign=True)
+        je(f"r2.em.{tag}.Ks.dev97p5", f"{prefix}/hpx4/by_band/Ks/dM0_dev97.5", 4, sign=True)
+        d(f"d.r2.em.{tag}.Ks.lo", lambda a, b: a + b, [f"r2.em.{tag}.Ks", f"r2.em.{tag}.Ks.dev2p5"], "a + b", 3, sign=True)
+        d(f"d.r2.em.{tag}.Ks.hi", lambda a, b: a + b, [f"r2.em.{tag}.Ks", f"r2.em.{tag}.Ks.dev97p5"], "a + b", 3, sign=True)
+        je(f"r2.em.{tag}.i", f"{prefix}/hpx4/by_band/i/dM0", 3, sign=True)
+        je(f"r2.em.{tag}.i.sd", f"{prefix}/hpx4/by_band/i/dM0_sd", 3)
+        je(f"r2.em.{tag}.nequiv.star", f"{prefix}/star/n_equiv_001")
+        je(f"r2.em.{tag}.nequiv.hpx4", f"{prefix}/hpx4/n_equiv_001")
+    d("d.r2.em.nom.i.nsig", lambda a, s: abs(a) / s, ["r2.em.nom.i", "r2.em.nom.i.sd"], "|a| / b", 1)
+    # Coverage simulations (W2)
+    for mkey, mtag in (("matched_spatial", "match"), ("misspec_tau_f15", "mis")):
+        je(f"r2.cov.{mtag}.nsim", f"exact_paired/coverage_sim/{mkey}/n_sim")
+        je(f"r2.cov.{mtag}.bias", f"exact_paired/coverage_sim/{mkey}/mean_bias_Ks", 4, sign=True)
+        je(f"r2.cov.{mtag}.sdrat", f"exact_paired/coverage_sim/{mkey}/sd_ratio_Ks", 2)
+        je(f"r2.cov.{mtag}.c90", f"exact_paired/coverage_sim/{mkey}/cov90_Ks", 0, scale=100)
+        je(f"r2.cov.{mtag}.c95", f"exact_paired/coverage_sim/{mkey}/cov95_Ks", 0, scale=100)
+        je(f"r2.cov.{mtag}.c90c", f"exact_paired/coverage_sim/{mkey}/cov90_centered_Ks", 0, scale=100)
+        je(f"r2.cov.{mtag}.c95c", f"exact_paired/coverage_sim/{mkey}/cov95_centered_Ks", 0, scale=100)
+
+    # --- W5: Free residual parallax offset sensitivity & simulations ---
+    je("r2.dp.B", "free_dplx/B")
+    for k, tag in (("baseline_flat_mu", "base"), ("tau_pop_mu", "pop")):
+        P = f"free_dplx/real_data/{k}/hpx4/"
+        je(f"r2.dp.{tag}.dr3", P + "dplx/dr3", 1, sign=True)
+        je(f"r2.dp.{tag}.dr3sd", P + "dplx/dr3_sd", 1)
+        je(f"r2.dp.{tag}.dr4", P + "dplx/dr4", 1, sign=True)
+        je(f"r2.dp.{tag}.dr4sd", P + "dplx/dr4_sd", 1)
+        je(f"r2.dp.{tag}.diff", P + "dplx/diff", 1, sign=True)
+        je(f"r2.dp.{tag}.difflo", P + "dplx/diff_lo95", 1, sign=True)
+        je(f"r2.dp.{tag}.diffhi", P + "dplx/diff_hi95", 1, sign=True)
+        je(f"r2.dp.{tag}.dM0", P + "by_band/Ks/dM0", 3, sign=True)
+        je(f"r2.dp.{tag}.dM0sd", P + "by_band/Ks/dM0_sd", 3)
+        je(f"r2.dp.{tag}.dev2p5", P + "by_band/Ks/dM0_dev2.5", 4, sign=True)
+        je(f"r2.dp.{tag}.dev97p5", P + "by_band/Ks/dM0_dev97.5", 4, sign=True)
+        d(f"d.r2.dp.{tag}.lo", lambda a, b: a + b, [f"r2.dp.{tag}.dM0", f"r2.dp.{tag}.dev2p5"], "a + b", 3, sign=True)
+        d(f"d.r2.dp.{tag}.hi", lambda a, b: a + b, [f"r2.dp.{tag}.dM0", f"r2.dp.{tag}.dev97p5"], "a + b", 3, sign=True)
+    je("r2.dp.pt.tf.dr3", "free_dplx/real_data/point_checks/tau_flat_mu/dr3_dplx", 1, sign=True)
+    je("r2.dp.pt.tf.dr4", "free_dplx/real_data/point_checks/tau_flat_mu/dr4_dplx", 1, sign=True)
+    je("r2.dp.pt.popf15.dr3", "free_dplx/real_data/point_checks/tau_f15_pop_mu/dr3_dplx", 1, sign=True)
+    je("r2.dp.pt.popf15.dr4", "free_dplx/real_data/point_checks/tau_f15_pop_mu/dr4_dplx", 1, sign=True)
+    for sc, stag in (("indep_matched", "ind"), ("tau_to_indep", "ti"), ("tau_f15_to_indep", "tfi"),
+                     ("tau_to_tau_flat", "tf"), ("tau_to_tau_pop", "tp"), ("tau_f15_to_tau_pop", "tfp")):
+        for tr in ("0", "10", "25"):
+            P = f"free_dplx/recovery_sims/{sc}/true_{tr}/"
+            je(f"r2.dpsim.{stag}.{tr}.dr3", P + "dr3_med", 1, sign=True)
+            je(f"r2.dpsim.{stag}.{tr}.dr4", P + "dr4_med", 1, sign=True)
+            je(f"r2.dpsim.{stag}.{tr}.dM0", P + "dM0_Ks_med", 3, sign=True)
+
+    # --- W6: Wang & Chen (2019) mid-IR extinction refit ---
+    for b in ("W1", "W2", "W3"):
+        jm(f"r2.wc19.R.{b}", f"mir_wangchen19/R_wc19/{b}", 3)
+        j_b = BANDS.index(b)
+        m4_wc = mj["mir_wangchen19"]["DR4"]["M0"][j_b]
+        a4_wc = mj["mir_wangchen19"]["DR4"]["alpha"][j_b]
+        s4_wc = mj["mir_wangchen19"]["DR4"]["sigma_int"][j_b]
+        m3_wc = mj["mir_wangchen19"]["DR3"]["M0"][j_b]
+        R.add(f"r2.wc19.{b}.M0", m4_wc, num(m4_wc, 3), "json", M, f"mir_wangchen19/DR4/M0[{j_b}]")
+        R.add(f"r2.wc19.{b}.alpha", a4_wc, num(a4_wc, 3), "json", M, f"mir_wangchen19/DR4/alpha[{j_b}]")
+        R.add(f"r2.wc19.{b}.s", s4_wc, num(s4_wc, 3), "json", M, f"mir_wangchen19/DR4/sigma_int[{j_b}]")
+        R.add(f"r2.wc19.{b}.dr43", m4_wc - m3_wc, num(m4_wc - m3_wc, 3, sign=True), "json", M,
+              f"mir_wangchen19 DR4-DR3 M0[{j_b}]")
+        d(f"d.r2.wc19.{b}.dM0", lambda a, c: a - c, [f"r2.wc19.{b}.M0", f"pl.dr4bias.{b}.M0"], "a - b", 3, sign=True)
+        d(f"d.r2.wc19.{b}.da", lambda a, c: a - c, [f"r2.wc19.{b}.alpha", f"pl.dr4bias.{b}.alpha"], "a - b", 3, sign=True)
+        d(f"d.r2.wc19.{b}.ds", lambda a, c: a - c, [f"r2.wc19.{b}.s", f"pl.dr4bias.{b}.s"], "a - b", 4, sign=True)
+    gk_max = max(abs(mj["mir_wangchen19"]["DR4"]["M0"][BANDS.index(b)] - R.raw(f"pl.dr4bias.{b}.M0")) for b in BANDS[:8])
+    R.add("r2.wc19.gkmax", gk_max, num(gk_max, 4), "json", M, "max|mir_wangchen19 DR4 M0 - baseline| over g-Ks")
+
+    # --- W7: Bayestar19 scale harmonization ---
+    je("r2.b19.dr3.med", "dust_harmonized/a1_vs_b19_dr3_native/median", 3, sign=True)
+    je("r2.b19.dr3.ratio", "dust_harmonized/a1_vs_b19_dr3_native/ratio", 2)
+    je("r2.b19.h.e23.ratio", "dust_harmonized/harmonized_0884_comparisons/e23/ratio", 2)
+    je("r2.b19.h.e23.med", "dust_harmonized/harmonized_0884_comparisons/e23/median", 3, sign=True)
+    je("r2.b19.h.gsp.ratio", "dust_harmonized/harmonized_0884_comparisons/gsp/ratio", 2)
+    je("r2.b19.h.dM0.max", "dust_harmonized/refit_0884_dM0_absmax", 3)
+    je("r2.b19.h.dr43.Ks", "dust_harmonized/refit_0884_dr43_Ks", 3, sign=True)
+    for b in ("g", "r", "i", "Ks", "W1", "W3"):
+        je(f"r2.b19.h.{b}.dM0", f"dust_harmonized/refit_0884_shifts_dr4/{b}/dM0", 3, sign=True)
+        je(f"r2.b19.h.{b}.da", f"dust_harmonized/refit_0884_shifts_dr4/{b}/dalpha", 3, sign=True)
+        je(f"r2.b19.g19.{b}.dM0", f"dust_harmonized/refit_g19_native_shifts_dr4/{b}/dM0", 3, sign=True)
+    je("r2.b19.g19.max", "dust_harmonized/refit_g19_native_dM0_absmax", 3)
+
+    # --- W8: Full ArviZ NUTS diagnostics ---
+    dg = mj["diagnostics"]
+    fixed_keys = [k for k in dg if "dplx" not in k]
+    orth_keys = [k for k in dg if "(orth)" in k]
+    reported_fixed_dr4 = [k for k in fixed_keys if not k.startswith("DR3")]
+    R.add("r2.diag.fix.rhat", max(dg[k]["diag"]["rhat_max"] for k in fixed_keys),
+          num(max(dg[k]["diag"]["rhat_max"] for k in fixed_keys), 3), "json", M, "max rhat over all fixed-offset fits")
+    R.add("r2.diag.fix.latrhat", max(dg[k]["diag"]["latent"]["rhat_max"] for k in fixed_keys),
+          num(max(dg[k]["diag"]["latent"]["rhat_max"] for k in fixed_keys), 3), "json", M, "max latent rhat over all fixed-offset fits")
+    R.add("r2.diag.fix.essb", min(dg[k]["diag"]["ess_bulk_min"] for k in fixed_keys),
+          integer(round(min(dg[k]["diag"]["ess_bulk_min"] for k in fixed_keys))), "json", M, "min ess_bulk over all fixed-offset fits")
+    R.add("r2.diag.fix.esst", min(dg[k]["diag"]["ess_tail_min"] for k in fixed_keys),
+          integer(round(min(dg[k]["diag"]["ess_tail_min"] for k in fixed_keys))), "json", M, "min ess_tail over all fixed-offset fits")
+    R.add("r2.diag.dr4.essb", min(dg[k]["diag"]["ess_bulk_min"] for k in reported_fixed_dr4),
+          integer(round(min(dg[k]["diag"]["ess_bulk_min"] for k in reported_fixed_dr4))), "json", M, "min ess_bulk over all DR4 fixed-offset fits")
+    R.add("r2.diag.dr4.esst", min(dg[k]["diag"]["ess_tail_min"] for k in reported_fixed_dr4),
+          integer(round(min(dg[k]["diag"]["ess_tail_min"] for k in reported_fixed_dr4))), "json", M, "min ess_tail over all DR4 fixed-offset fits")
+    R.add("r2.diag.div.tot", sum(dg[k]["diag"]["divergences"] for k in fixed_keys + orth_keys),
+          integer(sum(dg[k]["diag"]["divergences"] for k in fixed_keys + orth_keys)), "json", M, "sum divergences over reported fits")
+    R.add("r2.diag.td.tot", sum(dg[k]["diag"]["max_treedepth_count"] for k in fixed_keys + orth_keys),
+          integer(sum(dg[k]["diag"]["max_treedepth_count"] for k in fixed_keys + orth_keys)), "json", M, "sum max_treedepth over reported fits")
+    R.add("r2.diag.orth.rhat", max(dg[k]["diag"]["rhat_max"] for k in orth_keys),
+          num(max(dg[k]["diag"]["rhat_max"] for k in orth_keys), 3), "json", M, "max rhat over orthogonalized dplx fits")
+    R.add("r2.diag.orth.esst", min(dg[k]["diag"]["ess_tail_min"] for k in orth_keys),
+          integer(round(min(dg[k]["diag"]["ess_tail_min"] for k in orth_keys))), "json", M, "min ess_tail over orthogonalized dplx fits")
+    jm("r2.diag.orig4.rhat", "diagnostics/DR4 bias + dplx (orig)/diag/rhat_max", 3)
+    R.add("r2.diag.orig4.essb", dg["DR4 bias + dplx (orig)"]["diag"]["ess_bulk_min"],
+          integer(round(dg["DR4 bias + dplx (orig)"]["diag"]["ess_bulk_min"])), "json", M, "DR4 bias+dplx (orig) ess_bulk_min")
+    R.add("r2.diag.orig4.esst", dg["DR4 bias + dplx (orig)"]["diag"]["ess_tail_min"],
+          integer(round(dg["DR4 bias + dplx (orig)"]["diag"]["ess_tail_min"])), "json", M, "DR4 bias+dplx (orig) ess_tail_min")
+    R.add("r2.diag.orth3.essb", dg["DR3 Z5 + dplx (orth)"]["diag"]["ess_bulk_min"],
+          integer(round(dg["DR3 Z5 + dplx (orth)"]["diag"]["ess_bulk_min"])), "json", M, "DR3 Z5+dplx (orth) ess_bulk_min")
+    R.add("r2.diag.orth4.essb", dg["DR4 bias + dplx (orth)"]["diag"]["ess_bulk_min"],
+          integer(round(dg["DR4 bias + dplx (orth)"]["diag"]["ess_bulk_min"])), "json", M, "DR4 bias+dplx (orth) ess_bulk_min")
+    jm("r2.diag.orth4.dplx", "diagnostics/DR4 bias + dplx (orth)/dplx_uas", 1, sign=True)
+    jm("r2.diag.orth4.dplxsd", "diagnostics/DR4 bias + dplx (orth)/dplx_sd_uas", 1)
+    jm("r2.diag.orth3.dplx", "diagnostics/DR3 Z5 + dplx (orth)/dplx_uas", 1, sign=True)
+    jm("r2.diag.orth3.dplxsd", "diagnostics/DR3 Z5 + dplx (orth)/dplx_sd_uas", 1)
+    R.add("r2.diag.orth4.M0Ks", dg["DR4 bias + dplx (orth)"]["M0"][BANDS.index("Ks")],
+          num(dg["DR4 bias + dplx (orth)"]["M0"][BANDS.index("Ks")], 3), "json", M, "DR4 bias+dplx (orth) M0_Ks")
+    R.add("r2.diag.orth3.M0Ks", dg["DR3 Z5 + dplx (orth)"]["M0"][BANDS.index("Ks")],
+          num(dg["DR3 Z5 + dplx (orth)"]["M0"][BANDS.index("Ks")], 3), "json", M, "DR3 Z5+dplx (orth) M0_Ks")
+
+    # --- W9: Metallicity error-model, EIV, and spatial-block robustness ---
+    jks = BANDS.index("Ks")
+    for k, tag in (("lamost_f15", "lf15"), ("xp_same_f15", "xsf15"), ("xp_all_f15", "xaf15"),
+                   ("lamost_tau", "ltau"), ("xp_same_tau", "xstau"), ("xp_all_tau", "xatau"),
+                   ("lamost_eiv_f0", "leiv0"), ("lamost_eiv_f15", "leiv15"), ("lamost_eiv_tau", "leivtau")):
+        fp = mj["feh_pymc"][k]
+        bks, bks_sd = fp["beta"][jks], fp["beta_sd"][jks]
+        R.add(f"r2.feh.{tag}.Ks", bks, num(bks, 3, sign=True), "json", M, f"feh_pymc/{k}/beta[Ks]")
+        R.add(f"r2.feh.{tag}.Kssd", bks_sd, num(bks_sd, 3), "json", M, f"feh_pymc/{k}/beta_sd[Ks]")
+        d(f"d.r2.feh.{tag}.nsig", lambda a, s: abs(a) / s, [f"r2.feh.{tag}.Ks", f"r2.feh.{tag}.Kssd"], "|a| / b", 1)
+        jm(f"r2.feh.{tag}.ir", f"feh_pymc/{k}/beta_ir_mean", 3, sign=True)
+        jm(f"r2.feh.{tag}.irsd", f"feh_pymc/{k}/beta_ir_sd", 3)
+        jm(f"r2.feh.{tag}.opt", f"feh_pymc/{k}/beta_opt_mean", 3, sign=True)
+        jm(f"r2.feh.{tag}.optsd", f"feh_pymc/{k}/beta_opt_sd", 3)
+        if "tau" in fp:
+            jm(f"r2.feh.{tag}.tau", f"feh_pymc/{k}/tau", 2)
+    for lab, tag in (("lamost_330", "lam"), ("xp_330", "xps"), ("xp_all", "xpa")):
+        for mode in ("base", "tau"):
+            P = f"feh_boot/{lab}/{mode}/hpx4/"
+            je(f"r2.fehb.{tag}.{mode}.sd", P + "beta_Ks_sd", 3)
+            je(f"r2.fehb.{tag}.{mode}.lo", P + "beta_Ks_lo95", 3, sign=True)
+            je(f"r2.fehb.{tag}.{mode}.hi", P + "beta_Ks_hi95", 3, sign=True)
+            je(f"r2.fehb.{tag}.{mode}.pt", f"feh_boot/{lab}/{mode}/beta_Ks", 3, sign=True)
+    d("d.r2.fehb.lam.tau.nsig", lambda a, s: abs(a) / s, ["r2.fehb.lam.tau.pt", "r2.fehb.lam.tau.sd"], "|a| / b", 1)
+    d("d.r2.fehb.xpa.tau.nsig", lambda a, s: abs(a) / s, ["r2.fehb.xpa.tau.pt", "r2.fehb.xpa.tau.sd"], "|a| / b", 1)
+
+    # --- W3 & W12: 5-fold spatial CV inversion ---
+    je("r2.cv.nfolds", "spatial_cv/n_folds")
+    for bs, btag in (("all11", "11"), ("opt_nir", "on"), ("opt_only", "opt")):
+        for mod, mtag in (("base", "b"), ("tau_f0", "t")):
+            P = f"spatial_cv/band_sets/{bs}/{mod}/"
+            je(f"r2.cv.{btag}.{mtag}.nb", P + "n_bands_med", 0)
+            je(f"r2.cv.{btag}.{mtag}.n", P + "ebv_vs_b19_dr4/n")
+            je(f"r2.cv.{btag}.{mtag}.e.med", P + "ebv_vs_b19_dr4/median", 3, sign=True)
+            je(f"r2.cv.{btag}.{mtag}.e.mad", P + "ebv_vs_b19_dr4/mad_sigma", 3)
+            je(f"r2.cv.{btag}.{mtag}.e.dec", P + "ebv_vs_b19_dr4/deconv_mad", 3)
+            je(f"r2.cv.{btag}.{mtag}.e.form", P + "ebv_vs_b19_dr4/pred_sd_med", 3)
+            je(f"r2.cv.{btag}.{mtag}.e.c68", P + "ebv_vs_b19_dr4/cov68_total", 0, scale=100)
+            je(f"r2.cv.{btag}.{mtag}.e.c95", P + "ebv_vs_b19_dr4/cov95_total", 0, scale=100)
+            je(f"r2.cv.{btag}.{mtag}.e23.n", P + "ebv_vs_e23/n")
+            je(f"r2.cv.{btag}.{mtag}.e23.med", P + "ebv_vs_e23/median", 3, sign=True)
+            je(f"r2.cv.{btag}.{mtag}.e23.mad", P + "ebv_vs_e23/mad_sigma", 3)
+            je(f"r2.cv.{btag}.{mtag}.mu.med", P + "mu_vs_dr4_all/median", 3, sign=True)
+            je(f"r2.cv.{btag}.{mtag}.mu.mad", P + "mu_vs_dr4_all/mad_sigma", 3)
+            je(f"r2.cv.{btag}.{mtag}.mu.dec", P + "mu_vs_dr4_all/deconv_mad", 3)
+            je(f"r2.cv.{btag}.{mtag}.mu.dpct", P + "mu_vs_dr4_all/dist_frac_deconv_pct", 1)
+            je(f"r2.cv.{btag}.{mtag}.mu.form", P + "mu_vs_dr4_all/pred_sd_med", 3)
+            je(f"r2.cv.{btag}.{mtag}.mu.c68", P + "mu_vs_dr4_all/cov68_total", 0, scale=100)
+            je(f"r2.cv.{btag}.{mtag}.mu.c95", P + "mu_vs_dr4_all/cov95_total", 0, scale=100)
+            je(f"r2.cv.{btag}.{mtag}.sn.n", P + "mu_vs_dr4_poe50/n")
+            je(f"r2.cv.{btag}.{mtag}.sn.mad", P + "mu_vs_dr4_poe50/mad_sigma", 3)
+            je(f"r2.cv.{btag}.{mtag}.sn.dpct", P + "mu_vs_dr4_poe50/dist_frac_deconv_pct", 1)
+            je(f"r2.cv.{btag}.{mtag}.cov.b19", P + "cov_b19_dr4/cov_mu_ebv", 4, sign=True)
+            je(f"r2.cv.{btag}.{mtag}.r.b19", P + "cov_b19_dr4/pearson_r", 2, sign=True)
+            je(f"r2.cv.{btag}.{mtag}.r.th", P + "cov_b19_dr4/theory_corr_med", 2, sign=True)
+            je(f"r2.cv.{btag}.{mtag}.r.e23", P + "cov_e23/pearson_r", 2, sign=True)
+
+    # --- W4 & W11: Predictive common-mode halo & low-metallicity forecast ---
+    je("r2.halo.tau.f0", "predictive_halo/cv_tau_f0_mean", 3)
+    je("r2.halo.tau.f15", "predictive_halo/cv_tau_f15_mean", 3)
+    for mod, tag in (("base_indep", "base"), ("tau_f0", "tf0"), ("tau_f15", "tf15")):
+        P = f"predictive_halo/red_optical_cv/{mod}/all/"
+        je(f"r2.halo.{tag}.n", P + "n")
+        je(f"r2.halo.{tag}.bias", P + "bias_pct", 1, sign=True)
+        je(f"r2.halo.{tag}.dmad", P + "deconv_mad_pct", 1)
+        je(f"r2.halo.{tag}.drms", P + "deconv_rms_pct", 1)
+        je(f"r2.halo.{tag}.pred", P + "pred_sd_med_pct", 1)
+        je(f"r2.halo.{tag}.c68", P + "cov68_total", 0, scale=100)
+        je(f"r2.halo.{tag}.c95", P + "cov95_total", 0, scale=100)
+        je(f"r2.halo.{tag}.sn.dmad", f"predictive_halo/red_optical_cv/{mod}/poe50/deconv_mad_pct", 1)
+        je(f"r2.halo.{tag}.sn.c68", f"predictive_halo/red_optical_cv/{mod}/poe50/cov68_total", 0, scale=100)
+        je(f"r2.halo.{tag}.sn.c95", f"predictive_halo/red_optical_cv/{mod}/poe50/cov95_total", 0, scale=100)
+    # 50 kpc ensembles & systematics
+    je("r2.s50.phot", "predictive_halo/stream_50kpc/combined_phot_noise_mag", 3)
+    for nn in ("N10", "N25", "N50"):
+        P = f"predictive_halo/stream_50kpc/ensembles/{nn}/"
+        je(f"r2.s50.{nn}.rms", P + "mean_rms_pct", 1)
+        je(f"r2.s50.{nn}.med", P + "median_mad_pct", 1)
+        je(f"r2.s50.{nn}.c95", P + "cov95_mean", 0, scale=100)
+    je("r2.s50.sys.blam", "predictive_halo/stream_50kpc/sys_beta_opt/lamost_ry_mean", 3, sign=True)
+    je("r2.s50.sys.bxp", "predictive_halo/stream_50kpc/sys_beta_opt/xp_all_ry_mean", 3, sign=True)
+    je("r2.s50.sys.bdiff", "predictive_halo/stream_50kpc/sys_beta_opt/lamost_minus_xp_all_mag_per_dex", 3, sign=True)
+    je("r2.s50.sys.bpct", "predictive_halo/stream_50kpc/sys_beta_opt/lamost_minus_xp_all_pct_per_dex", 1)
+    je("r2.s50.sys.filt", "predictive_halo/stream_50kpc/sys_beta_opt/filter_transform_0015mag_pct", 1)
+    # Low-Z held-out subsets
+    for sub, tag in (("lamost_lt_m03", "lm3"), ("lamost_lt_m05", "lm5"), ("xp_lt_m03", "xm3"), ("xp_lt_m05", "xm5")):
+        P = f"predictive_halo/low_metallicity_cv/{sub}/"
+        je(f"r2.lz.{tag}.n", P + "n")
+        je(f"r2.lz.{tag}.zmed", P + "z_med", 2, sign=True)
+        je(f"r2.lz.{tag}.noz.bias", P + "no_z_bias_pct", 1, sign=True)
+        je(f"r2.lz.{tag}.noz.mad", P + "no_z_mad_pct", 1)
+    je("r2.lz.lm3.lam.bias", "predictive_halo/low_metallicity_cv/lamost_lt_m03/lamost_plz/bias_pct", 1, sign=True)
+    je("r2.lz.lm3.lam.mad", "predictive_halo/low_metallicity_cv/lamost_lt_m03/lamost_plz/mad_pct", 1)
+    je("r2.lz.lm5.lam.bias", "predictive_halo/low_metallicity_cv/lamost_lt_m05/lamost_plz/bias_pct", 1, sign=True)
+    je("r2.lz.lm5.xp.bias", "predictive_halo/low_metallicity_cv/lamost_lt_m05/xp_plz_with_xp_z/bias_pct", 1, sign=True)
+    je("r2.lz.xm3.xp.bias", "predictive_halo/low_metallicity_cv/xp_lt_m03/xp_plz/bias_pct", 1, sign=True)
+    je("r2.lz.xm3.xp.mad", "predictive_halo/low_metallicity_cv/xp_lt_m03/xp_plz/mad_pct", 1)
+    je("r2.lz.xm5.xp.bias", "predictive_halo/low_metallicity_cv/xp_lt_m05/xp_plz/bias_pct", 1, sign=True)
+    je("r2.lz.xm5.lam.bias", "predictive_halo/low_metallicity_cv/xp_lt_m05/lamost_plz_with_xp_z/bias_pct", 1, sign=True)
+
+    # --- W12: Far-disk 10 kpc forward test ---
+    je("r2.fd.n", "far_disk/n_stars")
+    je("r2.fd.d", "far_disk/d_kpc", 0)
+    for cname, tag in (("opt_only_fixed_RV", "of"), ("opt_only_var_RV_0p3", "ov"),
+                       ("opt_nir_fixed_RV", "nf"), ("opt_nir_var_RV_0p3", "nv")):
+        P = f"far_disk/cases/{cname}/"
+        je(f"r2.fd.{tag}.e.mad", P + "ebv/mad_sigma", 3)
+        je(f"r2.fd.{tag}.e.c68", P + "ebv/cov68_formal", 0, scale=100)
+        je(f"r2.fd.{tag}.e.c95", P + "ebv/cov95_formal", 0, scale=100)
+        je(f"r2.fd.{tag}.mu.mad", P + "mu/mad_sigma", 3)
+        je(f"r2.fd.{tag}.mu.dpct", P + "mu/dist_frac_mad_pct", 1)
+        je(f"r2.fd.{tag}.r", P + "cov/pearson_r", 2, sign=True)
+        je(f"r2.fd.{tag}.rth", P + "cov/theory_corr_med", 2, sign=True)
+
+    # --- Code constants for Review 2 ---
+    from_code("c.r2.nfolds", 5, "scripts/exp5_mcmc.py", r"n_folds: int = 5")
+    from_code("c.r2.poe.hi", 50, "scripts/exp5_review2.py", r'poe_dr4"\] > 50\.0')
+    from_code("c.r2.rv.sd", 0.3, "scripts/exp5_review2.py", r"\(0\.3, \"var_RV_0p3\"\)", 1)
+    from_code("c.r2.fd.elo", 0.8, "scripts/exp5_review2.py", r"uniform\(0\.8, 1\.4", 1)
+    from_code("c.r2.fd.ehi", 1.4, "scripts/exp5_review2.py", r"uniform\(0\.8, 1\.4", 1)
+    from_code("c.r2.zcut1", -0.3, "scripts/exp5_review2.py", r"lamost_lt_m03.*< -0\.3", 1, sign=True)
+    from_code("c.r2.zcut2", -0.5, "scripts/exp5_review2.py", r"lamost_lt_m05.*< -0\.5", 1, sign=True)
+    from_code("c.r2.nsim.dp", 25, "scripts/exp5_review2.py", r"n_sim=25", note="offset-recovery simulations per scenario")
+    from_code("c.r2.filt.mag", 0.015, "scripts/exp5_review2.py", r"pct \* 0\.015", 3, note="illustrative filter transfer error (mag)")
+    from_code("c.r2.pix.off", 5, "scripts/exp5_review2.py", r"normal\(0\.0, 0\.005", note="5 uas pixel-correlated parallax offset")
+    from_code("c.r2.g19.g", 3.518, "scripts/exp5_mcmc.py", r'"g": 3\.518', 3)
+    from_code("c.r2.g19.r", 2.617, "scripts/exp5_mcmc.py", r'"r": 2\.617', 3)
+    from_code("c.r2.g19.Ks", 0.303, "scripts/exp5_mcmc.py", r'"Ks": 0\.3026', 3)
+    from_code("c.r2.g19.av", 2.742, "scripts/exp5_mcmc.py", r"2\.742 \* WC19_AV", 3)
+    R.add("c.wg.r0", 0.0, "0.000", "code", "scripts/model.py", "REDDENING_FREE = {'WG': 0.0}")
+
+
 def define_literature() -> None:
     path = HERE / "literature_values.csv"
     if not path.exists():
@@ -829,7 +1151,7 @@ def table_pl() -> str:
     lines = []
     for b in BANDS:
         lines.append(" & ".join([
-            BANDTEX[b], v(f"lam.{b}"), v(f"n.fit.{b}"),
+            BANDTEX[b], v(f"lam.{b}"), v(f"R.{b}"), v(f"n.fit.{b}"),
             pm(f"pl.dr3z5.{b}.alpha", f"pl.dr3z5.{b}.alphasd"), pm(f"pl.dr3z5.{b}.M0", f"pl.dr3z5.{b}.M0sd"),
             v(f"pl.dr3z5.{b}.s"),
             pm(f"pl.dr4bias.{b}.alpha", f"pl.dr4bias.{b}.alphasd"), pm(f"pl.dr4bias.{b}.M0", f"pl.dr4bias.{b}.M0sd"),
@@ -838,26 +1160,31 @@ def table_pl() -> str:
     lines.append("\\hline")
     for b, tag in (("G", "gb.14"), ("BP", "gb.14"), ("RP", "gb.14"), ("WG", "gb.wg")):
         lam = v(f"lam.{b}") if b != "WG" else "\\nodata"
+        rj = v(f"R.{b}") if b != "WG" else v("c.wg.r0")
         lines.append(" & ".join([
-            BANDTEX[b], lam, v(f"n.fit.{b}"), "\\nodata", "\\nodata", "\\nodata",
+            BANDTEX[b], lam, rj, v(f"n.fit.{b}"), "\\nodata", "\\nodata", "\\nodata",
             pm(f"{tag}.{b}.alpha", f"{tag}.{b}.alphasd"), pm(f"{tag}.{b}.M0", f"{tag}.{b}.M0sd"), v(f"{tag}.{b}.s"),
             "\\nodata", "\\nodata"]))
     body = " \\\\\n".join(lines).replace("\\hline \\\\\n", "\\hline\n")
     return (
-        "\\begin{deluxetable*}{lrrccccccccc}\n\\tabletypesize{\\footnotesize}\n"
+        "\\begin{deluxetable*}{lrrrccccccccc}\n\\tabletypesize{\\footnotesize}\n"
         "\\tablecaption{Multiband Period--Luminosity Relations $M = M_0 + \\alpha\\log_{10}(P/P_0)$ at $P_0 = " +
         v("c.P0") + "$\\,h for the " + v("n.fit") + " Fit Stars\\label{tab:pl}}\n"
-        "\\tablehead{\\colhead{} & \\colhead{} & \\colhead{} & \\multicolumn{3}{c}{DR3, $Z_5$-Subtracted} & "
+        "\\tablehead{\\colhead{} & \\colhead{} & \\colhead{} & \\colhead{} & \\multicolumn{3}{c}{DR3, $Z_5$-Subtracted} & "
         "\\multicolumn{3}{c}{DR4, Bias-Subtracted} & \\multicolumn{2}{c}{DR4, $+" + v("c.floor") +
         "$\\,$\\mu$as Floor} \\\\\n"
-        "\\colhead{Band} & \\colhead{$\\lambda_{\\rm eff}$} & \\colhead{$N$} & \\colhead{$\\alpha$} & "
+        "\\colhead{Band} & \\colhead{$\\lambda_{\\rm eff}$} & \\colhead{$R_j$} & \\colhead{$N$} & \\colhead{$\\alpha$} & "
         "\\colhead{$M_0$} & \\colhead{$s$} & \\colhead{$\\alpha$} & \\colhead{$M_0$} & \\colhead{$s$} & "
         "\\colhead{$M_0$} & \\colhead{$s$} \\\\\n"
-        "\\colhead{} & \\colhead{($\\mu$m)} & \\colhead{} & \\colhead{} & \\colhead{(mag)} & \\colhead{(mag)} & "
+        "\\colhead{} & \\colhead{($\\mu$m)} & \\colhead{} & \\colhead{} & \\colhead{} & \\colhead{(mag)} & \\colhead{(mag)} & "
         "\\colhead{} & \\colhead{(mag)} & \\colhead{(mag)} & \\colhead{(mag)} & \\colhead{(mag)}}\n"
         "\\startdata\n" + body + "\n\\enddata\n"
         "\\tablecomments{Photometric systems are Pan-STARRS1 (AB) for $grizy$, 2MASS (Vega) for $JHK_s$, "
         "AllWISE (Vega) for $W1$--$W3$, and Gaia DR4 (Vega) for $G$, $G_{\\rm BP}$, $G_{\\rm RP}$, and $W_G$. "
+        "Extinction ratios $R_j = A_j/E(B-V)$ are evaluated from \\citet{Cardelli1989} at $\\lambda_{\\rm eff}$ "
+        "with $R_V=" + v("c.RV") + "$ (extrapolating the IR power law to $W1$--$W3$; Section~\\ref{sec:model} "
+        "tests sensitivity to \\citealt{WangChen2019} mid-IR ratios), and $R_{W_G}=0$ as fitted "
+        "(Section~\\ref{sec:gaia_bands}). "
         "$N$ is the number of fit stars with photometry in each band. The $G$, $G_{\\rm BP}$, and $G_{\\rm RP}$ "
         "relations come from a joint fit of the " + v("n.bands") + " baseline bands plus those three, whereas "
         "$W_G = G - " + v("c.wg") + "\\,(G_{\\rm BP}-G_{\\rm RP})$ comes from a separate fit of the " + v("n.bands") +
@@ -930,8 +1257,10 @@ def table_plz() -> str:
         "\\startdata\n" + body + "\n\\enddata\n"
         "\\tablecomments{The metallicity term added to Equation~(\\ref{eq:pl}) is $\\beta_j\\,(Z_i - Z_0)$ with "
         "pivot $Z_0 = " + v("c.feh.pivot") + "$\\,dex, where $Z_i$ is LAMOST [Fe/H] or Gaia XP [M/H]. "
-        "Metallicities are treated as exact in the fit, so the uncertainties are conditional on the adopted "
-        "abundances, and measurement errors can bias the coefficients (Section~\\ref{sec:feh}).}\n"
+        "Metallicities are treated as exact in the baseline independent-band fit, so the quoted uncertainties "
+        "and significances are conditional on the adopted abundances and error model; Section~\\ref{sec:feh} "
+        "reports refits under a " + v("c.floor") + "\\,$\\mu$as floor, common-mode dispersion, errors-in-variables "
+        "propagation, and spatial-block resampling.}\n"
         "\\end{deluxetable*}\n")
 
 
@@ -998,7 +1327,7 @@ def commit_of(rel_to_p2: str) -> str:
 
 
 def render() -> dict[str, str]:
-    define_sample(); define_fits(); define_code(); define_literature(); define_derived(); define_dust(); define_review(); define_runtime()  # noqa: E702
+    define_sample(); define_fits(); define_code(); define_literature(); define_derived(); define_dust(); define_review(); define_runtime(); define_review2()  # noqa: E702
     files: dict[str, str] = {}
     head = ("% Generated by paper/build_macros.py. Do not edit: change the source file or the script and rebuild.\n"
             "% Each value: \\defval{key}{printed value}  % kind | source | selector | unrounded\n"

@@ -2522,6 +2522,14 @@
 \defval{lit.gdr4.G.alphasd}{0.04}  % literature | paper/literature_values.csv | Gaia Collaboration, Clementini et al. 2026, Sect. 3.1, Eq. 5 (HADS, linear) | 0.04
 \defval{lit.gdr4.G.zp}{1.775}  % literature | paper/literature_values.csv | Gaia Collaboration, Clementini et al. 2026, Sect. 3.1, Eq. 5 (HADS, linear) | 1.775
 \defval{lit.gdr4.G.zpsd}{0.005}  % literature | paper/literature_values.csv | Gaia Collaboration, Clementini et al. 2026, Sect. 3.1, Eq. 5 (HADS, linear) | 0.005
+\defval{lit.wc19.W1.av}{0.039}  % literature | paper/literature_values.csv | Wang & Chen 2019, Table 3 (WISE W1 A_lambda/A_V) | 0.039
+\defval{lit.wc19.W2.av}{0.026}  % literature | paper/literature_values.csv | Wang & Chen 2019, Table 3 (WISE W2 A_lambda/A_V) | 0.026
+\defval{lit.wc19.W3.av}{0.040}  % literature | paper/literature_values.csv | Wang & Chen 2019, Table 3 (WISE W3 A_lambda/A_V) | 0.04
+\defval{lit.ccm.ir.a}{0.574}  % literature | paper/literature_values.csv | Cardelli, Clayton & Mathis 1989, Eq. (2a) (IR a(x) coefficient) | 0.574
+\defval{lit.ccm.ir.b}{-0.527}  % literature | paper/literature_values.csv | Cardelli, Clayton & Mathis 1989, Eq. (2b) (IR b(x) coefficient) | -0.527
+\defval{lit.ccm.ir.p}{1.61}  % literature | paper/literature_values.csv | Cardelli, Clayton & Mathis 1989, Eq. (2a)-(2b) (IR power-law exponent) | 1.61
+\defval{lit.ccm.ir.xmin}{0.3}  % literature | paper/literature_values.csv | Cardelli, Clayton & Mathis 1989, Sect. IIIa (lower wavenumber validity bound, um^-1) | 0.3
+\defval{lit.ccm.ir.xmax}{1.1}  % literature | paper/literature_values.csv | Cardelli, Clayton & Mathis 1989, Sect. IIIa (upper IR wavenumber boundary, um^-1) | 1.1
 \defval{d.M0.g}{+0.007}  % derived | macros | a - b with pl.dr4bias.g.M0, pl.dr3z5.g.M0 | 0.006618164567
 \defval{d.alpha.g}{+0.057}  % derived | macros | a - b with pl.dr4bias.g.alpha, pl.dr3z5.g.alpha | 0.05710913992
 \defval{d.fl.M0.g}{-0.020}  % derived | macros | a - b with fl.dr4.all.f15.g.M0, fl.dr4.all.f0.g.M0 | -0.01978231284
@@ -3305,3 +3313,629 @@
 \defval{d.rt.dplx.max}{143}  % derived | macros | max x with rt.dr3z5dplx.sec, rt.dr4biasdplx.sec | 143.1484199
 \defval{d.npar}{2{,}343}  % derived | macros | 2 a + 3 b with n.fit, n.bands | 2343
 \defval{c.cores}{1}  % code | scripts/model.py | regex /cores=chains/ | 1
+\defval{r2.lsst.r1kpc}{11.9}  % json | results/exp5_review2.json | lsst_saturation/r_at_1kpc_P0_E0 | 11.85523486
+\defval{r2.lsst.dsat.p0}{6.7}  % json | results/exp5_review2.json | lsst_saturation/d_sat_kpc_P0_E0 | 6.744550772
+\defval{r2.lsst.dsat.pmin}{3.8}  % json | results/exp5_review2.json | lsst_saturation/by_period_E0/d_sat_Pmin_kpc | 3.786154037
+\defval{r2.lsst.dsat.p05}{4.8}  % json | results/exp5_review2.json | lsst_saturation/by_period_E0/d_sat_Pp05_kpc | 4.812553903
+\defval{r2.lsst.dsat.p95}{8.8}  % json | results/exp5_review2.json | lsst_saturation/by_period_E0/d_sat_Pp95_kpc | 8.763708051
+\defval{r2.lsst.dsat.pmax}{11.0}  % json | results/exp5_review2.json | lsst_saturation/by_period_E0/d_sat_Pmax_kpc | 11.03925367
+\defval{r2.lsst.per.p05}{1.28}  % json | results/exp5_review2.json | lsst_saturation/by_period_E0/P_p05_h | 1.278015359
+\defval{r2.lsst.per.p95}{3.43}  % json | results/exp5_review2.json | lsst_saturation/by_period_E0/P_p95_h | 3.434806367
+\defval{r2.lsst.dsat.emed}{4.6}  % json | results/exp5_review2.json | lsst_saturation/by_ebv_P0/d_sat_ebv_med_kpc | 4.608844626
+\defval{r2.lsst.dsat.ep95}{2.7}  % json | results/exp5_review2.json | lsst_saturation/by_ebv_P0/d_sat_ebv_p95_kpc | 2.732341964
+\defval{r2.lsst.dsat.e1}{1.9}  % json | results/exp5_review2.json | lsst_saturation/by_ebv_P0/d_sat_ebv_1p0_kpc | 1.922773101
+\defval{r2.lsst.ebv.p95}{0.72}  % json | results/exp5_review2.json | lsst_saturation/by_ebv_P0/ebv_p95 | 0.719999969
+\defval{r2.lsst.nr}{695}  % json | results/exp5_review2.json | lsst_saturation/sample_rmag/n_with_r | 695
+\defval{r2.lsst.nsat}{694}  % json | results/exp5_review2.json | lsst_saturation/sample_rmag/n_sat_lt16 | 694
+\defval{r2.lsst.nunsat}{1}  % json | results/exp5_review2.json | lsst_saturation/sample_rmag/n_unsat_ge16 | 1
+\defval{r2.lsst.pctsat}{99.9}  % json | results/exp5_review2.json | lsst_saturation/sample_rmag/pct_sat_lt16 | 99.85611511
+\defval{r2.lsst.rmed}{14.1}  % json | results/exp5_review2.json | lsst_saturation/sample_rmag/r_med | 14.1099
+\defval{r2.lsst.dsat.stmed}{4.4}  % json | results/exp5_review2.json | lsst_saturation/sample_rmag/d_sat_star_med_kpc | 4.422339072
+\defval{r2.lsst.dsat.stp05}{2.7}  % json | results/exp5_review2.json | lsst_saturation/sample_rmag/d_sat_star_p05_kpc | 2.685547443
+\defval{r2.lsst.dsat.stp95}{6.6}  % json | results/exp5_review2.json | lsst_saturation/sample_rmag/d_sat_star_p95_kpc | 6.628582586
+\defval{r2.B}{300}  % json | results/exp5_review2.json | B | 300
+\defval{r2.Bpymc}{50}  % json | results/exp5_mcmc.json | pymc_block_boot/B | 50
+\defval{r2.ex.maxdiff.all}{0.0003}  % json | results/exp5_review2.json | exact_paired/point_vs_pymc/max_abs_dM0_all | 0.0002701252867
+\defval{r2.ex.maxdiff.ir}{0.0001}  % json | results/exp5_review2.json | exact_paired/point_vs_pymc/max_abs_dM0_ir | 0.0001168558289
+\defval{r2.ex.dM0.Ks}{-0.002}  % json | results/exp5_review2.json | exact_paired/point_vs_pymc/dM0_Ks_exact | -0.002154295156
+\defval{r2.ex.rmse50}{0.0002}  % json | results/exp5_review2.json | exact_paired/pymc_vs_exact_50draws/rmse_all | 0.0002320843663
+\defval{r2.ex.rmse50.Ks}{0.0002}  % json | results/exp5_review2.json | exact_paired/pymc_vs_exact_50draws/rmse_Ks | 0.000190591225
+\defval{r2.ex.max50.all}{0.0013}  % json | results/exp5_review2.json | exact_paired/pymc_vs_exact_50draws/max_abs_all | 0.001287678153
+\defval{r2.pymc.rhat}{1.011}  % json | results/exp5_mcmc.json | pymc_block_boot/rhat_max | 1.011375592
+\defval{r2.pymc.margin.ir}{0.012}  % json | results/exp5_mcmc.json | pymc_block_boot/margin_ir_90 | 0.012
+\defval{r2.pymc.margin.all}{0.028}  % json | results/exp5_mcmc.json | pymc_block_boot/margin_all_90 | 0.028
+\defval{r2.pymc.Ks.sd}{0.006}  % json | results/exp5_mcmc.json | pymc_block_boot/by_band/Ks/dM0_sd | 0.005895488255
+\defval{r2.pymc.Ks.p2p5}{-0.012}  % json | results/exp5_mcmc.json | pymc_block_boot/by_band/Ks/dM0_p2.5 | -0.01165971782
+\defval{r2.pymc.Ks.p97p5}{+0.009}  % json | results/exp5_mcmc.json | pymc_block_boot/by_band/Ks/dM0_p97.5 | 0.009086239394
+\defval{r2.pymc.i.sd}{0.006}  % json | results/exp5_mcmc.json | pymc_block_boot/by_band/i/dM0_sd | 0.006280497021
+\defval{r2.pymc.i.p2p5}{+0.005}  % json | results/exp5_mcmc.json | pymc_block_boot/by_band/i/dM0_p2.5 | 0.005116982836
+\defval{r2.pymc.i.p97p5}{+0.029}  % json | results/exp5_mcmc.json | pymc_block_boot/by_band/i/dM0_p97.5 | 0.02898416329
+\defval{r2.pymc.Ks.sd4}{0.008}  % json | results/exp5_mcmc.json | pymc_block_boot/by_band/Ks/M0_dr4_sd | 0.008094261795
+\defval{r2.em.nom.mir}{0.012}  % json | results/exp5_review2.json | exact_paired/nominal/margin_ir_90 | 0.012
+\defval{r2.em.nom.mall}{0.031}  % json | results/exp5_review2.json | exact_paired/nominal/margin_all_90 | 0.031
+\defval{r2.em.nom.Ks}{-0.002}  % json | results/exp5_review2.json | exact_paired/nominal/hpx4/by_band/Ks/dM0 | -0.002154295156
+\defval{r2.em.nom.Ks.sd}{0.006}  % json | results/exp5_review2.json | exact_paired/nominal/hpx4/by_band/Ks/dM0_sd | 0.006007301085
+\defval{r2.em.nom.Ks.sdstar}{0.004}  % json | results/exp5_review2.json | exact_paired/nominal/star/by_band/Ks/dM0_sd | 0.00382161077
+\defval{r2.em.nom.Ks.sd8}{0.005}  % json | results/exp5_review2.json | exact_paired/nominal/hpx8/by_band/Ks/dM0_sd | 0.00534575454
+\defval{r2.em.nom.Ks.dev2p5}{-0.0122}  % json | results/exp5_review2.json | exact_paired/nominal/hpx4/by_band/Ks/dM0_dev2.5 | -0.01216659092
+\defval{r2.em.nom.Ks.dev97p5}{+0.0119}  % json | results/exp5_review2.json | exact_paired/nominal/hpx4/by_band/Ks/dM0_dev97.5 | 0.01188530277
+\defval{d.r2.em.nom.Ks.lo}{-0.014}  % derived | macros | a + b with r2.em.nom.Ks, r2.em.nom.Ks.dev2p5 | -0.01432088608
+\defval{d.r2.em.nom.Ks.hi}{+0.010}  % derived | macros | a + b with r2.em.nom.Ks, r2.em.nom.Ks.dev97p5 | 0.00973100761
+\defval{r2.em.nom.i}{+0.018}  % json | results/exp5_review2.json | exact_paired/nominal/hpx4/by_band/i/dM0 | 0.01828530115
+\defval{r2.em.nom.i.sd}{0.007}  % json | results/exp5_review2.json | exact_paired/nominal/hpx4/by_band/i/dM0_sd | 0.006643178835
+\defval{r2.em.nom.nequiv.star}{6}  % json | results/exp5_review2.json | exact_paired/nominal/star/n_equiv_001 | 6
+\defval{r2.em.nom.nequiv.hpx4}{0}  % json | results/exp5_review2.json | exact_paired/nominal/hpx4/n_equiv_001 | 0
+\defval{r2.em.f15.mir}{0.019}  % json | results/exp5_review2.json | paired_error_models/floor15/margin_ir_90 | 0.019
+\defval{r2.em.f15.mall}{0.036}  % json | results/exp5_review2.json | paired_error_models/floor15/margin_all_90 | 0.036
+\defval{r2.em.f15.Ks}{+0.007}  % json | results/exp5_review2.json | paired_error_models/floor15/hpx4/by_band/Ks/dM0 | 0.007121260123
+\defval{r2.em.f15.Ks.sd}{0.006}  % json | results/exp5_review2.json | paired_error_models/floor15/hpx4/by_band/Ks/dM0_sd | 0.006104830521
+\defval{r2.em.f15.Ks.sdstar}{0.005}  % json | results/exp5_review2.json | paired_error_models/floor15/star/by_band/Ks/dM0_sd | 0.005181030708
+\defval{r2.em.f15.Ks.sd8}{0.006}  % json | results/exp5_review2.json | paired_error_models/floor15/hpx8/by_band/Ks/dM0_sd | 0.006209291626
+\defval{r2.em.f15.Ks.dev2p5}{-0.0126}  % json | results/exp5_review2.json | paired_error_models/floor15/hpx4/by_band/Ks/dM0_dev2.5 | -0.01260621005
+\defval{r2.em.f15.Ks.dev97p5}{+0.0113}  % json | results/exp5_review2.json | paired_error_models/floor15/hpx4/by_band/Ks/dM0_dev97.5 | 0.01134515033
+\defval{d.r2.em.f15.Ks.lo}{-0.005}  % derived | macros | a + b with r2.em.f15.Ks, r2.em.f15.Ks.dev2p5 | -0.005484949923
+\defval{d.r2.em.f15.Ks.hi}{+0.018}  % derived | macros | a + b with r2.em.f15.Ks, r2.em.f15.Ks.dev97p5 | 0.01846641046
+\defval{r2.em.f15.i}{+0.021}  % json | results/exp5_review2.json | paired_error_models/floor15/hpx4/by_band/i/dM0 | 0.02111719548
+\defval{r2.em.f15.i.sd}{0.009}  % json | results/exp5_review2.json | paired_error_models/floor15/hpx4/by_band/i/dM0_sd | 0.008770592575
+\defval{r2.em.f15.nequiv.star}{0}  % json | results/exp5_review2.json | paired_error_models/floor15/star/n_equiv_001 | 0
+\defval{r2.em.f15.nequiv.hpx4}{0}  % json | results/exp5_review2.json | paired_error_models/floor15/hpx4/n_equiv_001 | 0
+\defval{r2.em.tau.mir}{0.019}  % json | results/exp5_review2.json | paired_error_models/tau/margin_ir_90 | 0.019
+\defval{r2.em.tau.mall}{0.019}  % json | results/exp5_review2.json | paired_error_models/tau/margin_all_90 | 0.019
+\defval{r2.em.tau.Ks}{-0.010}  % json | results/exp5_review2.json | paired_error_models/tau/hpx4/by_band/Ks/dM0 | -0.009949977708
+\defval{r2.em.tau.Ks.sd}{0.005}  % json | results/exp5_review2.json | paired_error_models/tau/hpx4/by_band/Ks/dM0_sd | 0.004866325429
+\defval{r2.em.tau.Ks.sdstar}{0.003}  % json | results/exp5_review2.json | paired_error_models/tau/star/by_band/Ks/dM0_sd | 0.003481163019
+\defval{r2.em.tau.Ks.sd8}{0.005}  % json | results/exp5_review2.json | paired_error_models/tau/hpx8/by_band/Ks/dM0_sd | 0.004943360937
+\defval{r2.em.tau.Ks.dev2p5}{-0.0085}  % json | results/exp5_review2.json | paired_error_models/tau/hpx4/by_band/Ks/dM0_dev2.5 | -0.008506305656
+\defval{r2.em.tau.Ks.dev97p5}{+0.0103}  % json | results/exp5_review2.json | paired_error_models/tau/hpx4/by_band/Ks/dM0_dev97.5 | 0.01026890996
+\defval{d.r2.em.tau.Ks.lo}{-0.018}  % derived | macros | a + b with r2.em.tau.Ks, r2.em.tau.Ks.dev2p5 | -0.01845628336
+\defval{d.r2.em.tau.Ks.hi}{+0.000}  % derived | macros | a + b with r2.em.tau.Ks, r2.em.tau.Ks.dev97p5 | 0.0003189322482
+\defval{r2.em.tau.i}{-0.010}  % json | results/exp5_review2.json | paired_error_models/tau/hpx4/by_band/i/dM0 | -0.009961804791
+\defval{r2.em.tau.i.sd}{0.005}  % json | results/exp5_review2.json | paired_error_models/tau/hpx4/by_band/i/dM0_sd | 0.004901482833
+\defval{r2.em.tau.nequiv.star}{0}  % json | results/exp5_review2.json | paired_error_models/tau/star/n_equiv_001 | 0
+\defval{r2.em.tau.nequiv.hpx4}{0}  % json | results/exp5_review2.json | paired_error_models/tau/hpx4/n_equiv_001 | 0
+\defval{r2.em.tauf15.mir}{0.019}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/margin_ir_90 | 0.019
+\defval{r2.em.tauf15.mall}{0.019}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/margin_all_90 | 0.019
+\defval{r2.em.tauf15.Ks}{-0.010}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/hpx4/by_band/Ks/dM0 | -0.01008100584
+\defval{r2.em.tauf15.Ks.sd}{0.005}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/hpx4/by_band/Ks/dM0_sd | 0.004760262893
+\defval{r2.em.tauf15.Ks.sdstar}{0.003}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/star/by_band/Ks/dM0_sd | 0.003460812839
+\defval{r2.em.tauf15.Ks.sd8}{0.005}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/hpx8/by_band/Ks/dM0_sd | 0.00486208335
+\defval{r2.em.tauf15.Ks.dev2p5}{-0.0082}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/hpx4/by_band/Ks/dM0_dev2.5 | -0.008176668301
+\defval{r2.em.tauf15.Ks.dev97p5}{+0.0102}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/hpx4/by_band/Ks/dM0_dev97.5 | 0.01019047274
+\defval{d.r2.em.tauf15.Ks.lo}{-0.018}  % derived | macros | a + b with r2.em.tauf15.Ks, r2.em.tauf15.Ks.dev2p5 | -0.01825767414
+\defval{d.r2.em.tauf15.Ks.hi}{+0.000}  % derived | macros | a + b with r2.em.tauf15.Ks, r2.em.tauf15.Ks.dev97p5 | 0.0001094668975
+\defval{r2.em.tauf15.i}{-0.010}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/hpx4/by_band/i/dM0 | -0.01011197067
+\defval{r2.em.tauf15.i.sd}{0.005}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/hpx4/by_band/i/dM0_sd | 0.00479149812
+\defval{r2.em.tauf15.nequiv.star}{0}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/star/n_equiv_001 | 0
+\defval{r2.em.tauf15.nequiv.hpx4}{0}  % json | results/exp5_review2.json | paired_error_models/tau_floor15/hpx4/n_equiv_001 | 0
+\defval{d.r2.em.nom.i.nsig}{2.8}  % derived | macros | |a| / b with r2.em.nom.i, r2.em.nom.i.sd | 2.752492685
+\defval{r2.cov.match.nsim}{60}  % json | results/exp5_review2.json | exact_paired/coverage_sim/matched_spatial/n_sim | 60
+\defval{r2.cov.match.bias}{+0.0005}  % json | results/exp5_review2.json | exact_paired/coverage_sim/matched_spatial/mean_bias_Ks | 0.0004905970264
+\defval{r2.cov.match.sdrat}{0.76}  % json | results/exp5_review2.json | exact_paired/coverage_sim/matched_spatial/sd_ratio_Ks | 0.7561844631
+\defval{r2.cov.match.c90}{73}  % json | results/exp5_review2.json | exact_paired/coverage_sim/matched_spatial/cov90_Ks; x100 | 73.33333333
+\defval{r2.cov.match.c95}{78}  % json | results/exp5_review2.json | exact_paired/coverage_sim/matched_spatial/cov95_Ks; x100 | 78.33333333
+\defval{r2.cov.match.c90c}{75}  % json | results/exp5_review2.json | exact_paired/coverage_sim/matched_spatial/cov90_centered_Ks; x100 | 75
+\defval{r2.cov.match.c95c}{77}  % json | results/exp5_review2.json | exact_paired/coverage_sim/matched_spatial/cov95_centered_Ks; x100 | 76.66666667
+\defval{r2.cov.mis.nsim}{60}  % json | results/exp5_review2.json | exact_paired/coverage_sim/misspec_tau_f15/n_sim | 60
+\defval{r2.cov.mis.bias}{+0.0076}  % json | results/exp5_review2.json | exact_paired/coverage_sim/misspec_tau_f15/mean_bias_Ks | 0.007574252988
+\defval{r2.cov.mis.sdrat}{0.78}  % json | results/exp5_review2.json | exact_paired/coverage_sim/misspec_tau_f15/sd_ratio_Ks | 0.777481623
+\defval{r2.cov.mis.c90}{60}  % json | results/exp5_review2.json | exact_paired/coverage_sim/misspec_tau_f15/cov90_Ks; x100 | 60
+\defval{r2.cov.mis.c95}{72}  % json | results/exp5_review2.json | exact_paired/coverage_sim/misspec_tau_f15/cov95_Ks; x100 | 71.66666667
+\defval{r2.cov.mis.c90c}{78}  % json | results/exp5_review2.json | exact_paired/coverage_sim/misspec_tau_f15/cov90_centered_Ks; x100 | 78.33333333
+\defval{r2.cov.mis.c95c}{85}  % json | results/exp5_review2.json | exact_paired/coverage_sim/misspec_tau_f15/cov95_centered_Ks; x100 | 85
+\defval{r2.dp.B}{200}  % json | results/exp5_review2.json | free_dplx/B | 200
+\defval{r2.dp.base.dr3}{+27.1}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/dplx/dr3 | 27.1177841
+\defval{r2.dp.base.dr3sd}{12.5}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/dplx/dr3_sd | 12.48452568
+\defval{r2.dp.base.dr4}{+5.7}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/dplx/dr4 | 5.675754457
+\defval{r2.dp.base.dr4sd}{8.8}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/dplx/dr4_sd | 8.7887692
+\defval{r2.dp.base.diff}{-21.4}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/dplx/diff | -21.44202964
+\defval{r2.dp.base.difflo}{-39.4}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/dplx/diff_lo95 | -39.41401148
+\defval{r2.dp.base.diffhi}{-9.2}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/dplx/diff_hi95 | -9.162071503
+\defval{r2.dp.base.dM0}{+0.064}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/by_band/Ks/dM0 | 0.06370632758
+\defval{r2.dp.base.dM0sd}{0.024}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/by_band/Ks/dM0_sd | 0.02408085812
+\defval{r2.dp.base.dev2p5}{-0.0377}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/by_band/Ks/dM0_dev2.5 | -0.03770964701
+\defval{r2.dp.base.dev97p5}{+0.0517}  % json | results/exp5_review2.json | free_dplx/real_data/baseline_flat_mu/hpx4/by_band/Ks/dM0_dev97.5 | 0.05168666569
+\defval{d.r2.dp.base.lo}{+0.026}  % derived | macros | a + b with r2.dp.base.dM0, r2.dp.base.dev2p5 | 0.02599668057
+\defval{d.r2.dp.base.hi}{+0.115}  % derived | macros | a + b with r2.dp.base.dM0, r2.dp.base.dev97p5 | 0.1153929933
+\defval{r2.dp.pop.dr3}{-3.7}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/dplx/dr3 | -3.692730965
+\defval{r2.dp.pop.dr3sd}{9.4}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/dplx/dr3_sd | 9.415716526
+\defval{r2.dp.pop.dr4}{-2.6}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/dplx/dr4 | -2.575187482
+\defval{r2.dp.pop.dr4sd}{8.2}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/dplx/dr4_sd | 8.219796972
+\defval{r2.dp.pop.diff}{+1.1}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/dplx/diff | 1.117543483
+\defval{r2.dp.pop.difflo}{-11.3}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/dplx/diff_lo95 | -11.27513495
+\defval{r2.dp.pop.diffhi}{+8.8}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/dplx/diff_hi95 | 8.835643147
+\defval{r2.dp.pop.dM0}{-0.015}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/by_band/Ks/dM0 | -0.01547316448
+\defval{r2.dp.pop.dM0sd}{0.016}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/by_band/Ks/dM0_sd | 0.01558093768
+\defval{r2.dp.pop.dev2p5}{-0.0210}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/by_band/Ks/dM0_dev2.5 | -0.02095113566
+\defval{r2.dp.pop.dev97p5}{+0.0368}  % json | results/exp5_review2.json | free_dplx/real_data/tau_pop_mu/hpx4/by_band/Ks/dM0_dev97.5 | 0.03677288069
+\defval{d.r2.dp.pop.lo}{-0.036}  % derived | macros | a + b with r2.dp.pop.dM0, r2.dp.pop.dev2p5 | -0.03642430014
+\defval{d.r2.dp.pop.hi}{+0.021}  % derived | macros | a + b with r2.dp.pop.dM0, r2.dp.pop.dev97p5 | 0.02129971621
+\defval{r2.dp.pt.tf.dr3}{+64.8}  % json | results/exp5_review2.json | free_dplx/real_data/point_checks/tau_flat_mu/dr3_dplx | 64.78061988
+\defval{r2.dp.pt.tf.dr4}{+63.9}  % json | results/exp5_review2.json | free_dplx/real_data/point_checks/tau_flat_mu/dr4_dplx | 63.85368257
+\defval{r2.dp.pt.popf15.dr3}{-1.0}  % json | results/exp5_review2.json | free_dplx/real_data/point_checks/tau_f15_pop_mu/dr3_dplx | -0.9592748201
+\defval{r2.dp.pt.popf15.dr4}{+0.0}  % json | results/exp5_review2.json | free_dplx/real_data/point_checks/tau_f15_pop_mu/dr4_dplx | 0.01281901821
+\defval{r2.dpsim.ind.0.dr3}{+5.8}  % json | results/exp5_review2.json | free_dplx/recovery_sims/indep_matched/true_0/dr3_med | 5.805031706
+\defval{r2.dpsim.ind.0.dr4}{+6.2}  % json | results/exp5_review2.json | free_dplx/recovery_sims/indep_matched/true_0/dr4_med | 6.200383403
+\defval{r2.dpsim.ind.0.dM0}{-0.001}  % json | results/exp5_review2.json | free_dplx/recovery_sims/indep_matched/true_0/dM0_Ks_med | -0.0005436252348
+\defval{r2.dpsim.ind.10.dr3}{+15.8}  % json | results/exp5_review2.json | free_dplx/recovery_sims/indep_matched/true_10/dr3_med | 15.75804263
+\defval{r2.dpsim.ind.10.dr4}{+16.2}  % json | results/exp5_review2.json | free_dplx/recovery_sims/indep_matched/true_10/dr4_med | 16.22132863
+\defval{r2.dpsim.ind.10.dM0}{-0.001}  % json | results/exp5_review2.json | free_dplx/recovery_sims/indep_matched/true_10/dM0_Ks_med | -0.001365913033
+\defval{r2.dpsim.ind.25.dr3}{+30.6}  % json | results/exp5_review2.json | free_dplx/recovery_sims/indep_matched/true_25/dr3_med | 30.59270248
+\defval{r2.dpsim.ind.25.dr4}{+31.1}  % json | results/exp5_review2.json | free_dplx/recovery_sims/indep_matched/true_25/dr4_med | 31.1341346
+\defval{r2.dpsim.ind.25.dM0}{-0.001}  % json | results/exp5_review2.json | free_dplx/recovery_sims/indep_matched/true_25/dM0_Ks_med | -0.001243864952
+\defval{r2.dpsim.ti.0.dr3}{+48.1}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_indep/true_0/dr3_med | 48.06079539
+\defval{r2.dpsim.ti.0.dr4}{+32.1}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_indep/true_0/dr4_med | 32.0529242
+\defval{r2.dpsim.ti.0.dM0}{+0.055}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_indep/true_0/dM0_Ks_med | 0.05521257752
+\defval{r2.dpsim.ti.10.dr3}{+57.5}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_indep/true_10/dr3_med | 57.46994595
+\defval{r2.dpsim.ti.10.dr4}{+41.2}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_indep/true_10/dr4_med | 41.17634013
+\defval{r2.dpsim.ti.10.dM0}{+0.054}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_indep/true_10/dM0_Ks_med | 0.05438175688
+\defval{r2.dpsim.ti.25.dr3}{+72.4}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_indep/true_25/dr3_med | 72.4120243
+\defval{r2.dpsim.ti.25.dr4}{+56.1}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_indep/true_25/dr4_med | 56.14276783
+\defval{r2.dpsim.ti.25.dM0}{+0.054}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_indep/true_25/dM0_Ks_med | 0.05441433351
+\defval{r2.dpsim.tfi.0.dr3}{+47.3}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_indep/true_0/dr3_med | 47.34226478
+\defval{r2.dpsim.tfi.0.dr4}{+28.8}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_indep/true_0/dr4_med | 28.82743284
+\defval{r2.dpsim.tfi.0.dM0}{+0.058}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_indep/true_0/dM0_Ks_med | 0.05818429392
+\defval{r2.dpsim.tfi.10.dr3}{+57.3}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_indep/true_10/dr3_med | 57.3195301
+\defval{r2.dpsim.tfi.10.dr4}{+38.8}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_indep/true_10/dr4_med | 38.80265794
+\defval{r2.dpsim.tfi.10.dM0}{+0.058}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_indep/true_10/dM0_Ks_med | 0.05811921655
+\defval{r2.dpsim.tfi.25.dr3}{+72.3}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_indep/true_25/dr3_med | 72.26301418
+\defval{r2.dpsim.tfi.25.dr4}{+53.7}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_indep/true_25/dr4_med | 53.72086943
+\defval{r2.dpsim.tfi.25.dM0}{+0.057}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_indep/true_25/dM0_Ks_med | 0.05736170146
+\defval{r2.dpsim.tf.0.dr3}{+58.8}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_flat/true_0/dr3_med | 58.7786157
+\defval{r2.dpsim.tf.0.dr4}{+58.4}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_flat/true_0/dr4_med | 58.35902114
+\defval{r2.dpsim.tf.0.dM0}{+0.001}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_flat/true_0/dM0_Ks_med | 0.0008904694345
+\defval{r2.dpsim.tf.10.dr3}{+69.5}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_flat/true_10/dr3_med | 69.51736974
+\defval{r2.dpsim.tf.10.dr4}{+68.9}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_flat/true_10/dr4_med | 68.90464732
+\defval{r2.dpsim.tf.10.dM0}{+0.002}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_flat/true_10/dM0_Ks_med | 0.001599489849
+\defval{r2.dpsim.tf.25.dr3}{+84.4}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_flat/true_25/dr3_med | 84.44611057
+\defval{r2.dpsim.tf.25.dr4}{+83.0}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_flat/true_25/dr4_med | 82.95035423
+\defval{r2.dpsim.tf.25.dM0}{+0.001}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_flat/true_25/dM0_Ks_med | 0.0007267757394
+\defval{r2.dpsim.tp.0.dr3}{+1.4}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_pop/true_0/dr3_med | 1.350618805
+\defval{r2.dpsim.tp.0.dr4}{+3.1}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_pop/true_0/dr4_med | 3.097418582
+\defval{r2.dpsim.tp.0.dM0}{-0.002}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_pop/true_0/dM0_Ks_med | -0.002397980665
+\defval{r2.dpsim.tp.10.dr3}{+11.3}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_pop/true_10/dr3_med | 11.33327632
+\defval{r2.dpsim.tp.10.dr4}{+13.3}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_pop/true_10/dr4_med | 13.25952953
+\defval{r2.dpsim.tp.10.dM0}{-0.003}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_pop/true_10/dM0_Ks_med | -0.002766155226
+\defval{r2.dpsim.tp.25.dr3}{+25.7}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_pop/true_25/dr3_med | 25.71505366
+\defval{r2.dpsim.tp.25.dr4}{+26.9}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_pop/true_25/dr4_med | 26.90602876
+\defval{r2.dpsim.tp.25.dM0}{-0.002}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_to_tau_pop/true_25/dM0_Ks_med | -0.002489733265
+\defval{r2.dpsim.tfp.0.dr3}{+0.5}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_tau_pop/true_0/dr3_med | 0.4703093649
+\defval{r2.dpsim.tfp.0.dr4}{-1.3}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_tau_pop/true_0/dr4_med | -1.308057305
+\defval{r2.dpsim.tfp.0.dM0}{+0.001}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_tau_pop/true_0/dM0_Ks_med | 0.0006787797561
+\defval{r2.dpsim.tfp.10.dr3}{+8.3}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_tau_pop/true_10/dr3_med | 8.337153412
+\defval{r2.dpsim.tfp.10.dr4}{+8.3}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_tau_pop/true_10/dr4_med | 8.288524186
+\defval{r2.dpsim.tfp.10.dM0}{-0.001}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_tau_pop/true_10/dM0_Ks_med | -0.0006111320743
+\defval{r2.dpsim.tfp.25.dr3}{+22.5}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_tau_pop/true_25/dr3_med | 22.49976507
+\defval{r2.dpsim.tfp.25.dr4}{+22.7}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_tau_pop/true_25/dr4_med | 22.73477943
+\defval{r2.dpsim.tfp.25.dM0}{+0.000}  % json | results/exp5_review2.json | free_dplx/recovery_sims/tau_f15_to_tau_pop/true_25/dM0_Ks_med | -0.00012333659
+\defval{r2.wc19.R.W1}{0.121}  % json | results/exp5_mcmc.json | mir_wangchen19/R_wc19/W1 | 0.1209
+\defval{r2.wc19.W1.M0}{1.010}  % json | results/exp5_mcmc.json | mir_wangchen19/DR4/M0[8] | 1.010103378
+\defval{r2.wc19.W1.alpha}{-3.323}  % json | results/exp5_mcmc.json | mir_wangchen19/DR4/alpha[8] | -3.323298687
+\defval{r2.wc19.W1.s}{0.196}  % json | results/exp5_mcmc.json | mir_wangchen19/DR4/sigma_int[8] | 0.1959153844
+\defval{r2.wc19.W1.dr43}{-0.002}  % json | results/exp5_mcmc.json | mir_wangchen19 DR4-DR3 M0[8] | -0.001539849843
+\defval{d.r2.wc19.W1.dM0}{+0.019}  % derived | macros | a - b with r2.wc19.W1.M0, pl.dr4bias.W1.M0 | 0.01923643566
+\defval{d.r2.wc19.W1.da}{+0.026}  % derived | macros | a - b with r2.wc19.W1.alpha, pl.dr4bias.W1.alpha | 0.02616504283
+\defval{d.r2.wc19.W1.ds}{+0.0002}  % derived | macros | a - b with r2.wc19.W1.s, pl.dr4bias.W1.s | 0.0002255549216
+\defval{r2.wc19.R.W2}{0.081}  % json | results/exp5_mcmc.json | mir_wangchen19/R_wc19/W2 | 0.0806
+\defval{r2.wc19.W2.M0}{1.030}  % json | results/exp5_mcmc.json | mir_wangchen19/DR4/M0[9] | 1.029734137
+\defval{r2.wc19.W2.alpha}{-3.329}  % json | results/exp5_mcmc.json | mir_wangchen19/DR4/alpha[9] | -3.328527904
+\defval{r2.wc19.W2.s}{0.201}  % json | results/exp5_mcmc.json | mir_wangchen19/DR4/sigma_int[9] | 0.2011217396
+\defval{r2.wc19.W2.dr43}{-0.002}  % json | results/exp5_mcmc.json | mir_wangchen19 DR4-DR3 M0[9] | -0.001949139648
+\defval{d.r2.wc19.W2.dM0}{+0.009}  % derived | macros | a - b with r2.wc19.W2.M0, pl.dr4bias.W2.M0 | 0.008770857263
+\defval{d.r2.wc19.W2.da}{+0.012}  % derived | macros | a - b with r2.wc19.W2.alpha, pl.dr4bias.W2.alpha | 0.01158792416
+\defval{d.r2.wc19.W2.ds}{+0.0003}  % derived | macros | a - b with r2.wc19.W2.s, pl.dr4bias.W2.s | 0.0003111181475
+\defval{r2.wc19.R.W3}{0.124}  % json | results/exp5_mcmc.json | mir_wangchen19/R_wc19/W3 | 0.124
+\defval{r2.wc19.W3.M0}{0.872}  % json | results/exp5_mcmc.json | mir_wangchen19/DR4/M0[10] | 0.8724121115
+\defval{r2.wc19.W3.alpha}{-3.114}  % json | results/exp5_mcmc.json | mir_wangchen19/DR4/alpha[10] | -3.114468224
+\defval{r2.wc19.W3.s}{0.333}  % json | results/exp5_mcmc.json | mir_wangchen19/DR4/sigma_int[10] | 0.3334764278
+\defval{r2.wc19.W3.dr43}{-0.011}  % json | results/exp5_mcmc.json | mir_wangchen19 DR4-DR3 M0[10] | -0.01089274467
+\defval{d.r2.wc19.W3.dM0}{-0.034}  % derived | macros | a - b with r2.wc19.W3.M0, pl.dr4bias.W3.M0 | -0.03420034932
+\defval{d.r2.wc19.W3.da}{-0.050}  % derived | macros | a - b with r2.wc19.W3.alpha, pl.dr4bias.W3.alpha | -0.04974249274
+\defval{d.r2.wc19.W3.ds}{-0.0003}  % derived | macros | a - b with r2.wc19.W3.s, pl.dr4bias.W3.s | -0.0002812034886
+\defval{r2.wc19.gkmax}{0.0004}  % json | results/exp5_mcmc.json | max|mir_wangchen19 DR4 M0 - baseline| over g-Ks | 0.0004001787053
+\defval{r2.b19.dr3.med}{-0.005}  % json | results/exp5_review2.json | dust_harmonized/a1_vs_b19_dr3_native/median | -0.005
+\defval{r2.b19.dr3.ratio}{0.99}  % json | results/exp5_review2.json | dust_harmonized/a1_vs_b19_dr3_native/ratio | 0.9855072464
+\defval{r2.b19.h.e23.ratio}{1.12}  % json | results/exp5_review2.json | dust_harmonized/harmonized_0884_comparisons/e23/ratio | 1.121284618
+\defval{r2.b19.h.e23.med}{+0.028}  % json | results/exp5_review2.json | dust_harmonized/harmonized_0884_comparisons/e23/median | 0.028301674
+\defval{r2.b19.h.gsp.ratio}{1.40}  % json | results/exp5_review2.json | dust_harmonized/harmonized_0884_comparisons/gsp/ratio | 1.395493624
+\defval{r2.b19.h.dM0.max}{0.144}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_dM0_absmax | 0.1440312294
+\defval{r2.b19.h.dr43.Ks}{-0.003}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_dr43_Ks | -0.002638663367
+\defval{r2.b19.h.g.dM0}{+0.144}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/g/dM0 | 0.1440312294
+\defval{r2.b19.h.g.da}{+0.190}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/g/dalpha | 0.1903794311
+\defval{r2.b19.g19.g.dM0}{+0.047}  % json | results/exp5_review2.json | dust_harmonized/refit_g19_native_shifts_dr4/g/dM0 | 0.04694864884
+\defval{r2.b19.h.r.dM0}{+0.109}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/r/dM0 | 0.1090421595
+\defval{r2.b19.h.r.da}{+0.154}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/r/dalpha | 0.153813218
+\defval{r2.b19.g19.r.dM0}{+0.037}  % json | results/exp5_review2.json | dust_harmonized/refit_g19_native_shifts_dr4/r/dM0 | 0.03651301448
+\defval{r2.b19.h.i.dM0}{+0.081}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/i/dM0 | 0.08146831032
+\defval{r2.b19.h.i.da}{+0.118}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/i/dalpha | 0.1183099743
+\defval{r2.b19.g19.i.dM0}{+0.035}  % json | results/exp5_review2.json | dust_harmonized/refit_g19_native_shifts_dr4/i/dM0 | 0.03499663381
+\defval{r2.b19.h.Ks.dM0}{+0.013}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/Ks/dM0 | 0.01336387275
+\defval{r2.b19.h.Ks.da}{+0.019}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/Ks/dalpha | 0.01867531833
+\defval{r2.b19.g19.Ks.dM0}{+0.020}  % json | results/exp5_review2.json | dust_harmonized/refit_g19_native_shifts_dr4/Ks/dM0 | 0.01960695231
+\defval{r2.b19.h.W1.dM0}{+0.007}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/W1/dM0 | 0.006723512426
+\defval{r2.b19.h.W1.da}{+0.010}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/W1/dalpha | 0.009534340955
+\defval{r2.b19.g19.W1.dM0}{+0.023}  % json | results/exp5_review2.json | dust_harmonized/refit_g19_native_shifts_dr4/W1/dM0 | 0.02348963459
+\defval{r2.b19.h.W3.dM0}{+0.000}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/W3/dM0 | -0.0001859153465
+\defval{r2.b19.h.W3.da}{-0.001}  % json | results/exp5_review2.json | dust_harmonized/refit_0884_shifts_dr4/W3/dalpha | -0.001453981214
+\defval{r2.b19.g19.W3.dM0}{-0.030}  % json | results/exp5_review2.json | dust_harmonized/refit_g19_native_shifts_dr4/W3/dM0 | -0.02970279331
+\defval{r2.b19.g19.max}{0.047}  % json | results/exp5_review2.json | dust_harmonized/refit_g19_native_dM0_absmax | 0.04694864884
+\defval{r2.diag.fix.rhat}{1.005}  % json | results/exp5_mcmc.json | max rhat over all fixed-offset fits | 1.005019803
+\defval{r2.diag.fix.latrhat}{1.008}  % json | results/exp5_mcmc.json | max latent rhat over all fixed-offset fits | 1.007929884
+\defval{r2.diag.fix.essb}{840}  % json | results/exp5_mcmc.json | min ess_bulk over all fixed-offset fits | 840.1341225
+\defval{r2.diag.fix.esst}{1{,}336}  % json | results/exp5_mcmc.json | min ess_tail over all fixed-offset fits | 1335.608636
+\defval{r2.diag.dr4.essb}{2{,}157}  % json | results/exp5_mcmc.json | min ess_bulk over all DR4 fixed-offset fits | 2156.981036
+\defval{r2.diag.dr4.esst}{2{,}272}  % json | results/exp5_mcmc.json | min ess_tail over all DR4 fixed-offset fits | 2272.349422
+\defval{r2.diag.div.tot}{0}  % json | results/exp5_mcmc.json | sum divergences over reported fits | 0
+\defval{r2.diag.td.tot}{0}  % json | results/exp5_mcmc.json | sum max_treedepth over reported fits | 0
+\defval{r2.diag.orth.rhat}{1.002}  % json | results/exp5_mcmc.json | max rhat over orthogonalized dplx fits | 1.002142466
+\defval{r2.diag.orth.esst}{5{,}115}  % json | results/exp5_mcmc.json | min ess_tail over orthogonalized dplx fits | 5115.151281
+\defval{r2.diag.orig4.rhat}{1.021}  % json | results/exp5_mcmc.json | diagnostics/DR4 bias + dplx (orig)/diag/rhat_max | 1.021376271
+\defval{r2.diag.orig4.essb}{148}  % json | results/exp5_mcmc.json | DR4 bias+dplx (orig) ess_bulk_min | 147.6584917
+\defval{r2.diag.orig4.esst}{300}  % json | results/exp5_mcmc.json | DR4 bias+dplx (orig) ess_tail_min | 299.5246745
+\defval{r2.diag.orth3.essb}{3{,}846}  % json | results/exp5_mcmc.json | DR3 Z5+dplx (orth) ess_bulk_min | 3846.408616
+\defval{r2.diag.orth4.essb}{8{,}393}  % json | results/exp5_mcmc.json | DR4 bias+dplx (orth) ess_bulk_min | 8393.475041
+\defval{r2.diag.orth4.dplx}{+5.7}  % json | results/exp5_mcmc.json | diagnostics/DR4 bias + dplx (orth)/dplx_uas | 5.687601278
+\defval{r2.diag.orth4.dplxsd}{2.4}  % json | results/exp5_mcmc.json | diagnostics/DR4 bias + dplx (orth)/dplx_sd_uas | 2.367276406
+\defval{r2.diag.orth3.dplx}{+27.0}  % json | results/exp5_mcmc.json | diagnostics/DR3 Z5 + dplx (orth)/dplx_uas | 27.00503543
+\defval{r2.diag.orth3.dplxsd}{2.3}  % json | results/exp5_mcmc.json | diagnostics/DR3 Z5 + dplx (orth)/dplx_sd_uas | 2.324737824
+\defval{r2.diag.orth4.M0Ks}{0.990}  % json | results/exp5_mcmc.json | DR4 bias+dplx (orth) M0_Ks | 0.9902303653
+\defval{r2.diag.orth3.M0Ks}{0.927}  % json | results/exp5_mcmc.json | DR3 Z5+dplx (orth) M0_Ks | 0.9269521245
+\defval{r2.feh.lf15.Ks}{-0.167}  % json | results/exp5_mcmc.json | feh_pymc/lamost_f15/beta[Ks] | -0.1666531326
+\defval{r2.feh.lf15.Kssd}{0.023}  % json | results/exp5_mcmc.json | feh_pymc/lamost_f15/beta_sd[Ks] | 0.02307192198
+\defval{d.r2.feh.lf15.nsig}{7.2}  % derived | macros | |a| / b with r2.feh.lf15.Ks, r2.feh.lf15.Kssd | 7.223201114
+\defval{r2.feh.lf15.ir}{-0.165}  % json | results/exp5_mcmc.json | feh_pymc/lamost_f15/beta_ir_mean | -0.1645252138
+\defval{r2.feh.lf15.irsd}{0.014}  % json | results/exp5_mcmc.json | feh_pymc/lamost_f15/beta_ir_sd | 0.01424778621
+\defval{r2.feh.lf15.opt}{-0.143}  % json | results/exp5_mcmc.json | feh_pymc/lamost_f15/beta_opt_mean | -0.1432547362
+\defval{r2.feh.lf15.optsd}{0.026}  % json | results/exp5_mcmc.json | feh_pymc/lamost_f15/beta_opt_sd | 0.02641256054
+\defval{r2.feh.xsf15.Ks}{-0.089}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_f15/beta[Ks] | -0.08949778622
+\defval{r2.feh.xsf15.Kssd}{0.020}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_f15/beta_sd[Ks] | 0.01981521192
+\defval{d.r2.feh.xsf15.nsig}{4.5}  % derived | macros | |a| / b with r2.feh.xsf15.Ks, r2.feh.xsf15.Kssd | 4.51662019
+\defval{r2.feh.xsf15.ir}{-0.084}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_f15/beta_ir_mean | -0.08379056031
+\defval{r2.feh.xsf15.irsd}{0.012}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_f15/beta_ir_sd | 0.01200747897
+\defval{r2.feh.xsf15.opt}{-0.054}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_f15/beta_opt_mean | -0.05388506983
+\defval{r2.feh.xsf15.optsd}{0.022}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_f15/beta_opt_sd | 0.02194611446
+\defval{r2.feh.xaf15.Ks}{-0.127}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_f15/beta[Ks] | -0.1265710905
+\defval{r2.feh.xaf15.Kssd}{0.009}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_f15/beta_sd[Ks] | 0.009415381657
+\defval{d.r2.feh.xaf15.nsig}{13.4}  % derived | macros | |a| / b with r2.feh.xaf15.Ks, r2.feh.xaf15.Kssd | 13.4430122
+\defval{r2.feh.xaf15.ir}{-0.119}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_f15/beta_ir_mean | -0.1187833022
+\defval{r2.feh.xaf15.irsd}{0.006}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_f15/beta_ir_sd | 0.005858228112
+\defval{r2.feh.xaf15.opt}{-0.074}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_f15/beta_opt_mean | -0.07437047104
+\defval{r2.feh.xaf15.optsd}{0.008}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_f15/beta_opt_sd | 0.008208568031
+\defval{r2.feh.ltau.Ks}{-0.169}  % json | results/exp5_mcmc.json | feh_pymc/lamost_tau/beta[Ks] | -0.1693666204
+\defval{r2.feh.ltau.Kssd}{0.045}  % json | results/exp5_mcmc.json | feh_pymc/lamost_tau/beta_sd[Ks] | 0.04502991463
+\defval{d.r2.feh.ltau.nsig}{3.8}  % derived | macros | |a| / b with r2.feh.ltau.Ks, r2.feh.ltau.Kssd | 3.761202341
+\defval{r2.feh.ltau.ir}{-0.169}  % json | results/exp5_mcmc.json | feh_pymc/lamost_tau/beta_ir_mean | -0.1694279772
+\defval{r2.feh.ltau.irsd}{0.045}  % json | results/exp5_mcmc.json | feh_pymc/lamost_tau/beta_ir_sd | 0.04489559461
+\defval{r2.feh.ltau.opt}{-0.138}  % json | results/exp5_mcmc.json | feh_pymc/lamost_tau/beta_opt_mean | -0.1380177842
+\defval{r2.feh.ltau.optsd}{0.051}  % json | results/exp5_mcmc.json | feh_pymc/lamost_tau/beta_opt_sd | 0.05097461801
+\defval{r2.feh.ltau.tau}{0.24}  % json | results/exp5_mcmc.json | feh_pymc/lamost_tau/tau | 0.2357650353
+\defval{r2.feh.xstau.Ks}{-0.101}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_tau/beta[Ks] | -0.1008548574
+\defval{r2.feh.xstau.Kssd}{0.037}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_tau/beta_sd[Ks] | 0.03702593228
+\defval{d.r2.feh.xstau.nsig}{2.7}  % derived | macros | |a| / b with r2.feh.xstau.Ks, r2.feh.xstau.Kssd | 2.723897853
+\defval{r2.feh.xstau.ir}{-0.093}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_tau/beta_ir_mean | -0.09346663633
+\defval{r2.feh.xstau.irsd}{0.037}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_tau/beta_ir_sd | 0.0369522603
+\defval{r2.feh.xstau.opt}{-0.049}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_tau/beta_opt_mean | -0.04895107841
+\defval{r2.feh.xstau.optsd}{0.041}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_tau/beta_opt_sd | 0.04143542723
+\defval{r2.feh.xstau.tau}{0.24}  % json | results/exp5_mcmc.json | feh_pymc/xp_same_tau/tau | 0.2386024147
+\defval{r2.feh.xatau.Ks}{-0.117}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_tau/beta[Ks] | -0.1167279336
+\defval{r2.feh.xatau.Kssd}{0.020}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_tau/beta_sd[Ks] | 0.01996489862
+\defval{d.r2.feh.xatau.nsig}{5.8}  % derived | macros | |a| / b with r2.feh.xatau.Ks, r2.feh.xatau.Kssd | 5.846657966
+\defval{r2.feh.xatau.ir}{-0.108}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_tau/beta_ir_mean | -0.1084079332
+\defval{r2.feh.xatau.irsd}{0.020}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_tau/beta_ir_sd | 0.01989280785
+\defval{r2.feh.xatau.opt}{-0.060}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_tau/beta_opt_mean | -0.0598952692
+\defval{r2.feh.xatau.optsd}{0.021}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_tau/beta_opt_sd | 0.02063424728
+\defval{r2.feh.xatau.tau}{0.27}  % json | results/exp5_mcmc.json | feh_pymc/xp_all_tau/tau | 0.2677430455
+\defval{r2.feh.leiv0.Ks}{-0.242}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f0/beta[Ks] | -0.2420321545
+\defval{r2.feh.leiv0.Kssd}{0.036}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f0/beta_sd[Ks] | 0.03616457535
+\defval{d.r2.feh.leiv0.nsig}{6.7}  % derived | macros | |a| / b with r2.feh.leiv0.Ks, r2.feh.leiv0.Kssd | 6.692520296
+\defval{r2.feh.leiv0.ir}{-0.241}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f0/beta_ir_mean | -0.2410639976
+\defval{r2.feh.leiv0.irsd}{0.019}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f0/beta_ir_sd | 0.0187559396
+\defval{r2.feh.leiv0.opt}{-0.252}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f0/beta_opt_mean | -0.2519353198
+\defval{r2.feh.leiv0.optsd}{0.032}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f0/beta_opt_sd | 0.03211196261
+\defval{r2.feh.leiv15.Ks}{-0.254}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f15/beta[Ks] | -0.2535771347
+\defval{r2.feh.leiv15.Kssd}{0.023}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f15/beta_sd[Ks] | 0.02309062296
+\defval{d.r2.feh.leiv15.nsig}{11.0}  % derived | macros | |a| / b with r2.feh.leiv15.Ks, r2.feh.leiv15.Kssd | 10.98182302
+\defval{r2.feh.leiv15.ir}{-0.253}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f15/beta_ir_mean | -0.2532153992
+\defval{r2.feh.leiv15.irsd}{0.016}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f15/beta_ir_sd | 0.01612273015
+\defval{r2.feh.leiv15.opt}{-0.245}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f15/beta_opt_mean | -0.2448983267
+\defval{r2.feh.leiv15.optsd}{0.029}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_f15/beta_opt_sd | 0.02935088646
+\defval{r2.feh.leivtau.Ks}{-0.179}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_tau/beta[Ks] | -0.1793968291
+\defval{r2.feh.leivtau.Kssd}{0.047}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_tau/beta_sd[Ks] | 0.04659570254
+\defval{d.r2.feh.leivtau.nsig}{3.9}  % derived | macros | |a| / b with r2.feh.leivtau.Ks, r2.feh.leivtau.Kssd | 3.850072417
+\defval{r2.feh.leivtau.ir}{-0.180}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_tau/beta_ir_mean | -0.1797549976
+\defval{r2.feh.leivtau.irsd}{0.047}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_tau/beta_ir_sd | 0.04650526912
+\defval{r2.feh.leivtau.opt}{-0.152}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_tau/beta_opt_mean | -0.1521155122
+\defval{r2.feh.leivtau.optsd}{0.052}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_tau/beta_opt_sd | 0.05235800519
+\defval{r2.feh.leivtau.tau}{0.24}  % json | results/exp5_mcmc.json | feh_pymc/lamost_eiv_tau/tau | 0.2351871518
+\defval{r2.fehb.lam.base.sd}{0.056}  % json | results/exp5_review2.json | feh_boot/lamost_330/base/hpx4/beta_Ks_sd | 0.05592269977
+\defval{r2.fehb.lam.base.lo}{-0.283}  % json | results/exp5_review2.json | feh_boot/lamost_330/base/hpx4/beta_Ks_lo95 | -0.282690693
+\defval{r2.fehb.lam.base.hi}{-0.070}  % json | results/exp5_review2.json | feh_boot/lamost_330/base/hpx4/beta_Ks_hi95 | -0.06957168315
+\defval{r2.fehb.lam.base.pt}{-0.172}  % json | results/exp5_review2.json | feh_boot/lamost_330/base/beta_Ks | -0.1717957494
+\defval{r2.fehb.lam.tau.sd}{0.056}  % json | results/exp5_review2.json | feh_boot/lamost_330/tau/hpx4/beta_Ks_sd | 0.05585808149
+\defval{r2.fehb.lam.tau.lo}{-0.278}  % json | results/exp5_review2.json | feh_boot/lamost_330/tau/hpx4/beta_Ks_lo95 | -0.2783933771
+\defval{r2.fehb.lam.tau.hi}{-0.064}  % json | results/exp5_review2.json | feh_boot/lamost_330/tau/hpx4/beta_Ks_hi95 | -0.06405129112
+\defval{r2.fehb.lam.tau.pt}{-0.169}  % json | results/exp5_review2.json | feh_boot/lamost_330/tau/beta_Ks | -0.1692260972
+\defval{r2.fehb.xps.base.sd}{0.043}  % json | results/exp5_review2.json | feh_boot/xp_330/base/hpx4/beta_Ks_sd | 0.04260870556
+\defval{r2.fehb.xps.base.lo}{-0.202}  % json | results/exp5_review2.json | feh_boot/xp_330/base/hpx4/beta_Ks_lo95 | -0.2019286474
+\defval{r2.fehb.xps.base.hi}{-0.032}  % json | results/exp5_review2.json | feh_boot/xp_330/base/hpx4/beta_Ks_hi95 | -0.03225294136
+\defval{r2.fehb.xps.base.pt}{-0.101}  % json | results/exp5_review2.json | feh_boot/xp_330/base/beta_Ks | -0.100752018
+\defval{r2.fehb.xps.tau.sd}{0.041}  % json | results/exp5_review2.json | feh_boot/xp_330/tau/hpx4/beta_Ks_sd | 0.04062784489
+\defval{r2.fehb.xps.tau.lo}{-0.197}  % json | results/exp5_review2.json | feh_boot/xp_330/tau/hpx4/beta_Ks_lo95 | -0.1969632665
+\defval{r2.fehb.xps.tau.hi}{-0.033}  % json | results/exp5_review2.json | feh_boot/xp_330/tau/hpx4/beta_Ks_hi95 | -0.03301811669
+\defval{r2.fehb.xps.tau.pt}{-0.098}  % json | results/exp5_review2.json | feh_boot/xp_330/tau/beta_Ks | -0.0981543372
+\defval{r2.fehb.xpa.base.sd}{0.019}  % json | results/exp5_review2.json | feh_boot/xp_all/base/hpx4/beta_Ks_sd | 0.01936890675
+\defval{r2.fehb.xpa.base.lo}{-0.157}  % json | results/exp5_review2.json | feh_boot/xp_all/base/hpx4/beta_Ks_lo95 | -0.1569978757
+\defval{r2.fehb.xpa.base.hi}{-0.087}  % json | results/exp5_review2.json | feh_boot/xp_all/base/hpx4/beta_Ks_hi95 | -0.08690181474
+\defval{r2.fehb.xpa.base.pt}{-0.121}  % json | results/exp5_review2.json | feh_boot/xp_all/base/beta_Ks | -0.120893861
+\defval{r2.fehb.xpa.tau.sd}{0.018}  % json | results/exp5_review2.json | feh_boot/xp_all/tau/hpx4/beta_Ks_sd | 0.01816408105
+\defval{r2.fehb.xpa.tau.lo}{-0.153}  % json | results/exp5_review2.json | feh_boot/xp_all/tau/hpx4/beta_Ks_lo95 | -0.1530567595
+\defval{r2.fehb.xpa.tau.hi}{-0.084}  % json | results/exp5_review2.json | feh_boot/xp_all/tau/hpx4/beta_Ks_hi95 | -0.08437091406
+\defval{r2.fehb.xpa.tau.pt}{-0.116}  % json | results/exp5_review2.json | feh_boot/xp_all/tau/beta_Ks | -0.115570001
+\defval{d.r2.fehb.lam.tau.nsig}{3.0}  % derived | macros | |a| / b with r2.fehb.lam.tau.pt, r2.fehb.lam.tau.sd | 3.029572314
+\defval{d.r2.fehb.xpa.tau.nsig}{6.4}  % derived | macros | |a| / b with r2.fehb.xpa.tau.pt, r2.fehb.xpa.tau.sd | 6.362556998
+\defval{r2.cv.nfolds}{5}  % json | results/exp5_review2.json | spatial_cv/n_folds | 5
+\defval{r2.cv.11.b.nb}{10}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/n_bands_med | 10
+\defval{r2.cv.11.b.n}{1{,}085}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_b19_dr4/n | 1085
+\defval{r2.cv.11.b.e.med}{-0.012}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_b19_dr4/median | -0.01209737559
+\defval{r2.cv.11.b.e.mad}{0.061}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_b19_dr4/mad_sigma | 0.06089056462
+\defval{r2.cv.11.b.e.dec}{0.059}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_b19_dr4/deconv_mad | 0.05927609098
+\defval{r2.cv.11.b.e.form}{0.062}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_b19_dr4/pred_sd_med | 0.06240568545
+\defval{r2.cv.11.b.e.c68}{75}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_b19_dr4/cov68_total; x100 | 74.83870968
+\defval{r2.cv.11.b.e.c95}{93}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_b19_dr4/cov95_total; x100 | 92.90322581
+\defval{r2.cv.11.b.e23.n}{274}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_e23/n | 274
+\defval{r2.cv.11.b.e23.med}{-0.018}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_e23/median | -0.01824726472
+\defval{r2.cv.11.b.e23.mad}{0.066}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/ebv_vs_e23/mad_sigma | 0.06634349322
+\defval{r2.cv.11.b.mu.med}{+0.037}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_all/median | 0.03714073266
+\defval{r2.cv.11.b.mu.mad}{0.201}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_all/mad_sigma | 0.2010660644
+\defval{r2.cv.11.b.mu.dec}{0.197}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_all/deconv_mad | 0.1971295021
+\defval{r2.cv.11.b.mu.dpct}{9.1}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_all/dist_frac_deconv_pct | 9.078149058
+\defval{r2.cv.11.b.mu.form}{0.097}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_all/pred_sd_med | 0.09737061429
+\defval{r2.cv.11.b.mu.c68}{42}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_all/cov68_total; x100 | 41.56682028
+\defval{r2.cv.11.b.mu.c95}{71}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_all/cov95_total; x100 | 71.24423963
+\defval{r2.cv.11.b.sn.n}{614}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_poe50/n | 614
+\defval{r2.cv.11.b.sn.mad}{0.192}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_poe50/mad_sigma | 0.1923808537
+\defval{r2.cv.11.b.sn.dpct}{8.8}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/mu_vs_dr4_poe50/dist_frac_deconv_pct | 8.765637792
+\defval{r2.cv.11.b.cov.b19}{-0.0037}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/cov_b19_dr4/cov_mu_ebv | -0.003709667005
+\defval{r2.cv.11.b.r.b19}{-0.14}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/cov_b19_dr4/pearson_r | -0.1363801047
+\defval{r2.cv.11.b.r.th}{-0.77}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/cov_b19_dr4/theory_corr_med | -0.7693690963
+\defval{r2.cv.11.b.r.e23}{-0.26}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/base/cov_e23/pearson_r | -0.2628112444
+\defval{r2.cv.11.t.nb}{10}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/n_bands_med | 10
+\defval{r2.cv.11.t.n}{1{,}085}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_b19_dr4/n | 1085
+\defval{r2.cv.11.t.e.med}{+0.003}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_b19_dr4/median | 0.00286450017
+\defval{r2.cv.11.t.e.mad}{0.060}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_b19_dr4/mad_sigma | 0.05977298289
+\defval{r2.cv.11.t.e.dec}{0.058}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_b19_dr4/deconv_mad | 0.05812747703
+\defval{r2.cv.11.t.e.form}{0.030}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_b19_dr4/pred_sd_med | 0.02969362573
+\defval{r2.cv.11.t.e.c68}{48}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_b19_dr4/cov68_total; x100 | 47.55760369
+\defval{r2.cv.11.t.e.c95}{74}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_b19_dr4/cov95_total; x100 | 73.73271889
+\defval{r2.cv.11.t.e23.n}{274}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_e23/n | 274
+\defval{r2.cv.11.t.e23.med}{+0.002}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_e23/median | 0.001756788475
+\defval{r2.cv.11.t.e23.mad}{0.072}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/ebv_vs_e23/mad_sigma | 0.07190796138
+\defval{r2.cv.11.t.mu.med}{+0.020}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_all/median | 0.01992326066
+\defval{r2.cv.11.t.mu.mad}{0.205}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_all/mad_sigma | 0.2050807473
+\defval{r2.cv.11.t.mu.dec}{0.201}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_all/deconv_mad | 0.2012227405
+\defval{r2.cv.11.t.mu.dpct}{9.3}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_all/dist_frac_deconv_pct | 9.266649652
+\defval{r2.cv.11.t.mu.form}{0.272}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_all/pred_sd_med | 0.2724747847
+\defval{r2.cv.11.t.mu.c68}{79}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_all/cov68_total; x100 | 78.52534562
+\defval{r2.cv.11.t.mu.c95}{93}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_all/cov95_total; x100 | 93.4562212
+\defval{r2.cv.11.t.sn.n}{614}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_poe50/n | 614
+\defval{r2.cv.11.t.sn.mad}{0.197}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_poe50/mad_sigma | 0.197325125
+\defval{r2.cv.11.t.sn.dpct}{9.0}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/mu_vs_dr4_poe50/dist_frac_deconv_pct | 8.99570511
+\defval{r2.cv.11.t.cov.b19}{-0.0032}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/cov_b19_dr4/cov_mu_ebv | -0.003192048918
+\defval{r2.cv.11.t.r.b19}{-0.12}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/cov_b19_dr4/pearson_r | -0.1206939237
+\defval{r2.cv.11.t.r.th}{-0.07}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/cov_b19_dr4/theory_corr_med | -0.06732122702
+\defval{r2.cv.11.t.r.e23}{-0.25}  % json | results/exp5_review2.json | spatial_cv/band_sets/all11/tau_f0/cov_e23/pearson_r | -0.2472209898
+\defval{r2.cv.on.b.nb}{8}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/n_bands_med | 8
+\defval{r2.cv.on.b.n}{877}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_b19_dr4/n | 877
+\defval{r2.cv.on.b.e.med}{-0.013}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_b19_dr4/median | -0.0128977153
+\defval{r2.cv.on.b.e.mad}{0.060}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_b19_dr4/mad_sigma | 0.05995712476
+\defval{r2.cv.on.b.e.dec}{0.058}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_b19_dr4/deconv_mad | 0.05826540841
+\defval{r2.cv.on.b.e.form}{0.072}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_b19_dr4/pred_sd_med | 0.07161558975
+\defval{r2.cv.on.b.e.c68}{77}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_b19_dr4/cov68_total; x100 | 77.08095781
+\defval{r2.cv.on.b.e.c95}{94}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_b19_dr4/cov95_total; x100 | 93.7286203
+\defval{r2.cv.on.b.e23.n}{133}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_e23/n | 133
+\defval{r2.cv.on.b.e23.med}{+0.001}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_e23/median | 0.001480811317
+\defval{r2.cv.on.b.e23.mad}{0.084}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/ebv_vs_e23/mad_sigma | 0.08418659614
+\defval{r2.cv.on.b.mu.med}{+0.043}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_all/median | 0.04262380696
+\defval{r2.cv.on.b.mu.mad}{0.201}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_all/mad_sigma | 0.2014660876
+\defval{r2.cv.on.b.mu.dec}{0.196}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_all/deconv_mad | 0.1964659572
+\defval{r2.cv.on.b.mu.dpct}{9.0}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_all/dist_frac_deconv_pct | 9.047591688
+\defval{r2.cv.on.b.mu.form}{0.131}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_all/pred_sd_med | 0.1306748819
+\defval{r2.cv.on.b.mu.c68}{50}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_all/cov68_total; x100 | 50.05701254
+\defval{r2.cv.on.b.mu.c95}{78}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_all/cov95_total; x100 | 78.33523375
+\defval{r2.cv.on.b.sn.n}{418}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_poe50/n | 418
+\defval{r2.cv.on.b.sn.mad}{0.191}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_poe50/mad_sigma | 0.1913008884
+\defval{r2.cv.on.b.sn.dpct}{8.7}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/mu_vs_dr4_poe50/dist_frac_deconv_pct | 8.69193846
+\defval{r2.cv.on.b.cov.b19}{-0.0042}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/cov_b19_dr4/cov_mu_ebv | -0.004173100858
+\defval{r2.cv.on.b.r.b19}{-0.15}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/cov_b19_dr4/pearson_r | -0.1493476892
+\defval{r2.cv.on.b.r.th}{-0.84}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/cov_b19_dr4/theory_corr_med | -0.8405636449
+\defval{r2.cv.on.b.r.e23}{-0.38}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/base/cov_e23/pearson_r | -0.3753723157
+\defval{r2.cv.on.t.nb}{8}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/n_bands_med | 8
+\defval{r2.cv.on.t.n}{877}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_b19_dr4/n | 877
+\defval{r2.cv.on.t.e.med}{+0.003}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_b19_dr4/median | 0.00274207935
+\defval{r2.cv.on.t.e.mad}{0.061}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_b19_dr4/mad_sigma | 0.06094742936
+\defval{r2.cv.on.t.e.dec}{0.059}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_b19_dr4/deconv_mad | 0.05928397889
+\defval{r2.cv.on.t.e.form}{0.033}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_b19_dr4/pred_sd_med | 0.03251494702
+\defval{r2.cv.on.t.e.c68}{47}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_b19_dr4/cov68_total; x100 | 47.43443558
+\defval{r2.cv.on.t.e.c95}{75}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_b19_dr4/cov95_total; x100 | 74.68643101
+\defval{r2.cv.on.t.e23.n}{133}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_e23/n | 133
+\defval{r2.cv.on.t.e23.med}{+0.009}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_e23/median | 0.009163776775
+\defval{r2.cv.on.t.e23.mad}{0.090}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/ebv_vs_e23/mad_sigma | 0.08963897009
+\defval{r2.cv.on.t.mu.med}{+0.029}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_all/median | 0.02855031016
+\defval{r2.cv.on.t.mu.mad}{0.202}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_all/mad_sigma | 0.2021597375
+\defval{r2.cv.on.t.mu.dec}{0.197}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_all/deconv_mad | 0.1971771978
+\defval{r2.cv.on.t.mu.dpct}{9.1}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_all/dist_frac_deconv_pct | 9.080345526
+\defval{r2.cv.on.t.mu.form}{0.273}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_all/pred_sd_med | 0.2729114488
+\defval{r2.cv.on.t.mu.c68}{78}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_all/cov68_total; x100 | 78.10718358
+\defval{r2.cv.on.t.mu.c95}{94}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_all/cov95_total; x100 | 93.7286203
+\defval{r2.cv.on.t.sn.n}{418}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_poe50/n | 418
+\defval{r2.cv.on.t.sn.mad}{0.195}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_poe50/mad_sigma | 0.1954200263
+\defval{r2.cv.on.t.sn.dpct}{8.9}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/mu_vs_dr4_poe50/dist_frac_deconv_pct | 8.884147227
+\defval{r2.cv.on.t.cov.b19}{-0.0036}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/cov_b19_dr4/cov_mu_ebv | -0.003617634902
+\defval{r2.cv.on.t.r.b19}{-0.13}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/cov_b19_dr4/pearson_r | -0.1341910577
+\defval{r2.cv.on.t.r.th}{-0.08}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/cov_b19_dr4/theory_corr_med | -0.08385654048
+\defval{r2.cv.on.t.r.e23}{-0.35}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_nir/tau_f0/cov_e23/pearson_r | -0.3454468714
+\defval{r2.cv.opt.b.nb}{5}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/n_bands_med | 5
+\defval{r2.cv.opt.b.n}{671}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_b19_dr4/n | 671
+\defval{r2.cv.opt.b.e.med}{-0.001}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_b19_dr4/median | -0.00127217937
+\defval{r2.cv.opt.b.e.mad}{0.059}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_b19_dr4/mad_sigma | 0.05949812986
+\defval{r2.cv.opt.b.e.dec}{0.058}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_b19_dr4/deconv_mad | 0.05790700678
+\defval{r2.cv.opt.b.e.form}{0.112}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_b19_dr4/pred_sd_med | 0.1118356355
+\defval{r2.cv.opt.b.e.c68}{90}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_b19_dr4/cov68_total; x100 | 89.71684054
+\defval{r2.cv.opt.b.e.c95}{98}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_b19_dr4/cov95_total; x100 | 97.76453055
+\defval{r2.cv.opt.b.e23.n}{58}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_e23/n | 58
+\defval{r2.cv.opt.b.e23.med}{+0.008}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_e23/median | 0.008001896099
+\defval{r2.cv.opt.b.e23.mad}{0.089}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/ebv_vs_e23/mad_sigma | 0.08870636053
+\defval{r2.cv.opt.b.mu.med}{+0.033}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_all/median | 0.03325930703
+\defval{r2.cv.opt.b.mu.mad}{0.207}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_all/mad_sigma | 0.2065051326
+\defval{r2.cv.opt.b.mu.dec}{0.199}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_all/deconv_mad | 0.199455485
+\defval{r2.cv.opt.b.mu.dpct}{9.2}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_all/dist_frac_deconv_pct | 9.185264528
+\defval{r2.cv.opt.b.mu.form}{0.259}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_all/pred_sd_med | 0.2587023954
+\defval{r2.cv.opt.b.mu.c68}{76}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_all/cov68_total; x100 | 76.45305514
+\defval{r2.cv.opt.b.mu.c95}{93}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_all/cov95_total; x100 | 92.84649776
+\defval{r2.cv.opt.b.sn.n}{230}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_poe50/n | 230
+\defval{r2.cv.opt.b.sn.mad}{0.191}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_poe50/mad_sigma | 0.1912259076
+\defval{r2.cv.opt.b.sn.dpct}{8.7}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/mu_vs_dr4_poe50/dist_frac_deconv_pct | 8.657261665
+\defval{r2.cv.opt.b.cov.b19}{-0.0044}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/cov_b19_dr4/cov_mu_ebv | -0.004409299679
+\defval{r2.cv.opt.b.r.b19}{-0.18}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/cov_b19_dr4/pearson_r | -0.1824068592
+\defval{r2.cv.opt.b.r.th}{-0.94}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/cov_b19_dr4/theory_corr_med | -0.9389157555
+\defval{r2.cv.opt.b.r.e23}{-0.50}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/base/cov_e23/pearson_r | -0.5005171594
+\defval{r2.cv.opt.t.nb}{5}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/n_bands_med | 5
+\defval{r2.cv.opt.t.n}{671}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_b19_dr4/n | 671
+\defval{r2.cv.opt.t.e.med}{+0.000}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_b19_dr4/median | 2.933997473e-05
+\defval{r2.cv.opt.t.e.mad}{0.054}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_b19_dr4/mad_sigma | 0.05390754946
+\defval{r2.cv.opt.t.e.dec}{0.052}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_b19_dr4/deconv_mad | 0.05214612033
+\defval{r2.cv.opt.t.e.form}{0.067}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_b19_dr4/pred_sd_med | 0.06699225331
+\defval{r2.cv.opt.t.e.c68}{75}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_b19_dr4/cov68_total; x100 | 75.26080477
+\defval{r2.cv.opt.t.e.c95}{93}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_b19_dr4/cov95_total; x100 | 93.44262295
+\defval{r2.cv.opt.t.e23.n}{58}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_e23/n | 58
+\defval{r2.cv.opt.t.e23.med}{+0.029}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_e23/median | 0.02945989854
+\defval{r2.cv.opt.t.e23.mad}{0.107}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/ebv_vs_e23/mad_sigma | 0.1071654127
+\defval{r2.cv.opt.t.mu.med}{+0.046}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_all/median | 0.0455436454
+\defval{r2.cv.opt.t.mu.mad}{0.200}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_all/mad_sigma | 0.2001717355
+\defval{r2.cv.opt.t.mu.dec}{0.193}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_all/deconv_mad | 0.1928907576
+\defval{r2.cv.opt.t.mu.dpct}{8.9}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_all/dist_frac_deconv_pct | 8.88294766
+\defval{r2.cv.opt.t.mu.form}{0.296}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_all/pred_sd_med | 0.2961623824
+\defval{r2.cv.opt.t.mu.c68}{79}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_all/cov68_total; x100 | 79.13561848
+\defval{r2.cv.opt.t.mu.c95}{94}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_all/cov95_total; x100 | 94.33681073
+\defval{r2.cv.opt.t.sn.n}{230}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_poe50/n | 230
+\defval{r2.cv.opt.t.sn.mad}{0.180}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_poe50/mad_sigma | 0.1800605964
+\defval{r2.cv.opt.t.sn.dpct}{8.1}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/mu_vs_dr4_poe50/dist_frac_deconv_pct | 8.133665213
+\defval{r2.cv.opt.t.cov.b19}{-0.0048}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/cov_b19_dr4/cov_mu_ebv | -0.004843177199
+\defval{r2.cv.opt.t.r.b19}{-0.20}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/cov_b19_dr4/pearson_r | -0.1971420846
+\defval{r2.cv.opt.t.r.th}{-0.38}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/cov_b19_dr4/theory_corr_med | -0.3829319707
+\defval{r2.cv.opt.t.r.e23}{-0.58}  % json | results/exp5_review2.json | spatial_cv/band_sets/opt_only/tau_f0/cov_e23/pearson_r | -0.5788422793
+\defval{r2.halo.tau.f0}{0.271}  % json | results/exp5_review2.json | predictive_halo/cv_tau_f0_mean | 0.2709644323
+\defval{r2.halo.tau.f15}{0.266}  % json | results/exp5_review2.json | predictive_halo/cv_tau_f15_mean | 0.2661026555
+\defval{r2.halo.base.n}{787}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/all/n | 787
+\defval{r2.halo.base.bias}{+0.8}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/all/bias_pct | 0.7627906755
+\defval{r2.halo.base.dmad}{9.9}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/all/deconv_mad_pct | 9.915785134
+\defval{r2.halo.base.drms}{13.9}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/all/deconv_rms_pct | 13.9113991
+\defval{r2.halo.base.pred}{4.9}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/all/pred_sd_med_pct | 4.90715357
+\defval{r2.halo.base.c68}{43}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/all/cov68_total; x100 | 43.32909784
+\defval{r2.halo.base.c95}{70}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/all/cov95_total; x100 | 69.75857687
+\defval{r2.halo.base.sn.dmad}{8.8}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/poe50/deconv_mad_pct | 8.799715627
+\defval{r2.halo.base.sn.c68}{46}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/poe50/cov68_total; x100 | 45.61933535
+\defval{r2.halo.base.sn.c95}{72}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/base_indep/poe50/cov95_total; x100 | 71.90332326
+\defval{r2.halo.tf0.n}{787}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/all/n | 787
+\defval{r2.halo.tf0.bias}{+1.6}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/all/bias_pct | 1.561945068
+\defval{r2.halo.tf0.dmad}{9.4}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/all/deconv_mad_pct | 9.432671409
+\defval{r2.halo.tf0.drms}{13.6}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/all/deconv_rms_pct | 13.59784132
+\defval{r2.halo.tf0.pred}{12.8}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/all/pred_sd_med_pct | 12.75633312
+\defval{r2.halo.tf0.c68}{76}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/all/cov68_total; x100 | 76.36594663
+\defval{r2.halo.tf0.c95}{93}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/all/cov95_total; x100 | 93.01143583
+\defval{r2.halo.tf0.sn.dmad}{8.1}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/poe50/deconv_mad_pct | 8.085144525
+\defval{r2.halo.tf0.sn.c68}{79}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/poe50/cov68_total; x100 | 79.15407855
+\defval{r2.halo.tf0.sn.c95}{92}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f0/poe50/cov95_total; x100 | 92.14501511
+\defval{r2.halo.tf15.n}{787}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/all/n | 787
+\defval{r2.halo.tf15.bias}{+1.6}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/all/bias_pct | 1.634690203
+\defval{r2.halo.tf15.dmad}{9.4}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/all/deconv_mad_pct | 9.42718832
+\defval{r2.halo.tf15.drms}{13.6}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/all/deconv_rms_pct | 13.59669525
+\defval{r2.halo.tf15.pred}{12.5}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/all/pred_sd_med_pct | 12.53665142
+\defval{r2.halo.tf15.c68}{75}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/all/cov68_total; x100 | 75.47649301
+\defval{r2.halo.tf15.c95}{93}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/all/cov95_total; x100 | 92.75730623
+\defval{r2.halo.tf15.sn.dmad}{8.1}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/poe50/deconv_mad_pct | 8.089115659
+\defval{r2.halo.tf15.sn.c68}{79}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/poe50/cov68_total; x100 | 78.54984894
+\defval{r2.halo.tf15.sn.c95}{92}  % json | results/exp5_review2.json | predictive_halo/red_optical_cv/tau_f15/poe50/cov95_total; x100 | 91.8429003
+\defval{r2.s50.phot}{0.032}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/combined_phot_noise_mag | 0.03166597205
+\defval{r2.s50.N10.rms}{4.4}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/ensembles/N10/mean_rms_pct | 4.428317724
+\defval{r2.s50.N10.med}{3.4}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/ensembles/N10/median_mad_pct | 3.365422025
+\defval{r2.s50.N10.c95}{92}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/ensembles/N10/cov95_mean; x100 | 92.225
+\defval{r2.s50.N25.rms}{2.8}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/ensembles/N25/mean_rms_pct | 2.806567292
+\defval{r2.s50.N25.med}{2.2}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/ensembles/N25/median_mad_pct | 2.201922537
+\defval{r2.s50.N25.c95}{93}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/ensembles/N25/cov95_mean; x100 | 92.525
+\defval{r2.s50.N50.rms}{2.0}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/ensembles/N50/mean_rms_pct | 1.952209115
+\defval{r2.s50.N50.med}{1.6}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/ensembles/N50/median_mad_pct | 1.566073273
+\defval{r2.s50.N50.c95}{92}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/ensembles/N50/cov95_mean; x100 | 92.275
+\defval{r2.s50.sys.blam}{-0.152}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/sys_beta_opt/lamost_ry_mean | -0.1520017627
+\defval{r2.s50.sys.bxp}{-0.069}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/sys_beta_opt/xp_all_ry_mean | -0.0689942841
+\defval{r2.s50.sys.bdiff}{-0.083}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/sys_beta_opt/lamost_minus_xp_all_mag_per_dex | -0.08300747863
+\defval{r2.s50.sys.bpct}{3.8}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/sys_beta_opt/lamost_minus_xp_all_pct_per_dex | 3.822635658
+\defval{r2.s50.sys.filt}{0.7}  % json | results/exp5_review2.json | predictive_halo/stream_50kpc/sys_beta_opt/filter_transform_0015mag_pct | 0.6907755279
+\defval{r2.lz.lm3.n}{54}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m03/n | 54
+\defval{r2.lz.lm3.zmed}{-0.44}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m03/z_med | -0.438750006
+\defval{r2.lz.lm3.noz.bias}{+2.4}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m03/no_z_bias_pct | 2.439787861
+\defval{r2.lz.lm3.noz.mad}{12.5}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m03/no_z_mad_pct | 12.51933419
+\defval{r2.lz.lm5.n}{21}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m05/n | 21
+\defval{r2.lz.lm5.zmed}{-0.71}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m05/z_med | -0.713999987
+\defval{r2.lz.lm5.noz.bias}{+10.4}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m05/no_z_bias_pct | 10.37859986
+\defval{r2.lz.lm5.noz.mad}{10.8}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m05/no_z_mad_pct | 10.78521107
+\defval{r2.lz.xm3.n}{372}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m03/n | 372
+\defval{r2.lz.xm3.zmed}{-0.56}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m03/z_med | -0.5573500395
+\defval{r2.lz.xm3.noz.bias}{+2.1}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m03/no_z_bias_pct | 2.147637836
+\defval{r2.lz.xm3.noz.mad}{9.7}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m03/no_z_mad_pct | 9.711268447
+\defval{r2.lz.xm5.n}{221}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m05/n | 221
+\defval{r2.lz.xm5.zmed}{-0.73}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m05/z_med | -0.7322999835
+\defval{r2.lz.xm5.noz.bias}{+3.1}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m05/no_z_bias_pct | 3.058236442
+\defval{r2.lz.xm5.noz.mad}{9.0}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m05/no_z_mad_pct | 9.009390696
+\defval{r2.lz.lm3.lam.bias}{+1.4}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m03/lamost_plz/bias_pct | 1.366528052
+\defval{r2.lz.lm3.lam.mad}{13.8}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m03/lamost_plz/mad_pct | 13.78585416
+\defval{r2.lz.lm5.lam.bias}{+7.1}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m05/lamost_plz/bias_pct | 7.07620788
+\defval{r2.lz.lm5.xp.bias}{+7.8}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/lamost_lt_m05/xp_plz_with_xp_z/bias_pct | 7.845391053
+\defval{r2.lz.xm3.xp.bias}{+0.8}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m03/xp_plz/bias_pct | 0.7766385535
+\defval{r2.lz.xm3.xp.mad}{10.0}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m03/xp_plz/mad_pct | 9.983804475
+\defval{r2.lz.xm5.xp.bias}{+1.6}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m05/xp_plz/bias_pct | 1.603105152
+\defval{r2.lz.xm5.lam.bias}{+0.4}  % json | results/exp5_review2.json | predictive_halo/low_metallicity_cv/xp_lt_m05/lamost_plz_with_xp_z/bias_pct | 0.3927538792
+\defval{r2.fd.n}{560}  % json | results/exp5_review2.json | far_disk/n_stars | 560
+\defval{r2.fd.d}{10}  % json | results/exp5_review2.json | far_disk/d_kpc | 10
+\defval{r2.fd.of.e.mad}{0.059}  % json | results/exp5_review2.json | far_disk/cases/opt_only_fixed_RV/ebv/mad_sigma | 0.05879183568
+\defval{r2.fd.of.e.c68}{73}  % json | results/exp5_review2.json | far_disk/cases/opt_only_fixed_RV/ebv/cov68_formal; x100 | 73.21428571
+\defval{r2.fd.of.e.c95}{92}  % json | results/exp5_review2.json | far_disk/cases/opt_only_fixed_RV/ebv/cov95_formal; x100 | 91.78571429
+\defval{r2.fd.of.mu.mad}{0.194}  % json | results/exp5_review2.json | far_disk/cases/opt_only_fixed_RV/mu/mad_sigma | 0.1942164624
+\defval{r2.fd.of.mu.dpct}{8.9}  % json | results/exp5_review2.json | far_disk/cases/opt_only_fixed_RV/mu/dist_frac_mad_pct | 8.943998625
+\defval{r2.fd.of.r}{-0.23}  % json | results/exp5_review2.json | far_disk/cases/opt_only_fixed_RV/cov/pearson_r | -0.2252299805
+\defval{r2.fd.of.rth}{-0.39}  % json | results/exp5_review2.json | far_disk/cases/opt_only_fixed_RV/cov/theory_corr_med | -0.3889822324
+\defval{r2.fd.ov.e.mad}{0.090}  % json | results/exp5_review2.json | far_disk/cases/opt_only_var_RV_0p3/ebv/mad_sigma | 0.09016760253
+\defval{r2.fd.ov.e.c68}{53}  % json | results/exp5_review2.json | far_disk/cases/opt_only_var_RV_0p3/ebv/cov68_formal; x100 | 53.21428571
+\defval{r2.fd.ov.e.c95}{84}  % json | results/exp5_review2.json | far_disk/cases/opt_only_var_RV_0p3/ebv/cov95_formal; x100 | 83.57142857
+\defval{r2.fd.ov.mu.mad}{0.226}  % json | results/exp5_review2.json | far_disk/cases/opt_only_var_RV_0p3/mu/mad_sigma | 0.2257636928
+\defval{r2.fd.ov.mu.dpct}{10.4}  % json | results/exp5_review2.json | far_disk/cases/opt_only_var_RV_0p3/mu/dist_frac_mad_pct | 10.39680227
+\defval{r2.fd.ov.r}{+0.13}  % json | results/exp5_review2.json | far_disk/cases/opt_only_var_RV_0p3/cov/pearson_r | 0.1321989327
+\defval{r2.fd.ov.rth}{-0.39}  % json | results/exp5_review2.json | far_disk/cases/opt_only_var_RV_0p3/cov/theory_corr_med | -0.3890304245
+\defval{r2.fd.nf.e.mad}{0.062}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_fixed_RV/ebv/mad_sigma | 0.06206782876
+\defval{r2.fd.nf.e.c68}{39}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_fixed_RV/ebv/cov68_formal; x100 | 39.46428571
+\defval{r2.fd.nf.e.c95}{65}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_fixed_RV/ebv/cov95_formal; x100 | 64.82142857
+\defval{r2.fd.nf.mu.mad}{0.196}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_fixed_RV/mu/mad_sigma | 0.1956432747
+\defval{r2.fd.nf.mu.dpct}{9.0}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_fixed_RV/mu/dist_frac_mad_pct | 9.009705756
+\defval{r2.fd.nf.r}{-0.20}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_fixed_RV/cov/pearson_r | -0.2037950758
+\defval{r2.fd.nf.rth}{-0.07}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_fixed_RV/cov/theory_corr_med | -0.06941367605
+\defval{r2.fd.nv.e.mad}{0.141}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_var_RV_0p3/ebv/mad_sigma | 0.1405203183
+\defval{r2.fd.nv.e.c68}{17}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_var_RV_0p3/ebv/cov68_formal; x100 | 17.32142857
+\defval{r2.fd.nv.e.c95}{32}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_var_RV_0p3/ebv/cov95_formal; x100 | 31.60714286
+\defval{r2.fd.nv.mu.mad}{0.191}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_var_RV_0p3/mu/mad_sigma | 0.190915993
+\defval{r2.fd.nv.mu.dpct}{8.8}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_var_RV_0p3/mu/dist_frac_mad_pct | 8.792006389
+\defval{r2.fd.nv.r}{-0.05}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_var_RV_0p3/cov/pearson_r | -0.05382568092
+\defval{r2.fd.nv.rth}{-0.07}  % json | results/exp5_review2.json | far_disk/cases/opt_nir_var_RV_0p3/cov/theory_corr_med | -0.06948724745
+\defval{c.r2.nfolds}{5}  % code | scripts/exp5_mcmc.py | regex /n_folds: int = 5/ | 5
+\defval{c.r2.poe.hi}{50}  % code | scripts/exp5_review2.py | regex /poe_dr4"\] > 50\.0/ | 50
+\defval{c.r2.rv.sd}{0.3}  % code | scripts/exp5_review2.py | regex /\(0\.3, \"var_RV_0p3\"\)/ | 0.3
+\defval{c.r2.fd.elo}{0.8}  % code | scripts/exp5_review2.py | regex /uniform\(0\.8, 1\.4/ | 0.8
+\defval{c.r2.fd.ehi}{1.4}  % code | scripts/exp5_review2.py | regex /uniform\(0\.8, 1\.4/ | 1.4
+\defval{c.r2.zcut1}{-0.3}  % code | scripts/exp5_review2.py | regex /lamost_lt_m03.*< -0\.3/ | -0.3
+\defval{c.r2.zcut2}{-0.5}  % code | scripts/exp5_review2.py | regex /lamost_lt_m05.*< -0\.5/ | -0.5
+\defval{c.r2.nsim.dp}{25}  % code | scripts/exp5_review2.py | regex /n_sim=25/ | 25
+\defval{c.r2.filt.mag}{0.015}  % code | scripts/exp5_review2.py | regex /pct \* 0\.015/ | 0.015
+\defval{c.r2.pix.off}{5}  % code | scripts/exp5_review2.py | regex /normal\(0\.0, 0\.005/ | 5
+\defval{c.r2.g19.g}{3.518}  % code | scripts/exp5_mcmc.py | regex /"g": 3\.518/ | 3.518
+\defval{c.r2.g19.r}{2.617}  % code | scripts/exp5_mcmc.py | regex /"r": 2\.617/ | 2.617
+\defval{c.r2.g19.Ks}{0.303}  % code | scripts/exp5_mcmc.py | regex /"Ks": 0\.3026/ | 0.303
+\defval{c.r2.g19.av}{2.742}  % code | scripts/exp5_mcmc.py | regex /2\.742 \* WC19_AV/ | 2.742
+\defval{c.wg.r0}{0.000}  % code | scripts/model.py | REDDENING_FREE = {'WG': 0.0} | 0

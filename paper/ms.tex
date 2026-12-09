@@ -28,24 +28,25 @@
 
 \begin{abstract}
 $\delta$ Scuti (\dsct) stars outnumber Cepheids and RR Lyrae stars and are intrinsically fainter, making them
-high-density distance and 3D extinction tracers that avoid saturation in deep surveys like Rubin/LSST. We
-recalibrate the multiband period--luminosity (P--L) relations of \citet{Guo2025} for \val{n.fit}
-fundamental-mode pulsators using \gaia{} Data Release 4 (DR4) parallaxes in a parallax-space model, adding % num-ok: release name
-\gaia{} $G$, \GBP, \GRP, and Wesenheit \WG{} calibrations. Four main takeaways emerge. First, the DR4
-parallax-bias correction is mandatory---omitting it brightens the \Ks{} zero point by \val{d.raw.dr4}\,mag---and
-once corrected, DR4 and Data Release 3 (DR3) zero points are internally consistent within % num-ok: release name
-$\pm\val{d.rev.margin.all}$\,mag across all shared bands, though testing absolute accuracy requires external
-anchors. Second, metal-rich pulsators are brighter at fixed period
+dense distance and extinction tracers unsaturated past several kiloparsecs in Rubin/LSST. We recalibrate the
+multiband period--luminosity (P--L) relations of \citet{Guo2025} for \val{n.fit} fundamental-mode pulsators using
+\gaia{} Data Release 4 (DR4) parallaxes in a parallax-space model, adding \gaia{} $G$, \GBP, \GRP, and Wesenheit % num-ok: release name
+\WG{} calibrations. Four takeaways emerge. First, the DR4 parallax-bias correction is mandatory (omitting it
+brightens \Ks{} by \val{d.raw.dr4}\,mag); with fixed-zero residual offsets, corrected DR4 and Data Release 3 % num-ok: release name
+(DR3) zero points agree within $\pm\val{r2.em.nom.mir}$\,mag in $J$--$W2$ and $\pm\val{r2.em.nom.mall}$\,mag
+overall in the nominal model ($\pm\val{r2.em.tau.mall}$\,mag with common-mode dispersion;
+$\pm\val{r2.em.f15.mall}$\,mag with a \val{c.floor}\,\muas{} floor), while external anchors are needed for
+absolute accuracy. Second, metal-rich pulsators are brighter at fixed period
 ($\beta_{K_s}=\val{feh.same.lamost.Ks.beta}\pm\val{feh.same.lamost.Ks.betasd}$\,mag\,dex$^{-1}$ with LAMOST
-\feh{}; \gaia{} XP \mh{} shows the same sign, whereas RVS is unusable for warm A--F stars). Third, corrected
-DR4$-$DR3 parallaxes show a \val{pull.ds.clean.all.exc}--\val{pull.ds.all.all.exc}\,\muas{} excess scatter also
-seen in stars \gaia{} flags as non-variable; infrared zero points remain robust, but per-band scatters absorb
-parallax and common-mode dispersion rather than measuring the intrinsic P--L width. Fourth, \dsct{} stars serve
-as precision distance and 3D dust indicators beyond \gaia's parallax volume: multiband inversion recovers
-individual reddenings to \val{dust.pl.s}\,mag without dust maps, and in a \val{c.stream.d}\,kpc halo tidal
-stream ($r\approx\val{d.stream.r}$\,mag), they remain unsaturated yet bright in Rubin/LSST, yielding
-\val{d.stream.df.fl.min}--\val{d.stream.df.f0.max}\% single-star distance errors (depending on the scatter model)
-and ensemble distances approaching the percent level once metallicity is accounted for.
+\feh{}, and $\val{r2.feh.leivtau.Ks}\pm\val{r2.feh.leivtau.Kssd}$\,mag\,dex$^{-1}$ with common-mode dispersion
+and abundance-error propagation; \gaia{} XP \mh{} agrees in sign, whereas RVS fails for warm A--F stars). Third,
+corrected DR4$-$DR3 parallaxes show \val{pull.ds.clean.all.exc}--\val{pull.ds.all.all.exc}\,\muas{} excess
+scatter also seen in non-variable controls; per-band scatters absorb parallax and common-mode dispersion rather
+than intrinsic P--L width. Fourth, \val{c.r2.nfolds}-fold spatially held-out inversions show
+\val{r2.cv.11.t.e.mad}\,mag dust comparison scatter (\val{r2.cv.11.t.e.dec}\,mag deconvolved); anchored locally
+via unsaturated surveys, our common-mode model yields \val{r2.halo.tf15.dmad}\% deconvolved single-star scatter
+(\val{r2.halo.tf15.pred}\% Gaussian width) and conditional statistical errors of $\sim\val{r2.s50.N50.rms}\%$ for
+50 stars in a \val{c.stream.d}\,kpc LSST halo stream alongside a shared metallicity/calibration floor. % num-ok: fiducial ensemble size N=50 matching exp5_review2
 \end{abstract}
 
 \keywords{Delta Scuti variable stars (370) --- Distance indicators (394) --- Parallax (1197) --- Astrometry (80) --- Metallicity (1031) --- Interstellar extinction (841)} % num-ok: UAT identifiers
@@ -61,13 +62,16 @@ both classes are bright enough to saturate in the Vera C. Rubin Observatory Lega
 (LSST), whose single-visit saturation limit near $r\sim\val{lit.lsst.sat.r}$\,mag \citep{Ivezic2019} cuts out
 much of the nearby Galactic volume where trigonometric parallaxes are most precise.
 
-$\delta$ Scuti (\dsct) stars fill this gap directly. These A- and F-type stars on or near the main sequence
+$\delta$ Scuti (\dsct) stars help bridge this gap. These A- and F-type stars on or near the main sequence
 pulsate with periods of minutes to hours, far outnumber Cepheids and RR Lyrae stars across the Galactic disk,
 and are intrinsically fainter ($M_r=\val{pl.dr4bias.r.M0}$\,mag at a typical fundamental period of
-$P_0=\val{c.P0}$\,h, as calibrated below). That combination provides two complementary capabilities: dense,
-embedded sightlines for fine-grained three-dimensional (3D) mapping of Galactic structure and interstellar
-extinction, and unsaturated optical photometry in Rubin/LSST from kiloparsec disk distances out to Galactic
-halo tidal streams and nearby Local Group dwarf galaxies \citep{MartinezVazquez2022}. Moreover, their short
+$P_0=\val{c.P0}$\,h, as calibrated below). Although standard LSST single visits still saturate nearby disk
+\dsct{} stars inside several kiloparsecs, their trigonometric zero points can be calibrated locally from
+unsaturated wide-field surveys in closely matched passbands (such as Pan-STARRS1 $grizy$, \gaia{}, and 2MASS)
+and transferred into native LSST filters, while LSST itself observes them unsaturated from several kiloparsecs
+out to Galactic halo tidal streams and nearby Local Group dwarf galaxies \citep{MartinezVazquez2022}. Together
+with their high spatial density inside the disk dust layer, this makes \dsct{} stars promising tracers of
+three-dimensional (3D) Galactic structure and interstellar extinction. Moreover, their short
 periods allow rapid accumulation of pulsation cycles in both high-cadence and multi-year surveys. Although
 \dsct{} stars exhibit multi-mode and non-radial oscillations, their radial fundamental modes follow a
 well-defined period--luminosity (P--L) relation \citep{McNamara2011, Ziaali2019, Jayasinghe2020, Barac2022}.
@@ -100,9 +104,9 @@ multiband zero-point stability and a free global offset; (ii) add calibrated P--
 \GBP, \GRP, and the Wesenheit index \WG; (iii) document an excess scatter between corrected DR4 and DR3
 parallaxes and quantify its impact on P--L zero points and per-band scatter parameters; (iv) measure the
 multiband metallicity dependence using LAMOST spectroscopic \feh{} and \gaia{} DR4 metallicities; and (v)
-audit line-of-sight extinctions at DR4 distances, demonstrate parallax-free star-by-star distance and 3D dust
-inversion, and evaluate the resulting distance precision for Rubin/LSST observations of Galactic halo tidal
-streams.
+audit line-of-sight extinctions at DR4 distances, evaluate parallax-free star-by-star distance and extinction
+inversion on spatially held-out stars, and forecast conditional distance precision for Rubin/LSST observations
+of Galactic halo tidal streams.
 
 Section~\ref{sec:data} describes the G25 sample, \gaia{} DR3 and DR4 cross-matches, metallicity catalogs, and
 an astrometric control sample of stars that \gaia{} flags as non-variable. Section~\ref{sec:model} presents our
@@ -124,7 +128,9 @@ stars and \val{n.hads} high-amplitude \dsct{} stars, hereafter HADS), spanning p
 photometry from Pan-STARRS1 \citep[PS1;][]{Chambers2016}, near-infrared $JHK_s$ photometry from 2MASS
 \citep{Skrutskie2006}, and mid-infrared $W1$--$W3$ photometry from AllWISE \citep{Wright2010, Cutri2013},
 together with a DR3-based distance modulus, the color excess $E(B-V)$ and its uncertainty from the
-\citet{Green2019} 3D dust map (median $E(B-V)=\val{ebv.med}$\,mag in our fit sample), and Large Sky Area
+\citet{Green2019} 3D dust map (Bayestar19; archived in the map's native units, median \val{ebv.med}\,mag in our
+fit sample, with scale harmonization to Landolt $E(B-V)$ via the \val{c.dust.b19} factor tested in
+Section~\ref{sec:dust}), and Large Sky Area
 Multi-Object Fiber Spectroscopic Telescope (LAMOST) DR7 spectroscopic iron abundances \feh{}
 \citep{Cui2012, Zhao2012, Luo2022} for \val{n.feh.lamost} stars. Because G25 report fitting \val{lit.guo.n}
 stars in their main analysis, the publicly archived Table~A.1 represents a subset of their full dataset.
@@ -266,10 +272,29 @@ all bands of a star (for example, from its position in the instability strip) is
 separately and is absorbed by $\mu_i$ to the extent the parallax allows; we test this assumption with a
 star-level common-mode term in Section~\ref{sec:excess}. Following G25, we evaluate $R_j$ from the
 \citet{Cardelli1989} extinction law at the effective wavelength $\lambda_{\rm eff}$ of each passband assuming
-$R_V=\val{c.RV}$. We assign weakly informative priors $\alpha_j\sim\mathcal{N}(0,\val{c.prior.alpha}^2)$,
+$R_V=\val{c.RV}$; Table~\ref{tab:pl} lists both $\lambda_{\rm eff}$ and the resulting numerical $R_j$ for every
+band. In the infrared branch ($x\equiv\lambda_{\rm eff}^{-1}<\val{lit.ccm.ir.xmax}\,\mu\mathrm{m}^{-1}$), we
+use the \citet{Cardelli1989} power law $a(x)=\val{lit.ccm.ir.a}\,x^{\val{lit.ccm.ir.p}}$,
+$b(x)=\val{lit.ccm.ir.b}\,x^{\val{lit.ccm.ir.p}}$, with $R_j = a(x)R_V + b(x)$. For AllWISE $W1$--$W3$
+($\lambda_{\rm eff}=\val{lam.W1}$, \val{lam.W2}, and \val{lam.W3}\,$\mu$m), this extrapolates the power law
+below the stated $x\ge\val{lit.ccm.ir.xmin}\,\mu\mathrm{m}^{-1}$ domain of \citet{Cardelli1989}, giving
+$R_{W1}=\val{R.W1}$, $R_{W2}=\val{R.W2}$, and $R_{W3}=\val{R.W3}$. To test sensitivity to this mid-infrared
+extrapolation, we refit the \val{n.bands}-band DR4 and DR3 relations in PyMC replacing $R_{W1}$--$R_{W3}$ with
+the empirical mid-infrared extinction ratios of \citet[Table~3]{WangChen2019},
+$A_\lambda/A_V = \val{lit.wc19.W1.av}$, \val{lit.wc19.W2.av}, and \val{lit.wc19.W3.av} (giving
+$R_{W1}=\val{r2.wc19.R.W1}$, $R_{W2}=\val{r2.wc19.R.W2}$, and $R_{W3}=\val{r2.wc19.R.W3}$ at $R_V=\val{c.RV}$,
+which captures the $9.7\,\mu\mathrm{m}$ silicate feature in $W3$). Across $g$--$K_s$, DR4 zero points move by % num-ok: physical silicate feature wavelength
+at most \val{r2.wc19.gkmax}\,mag; in the mid-infrared, $M_0$ shifts by \val{d.r2.wc19.W1.dM0} ($W1$),
+\val{d.r2.wc19.W2.dM0} ($W2$), and \val{d.r2.wc19.W3.dM0}\,mag ($W3$), slopes by \val{d.r2.wc19.W1.da},
+\val{d.r2.wc19.W2.da}, and \val{d.r2.wc19.W3.da}, and per-band scatters by \val{d.r2.wc19.W1.ds},
+\val{d.r2.wc19.W2.ds}, and \val{d.r2.wc19.W3.ds}\,mag, while DR4$-$DR3 zero-point differences remain unchanged
+($\val{r2.wc19.W1.dr43}$, \val{r2.wc19.W2.dr43}, and \val{r2.wc19.W3.dr43}\,mag). We assign weakly informative
+priors $\alpha_j\sim\mathcal{N}(0,\val{c.prior.alpha}^2)$,
 $M_{0,j}\sim\mathcal{N}(0,\val{c.prior.M0}^2)$, a half-normal prior of width \val{c.prior.s}\,mag on $s_j$, and
-a normal prior centered on the \citet{Green2019} dust-map estimate and uncertainty for $E(B-V)_i$, truncated at
-zero.
+a normal prior centered on the archived G25 Table~A.1 \citet{Green2019} reddening estimate and uncertainty for
+$E(B-V)_i$, truncated at zero (retaining G25's native Bayestar19 scale in Table~\ref{tab:pl};
+Section~\ref{sec:dust} documents the scale normalization and quantifies both \val{c.dust.b19}-harmonized and
+native-\citet{Green2019}-vector refits).
 
 Whereas G25 constrained $\mu_i$ using a Gaussian prior derived by inverting each star's parallax, we replace
 that prior with a direct Gaussian likelihood on the bias-corrected parallax itself:
@@ -313,11 +338,31 @@ separate run rather than simultaneously with those three bands so that the \gaia
 double-counted.
 
 Posterior sampling is performed with the No-U-Turn Sampler (NUTS) in PyMC \citep{AbrilPla2023}, running
-\val{c.chains} chains of \val{c.draws} posterior draws after \val{c.tune} tuning steps. When $\delta\varpi$ is
-left free, strong posterior correlation between $\delta\varpi$ and the multiband zero points $M_{0,j}$ slows
-mixing, so we increase the run length to \val{c.draws.dplx} draws after \val{c.tune.dplx} tuning steps per
-chain. Across every fit reported in Tables~\ref{tab:pl}--\ref{tab:plz}, the maximum Gelman--Rubin convergence
-diagnostic is $\hat{R}=\val{d.rhat.max}$, confirming well-mixed chains. The model is compact: for the
+\val{c.chains} chains of \val{c.draws} posterior draws after \val{c.tune} tuning steps. We audit every reported
+fit in Tables~\ref{tab:pl}--\ref{tab:plz} with ArviZ \citep{Kumar2019} rank-normalized $\hat{R}$, bulk and tail
+effective sample sizes (ESS), divergences, and maximum-tree-depth hits. Across all fixed-offset fits reported in
+Tables~\ref{tab:pl}--\ref{tab:plz}, the maximum rank-normalized $\hat{R}$ is \val{r2.diag.fix.rhat} across all
+published parameters (and $\le\val{r2.diag.fix.latrhat}$ across all star-level latent $\mu_i$ and $E(B-V)_i$),
+minimum $\mathrm{ESS}_{\rm bulk}=\val{r2.diag.fix.essb}$ ($\ge\val{r2.diag.dr4.essb}$ across all DR4 fits),
+minimum $\mathrm{ESS}_{\rm tail}=\val{r2.diag.fix.esst}$ ($\ge\val{r2.diag.dr4.esst}$ in DR4), with
+\val{r2.diag.div.tot} divergences and \val{r2.diag.td.tot} maximum-tree-depth hits. When $\delta\varpi$ is left
+free (Table~\ref{tab:zp}), strong posterior correlation along the $(\delta\varpi, M_{0,j}, \mu_i)$ ridge slows
+mixing in the direct parameterization: even at 2,000 draws in DR4, $\delta\varpi$ reaches % num-ok: diagnostic draw count matching exp5_mcmc
+$\hat{R}=\val{r2.diag.orig4.rhat}$ with $\mathrm{ESS}_{\rm bulk}=\val{r2.diag.orig4.essb}$ and
+$\mathrm{ESS}_{\rm tail}=\val{r2.diag.orig4.esst}$ (and at \val{c.draws.dplx} draws after \val{c.tune.dplx}
+tuning steps, the tabulated fits reach $\hat{R}=\val{pl.dr3z5dplx.rhat}$ in DR3 and \val{pl.dr4biasdplx.rhat}
+in DR4, while the untabulated $\mathrm{RUWE}<\val{c.ruwe}$ variant reached \val{d.rhat.max}). Reparameterizing
+along the linear ridge via $\mu_i = \tilde{\mu}_i + c_i\delta\varpi$ and
+$M_{0,j} = \tilde{M}_{0,j} - \bar{c}\,\delta\varpi$ (where $c_i = (5/\ln 10)/\varpi_{{\rm corr},i}$, $\bar{c}$ % num-ok: distance-modulus derivative constant 5/ln 10
+is its sample median, and an exact prior correction preserves $M_{0,j}\sim\mathcal{N}(0,\val{c.prior.M0}^2)$)
+eliminates the sampling bottleneck: in 2,000 draws per chain, every free-$\delta\varpi$ fit achieves % num-ok: reparameterized draw count matching exp5_mcmc
+$\hat{R}\le\val{r2.diag.orth.rhat}$, $\mathrm{ESS}_{\rm bulk}(\delta\varpi)=\val{r2.diag.orth3.essb}$ (DR3) and
+\val{r2.diag.orth4.essb} (DR4), $\mathrm{ESS}_{\rm tail}\ge\val{r2.diag.orth.esst}$, zero divergences, and zero
+tree-depth hits, confirming the Table~\ref{tab:zp} posterior summaries
+($\delta\varpi=\val{r2.diag.orth4.dplx}\pm\val{r2.diag.orth4.dplxsd}$\,\muas{} and
+$M_{0,K_s}=\val{r2.diag.orth4.M0Ks}$\,mag in DR4;
+$\val{r2.diag.orth3.dplx}\pm\val{r2.diag.orth3.dplxsd}$\,\muas{} and $M_{0,K_s}=\val{r2.diag.orth3.M0Ks}$\,mag
+in DR3). The model is compact: for the
 \val{n.fit}-star, \val{n.bands}-band fit it has \val{d.npar} free parameters (a distance modulus and a color
 excess per star, plus a zero point, slope, and scatter per band). Each star's distance modulus and color
 excess are coupled through its photometry, but these pairs are independent across stars given the per-band
@@ -380,27 +425,29 @@ systematic offsets correspond to \val{d.raw.nsig.dr3} and \val{d.raw.nsig.dr4} t
 zero-point uncertainties, confirming that raw DR4 parallaxes cannot be used for precision distance-scale
 calibration without applying a bias correction.
 
-Second, once each release's recommended bias correction is subtracted, DR3 and DR4 yield virtually identical
-P--L zero points. In \Ks, $M_0 = \val{pl.dr3z5.Ks.M0}\pm\val{pl.dr3z5.Ks.M0sd}$\,mag for $Z_5$-subtracted DR3
-versus $\val{pl.dr4bias.Ks.M0}\pm\val{pl.dr4bias.Ks.M0sd}$\,mag for bias-subtracted DR4, a difference of just
+Second, once each release's recommended bias correction is subtracted, DR3 and DR4 yield closely consistent
+P--L zero points under fixed-zero residual offsets ($\delta\varpi=0$) and the nominal error model. In \Ks, % num-ok: fixed-zero residual offset condition
+$M_0 = \val{pl.dr3z5.Ks.M0}\pm\val{pl.dr3z5.Ks.M0sd}$\,mag for $Z_5$-subtracted DR3 versus
+$\val{pl.dr4bias.Ks.M0}\pm\val{pl.dr4bias.Ks.M0sd}$\,mag for bias-subtracted DR4, a difference of just
 \val{d.M0.Ks}\,mag. Across all \val{n.bands} baseline bands, the absolute zero-point differences lie between
 \val{d.M0.absmin} and \val{d.M0.absmax}\,mag (within $\sim\val{d.M0.round}$\,mag across the near- and
 mid-infrared). Restricting the DR4 fit to the \val{n.ruwe} stars in the clean astrometric subset
 ($\mathrm{RUWE}<\val{c.ruwe}$ in both releases) leaves $M_{0,K_s}$ unchanged at
 \val{pl.dr4bias.ruwe.Ks.M0}\,mag (Table~\ref{tab:zp}). Because both fits use the same stars and photometry,
-these differences must be judged against the uncertainty of the difference itself, not the marginal
-uncertainties in Table~\ref{tab:pl}. The paired bootstrap of Section~\ref{sec:robust}, which uses a
-maximum-likelihood counterpart of the model, shows that at the 0.01\,mag level the answer depends on the % num-ok: precision level discussed
-estimator. That fit gives $\Delta M_{0,K_s}=\val{d.rev.ml.Ks}$\,mag (\val{d.rev.hpx4.Ks.nsig}$\sigma$ from zero
-with block resampling), and its differences depart from the PyMC values by up to \val{d.rev.est.ir}\,mag in
-$J$--$W2$. The per-band 90\% bootstrap intervals of the ML differences, for both block sizes, lie within % num-ok: confidence level
-$\pm\val{d.rev.margin.ir}$\,mag in $J$--$W2$ and $\pm\val{d.rev.margin.all}$\,mag across all bands, and the
-PyMC point differences also fall inside these margins.
-For A--F stars at
-$G\approx\val{c.gbin.1}$--\val{c.gbin.4}\,mag the two recipes are therefore internally consistent at that
-level, but agreement at 0.01\,mag is not established. % num-ok: the reviewer's 0.01 mag margin, also c.rev.equiv
-This does not show that either correction is accurate: a calibration bias shared by the two releases would
-cancel in the comparison, and testing it requires independent distances.
+these differences must be judged against the paired uncertainty of the difference itself, not the marginal
+uncertainties in Table~\ref{tab:pl}. As established in Section~\ref{sec:robust} using both an exact nonlinear
+parallax-space marginal-likelihood twin (reproducing PyMC to $\le\val{r2.ex.maxdiff.all}$\,mag across all bands)
+and a direct paired spatial-block bootstrap of the primary PyMC model, the per-band 90\% block-bootstrap % num-ok: confidence level
+intervals under the nominal error model and fixed $\delta\varpi=0$ lie within $\pm\val{r2.em.nom.mir}$\,mag in % num-ok: fixed-zero residual offset condition
+$J$--$W2$ and $\pm\val{r2.em.nom.mall}$\,mag across all bands ($\pm\val{r2.pymc.margin.ir}$ and
+$\pm\val{r2.pymc.margin.all}$\,mag in the direct \val{r2.Bpymc}-draw PyMC block bootstrap). These margins depend
+on the error model (widening to $\pm\val{r2.em.f15.mir}$ and $\pm\val{r2.em.f15.mall}$\,mag with a
+\val{c.floor}\,\muas{} floor in both releases, and becoming uniform at $\pm\val{r2.em.tau.mall}$\,mag across all
+bands under a common-mode dispersion model; Section~\ref{sec:robust}) and on fixing $\delta\varpi=0$. % num-ok: fixed-zero residual offset condition
+For A--F stars at $G\approx\val{c.gbin.1}$--\val{c.gbin.4}\,mag the two recipes are therefore internally
+consistent at those conditional levels, whereas equivalence at 0.01\,mag is not established under block % num-ok: equivalence margin c.rev.equiv
+resampling. This does not show that either correction is accurate: a calibration bias shared by the two releases
+would cancel in the comparison, and testing it requires independent distances.
 
 \begin{figure}[t!]
 \centering
@@ -413,16 +460,49 @@ parallax zero-point correction is omitted. Open stars mark the \gaia{} $G$, \GBP
 \label{fig:coef}}
 \end{figure}
 
-Third, freeing the global residual parallax offset $\delta\varpi$ provides a useful internal consistency check
-on the bias recipes. We obtain $\delta\varpi = \val{pl.dr4biasdplx.dplx}\pm\val{pl.dr4biasdplx.dplxsd}$\,\muas{}
-for bias-subtracted DR4 and $\val{pl.dr3z5dplx.dplx}\pm\val{pl.dr3z5dplx.dplxsd}$\,\muas{} for $Z_5$-subtracted
-DR3. Because $\delta\varpi$ is constrained solely by how a fixed parallax shift and a fixed magnitude shift
-scale differently with distance, it correlates strongly with $M_{0,j}$: freeing $\delta\varpi$ shifts
-$M_{0,K_s}$ by \val{d.dplx.M0.dr4}\,mag in DR4 and \val{d.dplx.M0.dr3}\,mag in DR3 (Table~\ref{tab:zp}), and
-the inferred offset also depends on the assumed parallax uncertainty model (Section~\ref{sec:excess}). We
-therefore interpret $\delta\varpi$ strictly as a consistency check rather than an absolute zero-point
-calibration: within this model, the DR4 recipe leaves any uniform residual bias below \val{d.dplx.up2}\,\muas{}
-($2\sigma$) for our sample, whereas the same test indicates a larger apparent residual for DR3 $Z_5$. % num-ok: 2-sigma multiplier in d.dplx.up2
+Third, freeing the global residual parallax offset $\delta\varpi$ exposes how strongly internal offset tests
+depend on the residual and distance-prior models. Under the baseline independent-band model with a flat prior
+$\mu_i\sim\mathcal{U}(\val{c.mu.lo},\val{c.mu.hi})$ (Table~\ref{tab:zp}), we obtain
+$\delta\varpi = \val{pl.dr4biasdplx.dplx}\pm\val{pl.dr4biasdplx.dplxsd}$\,\muas{} for bias-subtracted DR4 and
+$\val{pl.dr3z5dplx.dplx}\pm\val{pl.dr3z5dplx.dplxsd}$\,\muas{} for $Z_5$-subtracted DR3, shifting $M_{0,K_s}$ by
+\val{d.dplx.M0.dr4}\,mag in DR4 and \val{d.dplx.M0.dr3}\,mag in DR3 and changing the DR4$-$DR3 \Ks{} difference
+from \val{d.M0.Ks}\,mag (fixed $\delta\varpi=0$) to \val{r2.dp.base.dM0}\,mag. In a \val{r2.dp.B}-draw paired % num-ok: fixed-zero residual offset condition
+HEALPix ($N_{\rm side}=\val{c.rev.nside.lo}$) block bootstrap of the exact parallax-space model
+(Section~\ref{sec:robust}), this baseline free-offset model gives
+$\delta\varpi_{\rm DR3}=\val{r2.dp.base.dr3}\pm\val{r2.dp.base.dr3sd}$\,\muas{},
+$\delta\varpi_{\rm DR4}=\val{r2.dp.base.dr4}\pm\val{r2.dp.base.dr4sd}$\,\muas{} (paired difference
+$\val{r2.dp.base.diff}$\,\muas{}, 95\% interval \val{r2.dp.base.difflo} to \val{r2.dp.base.diffhi}\,\muas{}), % num-ok: confidence level
+and paired $\Delta M_{0,K_s}=\val{r2.dp.base.dM0}\pm\val{r2.dp.base.dM0sd}$\,mag (95\% interval % num-ok: confidence level
+\val{d.r2.dp.base.lo} to \val{d.r2.dp.base.hi}\,mag)---confirming that the $\pm\val{r2.em.nom.mall}$\,mag
+agreement bound is conditional on fixing $\delta\varpi=0$. However, offset-recovery simulations % num-ok: fixed-zero residual offset condition
+(\val{c.r2.nsim.dp} realizations per scenario at $\delta\varpi_{\rm true}=0$, $+10$, and $+25$\,\muas{}) show % num-ok: injected simulation offsets
+that this baseline free-offset difference is a misspecification artifact rather than a breakdown of DR3 $Z_5$.
+When synthetic data include realistic star-level common-mode scatter ($\tau=0.25$\,mag, $s_j=0.05$\,mag) with % num-ok: simulation truth parameters
+$\delta\varpi_{\rm true}=0$ in \emph{both} releases, fitting the baseline independent-band flat-$\mu$ model % num-ok: zero injected offset
+produces a spurious positive offset larger in DR3 ($\val{r2.dpsim.ti.0.dr3}$\,\muas{}) than in DR4
+($\val{r2.dpsim.ti.0.dr4}$\,\muas{}), generating a spurious $\Delta M_{0,K_s}=\val{r2.dpsim.ti.0.dM0}$\,mag
+(\val{r2.dpsim.tfi.0.dM0}\,mag when an unmodeled \val{c.floor}\,\muas{} parallax floor is also present) closely
+resembling Table~\ref{tab:zp}. Two coupled effects drive this bias: omitting $\tau$ over-weights multiband
+photometry relative to the noisier DR3 parallaxes, while a flat prior on $\mu_i$ carries a
+$|d\mu/d\varpi|\propto(\varpi-\delta\varpi)^{-1}$ Jacobian that pulls $\delta\varpi$ positive whenever $\mu_i$
+has appreciable scatter (retaining a flat $\mu_i$ prior with $\tau$ alone still biases both releases to
+\val{r2.dpsim.tf.0.dr3} and \val{r2.dpsim.tf.0.dr4}\,\muas{} in simulation, and to \val{r2.dp.pt.tf.dr3} and
+\val{r2.dp.pt.tf.dr4}\,\muas{} on the real data). Including \emph{both} common-mode $\tau$ and a hierarchical
+population distance prior $\mu_i\sim\mathcal{N}(\bar{\mu},\sigma_\mu^2)$ removes the bias in simulations: at
+$\delta\varpi_{\rm true}=0$, $+10$, and $+25$\,\muas{}, the model recovers median offsets of % num-ok: injected simulation offsets
+(\val{r2.dpsim.tp.0.dr3}, \val{r2.dpsim.tp.0.dr4}), (\val{r2.dpsim.tp.10.dr3}, \val{r2.dpsim.tp.10.dr4}), and
+(\val{r2.dpsim.tp.25.dr3}, \val{r2.dpsim.tp.25.dr4})\,\muas{} for (DR3, DR4) with
+$\Delta M_{0,K_s}=\val{r2.dpsim.tp.0.dM0}$\,mag (and \val{r2.dpsim.tfp.0.dr3}/\val{r2.dpsim.tfp.0.dr4}\,\muas{}
+at $\delta\varpi_{\rm true}=0$ with an unmodeled \val{c.floor}\,\muas{} floor). Applied to the real data, this % num-ok: zero injected offset
+unbiased model yields $\delta\varpi_{\rm DR3}=\val{r2.dp.pop.dr3}\pm\val{r2.dp.pop.dr3sd}$\,\muas{} and
+$\delta\varpi_{\rm DR4}=\val{r2.dp.pop.dr4}\pm\val{r2.dp.pop.dr4sd}$\,\muas{} (\val{r2.dp.pt.popf15.dr3} and
+\val{r2.dp.pt.popf15.dr4}\,\muas{} with a \val{c.floor}\,\muas{} floor), paired
+$\Delta\delta\varpi=\val{r2.dp.pop.diff}$\,\muas{} (95\% interval \val{r2.dp.pop.difflo} to % num-ok: confidence level
+\val{r2.dp.pop.diffhi}\,\muas{}), and paired
+$\Delta M_{0,K_s}=\val{r2.dp.pop.dM0}\pm\val{r2.dp.pop.dM0sd}$\,mag (95\% interval \val{d.r2.dp.pop.lo} to % num-ok: confidence level
+\val{d.r2.dp.pop.hi}\,mag)---both consistent with zero. We therefore interpret free-$\delta\varpi$ fits strictly
+as model-dependent consistency diagnostics, and conclude that once common-mode scatter and the population
+distance distribution are modeled, neither DR3 $Z_5$ nor DR4 \bias{} shows a significant global residual offset.
 
 Fourth, the bias-subtracted DR4 P--L slopes are systematically shallower than the DR3 slopes in every band by
 \val{d.alpha.min} to \val{d.alpha.max} (\val{d.alpha.Ks} in \Ks; Figure~\ref{fig:coef}(a)). Because the two
@@ -442,49 +522,80 @@ cross-release differences are understood.
 
 \subsection{Uncertainty of the Release Comparison} \label{sec:robust}
 
-To estimate the uncertainty of the DR4$-$DR3 differences directly, we use a maximum-likelihood (ML) counterpart
-of the model: the parallax likelihood of Equation~(\ref{eq:plx}) is linearized in $\mu_i$, and $\mu_i$ and
-$E(B-V)_i$ are marginalized analytically as Gaussians. Unlike the PyMC model, it omits the priors on the band
-zero points, slopes, and scatters, the bounds on $\mu_i$, and the truncation of the $E(B-V)$ prior at zero. On the full
-sample it reproduces the PyMC slopes and per-band scatters closely and the \Ks{} zero points to
-\val{d.rev.ml.off}\,mag, giving $\Delta M_{0,K_s}=\val{d.rev.ml.Ks}$\,mag where PyMC gives \val{d.M0.Ks}\,mag. A
-fit takes under a second, so we refit both releases on \val{rev.B} paired bootstrap resamples, drawing the
-same stars for DR3 and DR4. We resample either individual stars or whole HEALPix pixels at
-$N_{\rm side}=\val{c.rev.nside.lo}$ and \val{c.rev.nside.hi} (\val{rev.npix4} and \val{rev.npix8} occupied
-pixels); the block resampling keeps stars in the same sky region together and so allows for astrometric errors
-that are correlated on those angular scales. Because the bootstrap resamples the ML estimator, every
-interval and test below refers to it: the ML point difference plus the centered bootstrap quantiles. The ML
-and PyMC point differences themselves differ by up to \val{d.rev.est.absmax}\,mag
-(\val{d.rev.est.ir}\,mag in $J$--$W2$; \val{d.rev.est.Ks}\,mag in \Ks), which we treat as an estimator
-systematic of the release comparison.
+To estimate the uncertainty of the DR4$-$DR3 differences directly for our primary PyMC estimator, we address a
+limitation of a purely linearized maximum-likelihood (ML) approximation. Linearizing Equation~(\ref{eq:plx}) as
+a Gaussian in $\mu_i$ and marginalizing $\mu_i$ and $E(B-V)_i$ analytically runs in under a second, but produces
+DR4$-$DR3 zero-point differences that depart from PyMC by up to \val{d.rev.est.absmax}\,mag (\val{d.rev.est.ir}\,mag
+in $J$--$W2$; $\Delta M_{0,K_s}=\val{d.rev.ml.Ks}$ vs.\ PyMC \val{d.M0.Ks}\,mag) because second-order
+parallax-inversion curvature biases the noisier DR3 parallaxes more strongly than DR4. Integrating $\mu_i$
+directly over the \emph{exact} nonlinear parallax likelihood of Equation~(\ref{eq:plx}) via 25-point % num-ok: quadrature node count
+Gauss--Hermite quadrature (with analytical $E(B-V)_i$ marginalization and exact gradients) eliminates this
+discrepancy: on the full sample, this exact parallax-space ML estimator reproduces the primary PyMC zero points
+and DR4$-$DR3 differences to $\le\val{r2.ex.maxdiff.all}$\,mag across all \val{n.bands} bands
+($\le\val{r2.ex.maxdiff.ir}$\,mag in $J$--$W2$; $\Delta M_{0,K_s}=\val{r2.ex.dM0.Ks}$\,mag) in $\sim 0.3$\,s % num-ok: approximate wall-clock runtime
+per paired fit.
 
-The paired standard error of $\Delta M_{0,j}$ is \val{d.rev.star.sd.min}--\val{d.rev.star.sd.max}\,mag when
-resampling stars, rising to \val{d.rev.hpx8.sd.min}--\val{d.rev.hpx8.sd.max}\,mag and
-\val{d.rev.hpx4.sd.min}--\val{d.rev.hpx4.sd.max}\,mag for the two block sizes. The ML differences are close
-to \val{d.rev.ml.Ks}\,mag in every band from $J$ to $W2$. With the larger blocks the \Ks{} difference has a
-95\% interval of \val{d.rev.Ks.lo} to \val{d.rev.Ks.hi}\,mag (\val{d.rev.hpx4.Ks.nsig}$\sigma$ from zero, % num-ok: confidence level
-or \val{d.rev.star.Ks.nsig}$\sigma$ when resampling stars), and no band differs by more than
-\val{d.rev.hpx4.nsig.max} times its standard error. In $i$ the difference is smaller in this fit
-($\val{rev.ml.d.i}$\,mag, \val{d.rev.hpx4.i.nsig}$\sigma$) than in the PyMC fit
-(\val{d.M0.i}\,mag); this does not hold in every optical band. Under two one-sided tests at the 5\% level (the 90\% interval inside the margin), % num-ok: test and confidence levels
-equivalence within $\pm\val{c.rev.equiv}$\,mag holds in \val{d.rev.star.nequiv} of the \val{n.bands} bands
-with star resampling and in \val{d.rev.hpx4.nequiv} with block resampling. The smallest margin that encloses
-the per-band 90\% intervals for both block sizes is \val{d.rev.margin.ir}\,mag in $J$--$W2$ and % num-ok: confidence level
-\val{d.rev.margin.all}\,mag over all bands, and the PyMC point differences also fall inside these
-margins (though not always inside the band's own ML interval), so we
-quote agreement at that level rather than at 0.01\,mag. % num-ok: the reviewer's 0.01 mag margin, also c.rev.equiv
-For the absolute DR4 zero point, the ML bootstrap gives a \Ks{} uncertainty of \val{rev.p.star.Ks.sd4}\,mag
-when stars are resampled and \val{rev.p.hpx4.Ks.sd4}\,mag when blocks are resampled, \val{d.rev.M0sd.block} times
-larger, so correlations on the block scale add little. Both exceed the PyMC posterior uncertainty in
-Table~\ref{tab:pl} (\val{pl.dr4bias.Ks.M0sd}\,mag); that gap reflects the change of estimator and of
-uncertainty method, not the blocking. Errors
-correlated on scales larger than the blocks are not captured by this test. Of these, only a spatially uniform
-additive parallax offset is constrained, by the $\delta\varpi$ test above and within the fitted model; larger-scale
-spatial patterns and errors proportional to parallax (a parallax-scale error) are outside the scope of these
-checks.
+We validate the paired uncertainty intervals directly on the primary PyMC estimator using \val{r2.Bpymc} paired
+HEALPix ($N_{\rm side}=\val{c.rev.nside.lo}$, \val{rev.npix4} occupied pixels) spatial-block resamples, running
+full four-chain PyMC DR3 and DR4 fits on the identical resampled stars ($\hat{R}_{\max}=\val{r2.pymc.rhat}$,
+zero divergences). Across all \val{r2.Bpymc} draws and all \val{n.bands} bands, the exact parallax-space ML
+estimator matches the PyMC $\Delta M_{0,j}$ draws with an RMS difference of just \val{r2.ex.rmse50}\,mag
+(\val{r2.ex.rmse50.Ks}\,mag in \Ks; maximum $|\Delta|=\val{r2.ex.max50.all}$\,mag), validating it as an accurate
+surrogate for larger-scale resampling. The direct \val{r2.Bpymc}-draw PyMC block bootstrap gives
+$\Delta M_{0,K_s}=\val{d.M0.Ks}\pm\val{r2.pymc.Ks.sd}$\,mag (95\% interval \val{r2.pymc.Ks.p2p5} to % num-ok: confidence level
+\val{r2.pymc.Ks.p97p5}\,mag), $\Delta M_{0,i}=\val{d.M0.i}\pm\val{r2.pymc.i.sd}$\,mag (95\% interval % num-ok: confidence level
+\val{r2.pymc.i.p2p5} to \val{r2.pymc.i.p97p5}\,mag), an absolute DR4 $M_{0,K_s}$ block uncertainty of
+\val{r2.pymc.Ks.sd4}\,mag, and 90\% enclosing margins of $\pm\val{r2.pymc.margin.ir}$\,mag in $J$--$W2$ and % num-ok: confidence level
+$\pm\val{r2.pymc.margin.all}$\,mag across all bands.
 
+We then run \val{r2.B} paired resamples of the exact parallax-space ML estimator---resampling individual stars
+and whole HEALPix pixels at $N_{\rm side}=\val{c.rev.nside.lo}$ and \val{c.rev.nside.hi} (\val{rev.npix4} and
+\val{rev.npix8} occupied pixels)---under four error models (all with fixed $\delta\varpi=0$): % num-ok: fixed-zero residual offset condition
+\begin{enumerate}
+\item \emph{Nominal error model (matching Table~\ref{tab:pl}).} In \Ks, $\Delta M_{0,K_s}=\val{r2.em.nom.Ks}$\,mag
+with paired standard error \val{r2.em.nom.Ks.sdstar}\,mag (star resampling), \val{r2.em.nom.Ks.sd8}\,mag
+($N_{\rm side}=\val{c.rev.nside.hi}$), and \val{r2.em.nom.Ks.sd}\,mag ($N_{\rm side}=\val{c.rev.nside.lo}$; 95\% % num-ok: confidence level
+interval \val{d.r2.em.nom.Ks.lo} to \val{d.r2.em.nom.Ks.hi}\,mag). Under two one-sided tests at the 5\% level % num-ok: test level
+(90\% interval inside $\pm\val{c.rev.equiv}$\,mag), equivalence within $\pm\val{c.rev.equiv}$\,mag holds in % num-ok: confidence level
+\val{r2.em.nom.nequiv.star} of \val{n.bands} bands with star resampling and in \val{r2.em.nom.nequiv.hpx4} with
+block resampling. Across both block sizes, the per-band 90\% intervals lie within $\pm\val{r2.em.nom.mir}$\,mag % num-ok: confidence level
+in $J$--$W2$ and $\pm\val{r2.em.nom.mall}$\,mag across all bands; the larger all-band margin is driven by the
+optical $i$ band ($\Delta M_{0,i}=\val{r2.em.nom.i}\pm\val{r2.em.nom.i.sd}$\,mag, \val{d.r2.em.nom.i.nsig}$\sigma$).
+\item \emph{\val{c.floor}\,\muas{} parallax error floor in both releases.} In \Ks, the difference shifts to
+$\Delta M_{0,K_s}=\val{r2.em.f15.Ks}\pm\val{r2.em.f15.Ks.sd}$\,mag (95\% interval \val{d.r2.em.f15.Ks.lo} to % num-ok: confidence level
+\val{d.r2.em.f15.Ks.hi}\,mag), and the 90\% enclosing margins across both block sizes widen to % num-ok: confidence level
+$\pm\val{r2.em.f15.mir}$\,mag in $J$--$W2$ and $\pm\val{r2.em.f15.mall}$\,mag across all bands (exceeding the
+nominal all-band bound, with $i$ at $\val{r2.em.f15.i}\pm\val{r2.em.f15.i.sd}$\,mag).
+\item \emph{Star-level common-mode $\tau$ in both releases (Section~\ref{sec:excess}).} The optical $i$-band
+excursion vanishes ($\Delta M_{0,i}=\val{r2.em.tau.i}\pm\val{r2.em.tau.i.sd}$\,mag, matching
+$\Delta M_{0,K_s}=\val{r2.em.tau.Ks}\pm\val{r2.em.tau.Ks.sd}$\,mag; 95\% interval \val{d.r2.em.tau.Ks.lo} to % num-ok: confidence level
+\val{d.r2.em.tau.Ks.hi}\,mag), yielding uniform 90\% enclosing margins of $\pm\val{r2.em.tau.mir}$\,mag in % num-ok: confidence level
+$J$--$W2$ and $\pm\val{r2.em.tau.mall}$\,mag across all \val{n.bands} bands. Adding the \val{c.floor}\,\muas{}
+floor alongside $\tau$ leaves both margins unchanged at $\pm\val{r2.em.tauf15.mir}$ and
+$\pm\val{r2.em.tauf15.mall}$\,mag ($\Delta M_{0,K_s}=\val{r2.em.tauf15.Ks}\pm\val{r2.em.tauf15.Ks.sd}$\,mag).
+\end{enumerate}
+Release-agreement margins are therefore explicitly tied to the adopted residual and parallax-error model (as well
+as fixing $\delta\varpi=0$) and should not be generalized beyond them. As a further check, we tested the % num-ok: fixed-zero residual offset condition
+empirical coverage of the paired $N_{\rm side}=\val{c.rev.nside.lo}$ block bootstrap on \val{r2.cov.match.nsim}
+synthetic datasets matching our stars' sky footprint and missingness with true $\Delta M_0=0$ and % num-ok: zero true offset
+\val{c.r2.pix.off}\,\muas{} pixel-correlated parallax offsets. Under the matched error model, the estimator is
+unbiased (mean $\val{r2.cov.match.bias}$\,mag in \Ks), but because star counts vary strongly across the
+\val{rev.npix4} TMTS HEALPix pixels, naive cluster resampling underestimates the true standard deviation by a
+factor of \val{r2.cov.match.sdrat}, yielding empirical 90\%/95\% coverage of % num-ok: nominal confidence levels
+\val{r2.cov.match.c90}\%/\val{r2.cov.match.c95}\% in \Ks. Under a misspecified data-generating process with
+common-mode $\tau$ and \val{c.floor}\,\muas{} shared excess, unmodeled asymmetric parallax noise also induces a
+small $\val{r2.cov.mis.bias}$\,mag bias (centered coverage \val{r2.cov.mis.c90c}\%/\val{r2.cov.mis.c95c}\%;
+uncentered \val{r2.cov.mis.c90}\%/\val{r2.cov.mis.c95}\%). The block-bootstrap margins above therefore remain
+modestly anti-conservative if strong pixel-scale astrometric correlations are present, and errors correlated on
+scales larger than the blocks (or proportional to parallax) are not captured by resampling.
+
+For the absolute DR4 zero point, the linearized ML bootstrap gives a \Ks{} uncertainty of
+\val{rev.p.star.Ks.sd4}\,mag when stars are resampled and \val{rev.p.hpx4.Ks.sd4}\,mag when blocks are
+resampled (\val{d.rev.M0sd.block} times larger; closely matching \val{r2.pymc.Ks.sd4}\,mag in the direct PyMC
+block bootstrap), indicating that block-scale correlations add little to the single-release uncertainty beyond
+the change from model-based posterior error (\val{pl.dr4bias.Ks.M0sd}\,mag in Table~\ref{tab:pl}) to resampling.
 Finally, the \val{rev.xm.n} fit stars with more than one DR3 candidate in the cross-match cone
-(Section~\ref{sec:astrometry}) do not affect the comparison: without them the ML \Ks{} difference is
+(Section~\ref{sec:astrometry}) do not affect the comparison: without them the linearized ML \Ks{} difference is
 \val{rev.xm.dr43}\,mag, compared with \val{d.rev.ml.Ks}\,mag for the full sample.
 
 \subsection{Gaia Passbands and Wesenheit Index} \label{sec:gaia_bands}
@@ -695,16 +806,51 @@ coefficient $\beta$ (Equation~\ref{eq:pl} plus $\beta_j(Z_i - Z_0)$) as a functi
 \mh{} on the full \val{feh.all.xp.N}-star fit sample. \label{fig:feh}}
 \end{figure*}
 
-Table~\ref{tab:plz} and Figure~\ref{fig:feh}(c) report the fitted P--L--Z metallicity coefficients $\beta_j$.
-Across the near- and mid-infrared passbands, metal-rich \dsct{} stars are systematically brighter at fixed
-pulsation period (negative $\beta_j$). With LAMOST \feh{} (\val{feh.same.lamost.N} stars), we measure
+Table~\ref{tab:plz} and Figure~\ref{fig:feh}(c) report the fitted P--L--Z metallicity coefficients $\beta_j$
+under the baseline independent-band error model with abundances treated as exact. Across the near- and
+mid-infrared passbands, metal-rich \dsct{} stars are systematically brighter at fixed pulsation period (negative
+$\beta_j$). With LAMOST \feh{} (\val{feh.same.lamost.N} stars), we measure
 $\beta_{K_s}=\val{feh.same.lamost.Ks.beta}\pm\val{feh.same.lamost.Ks.betasd}$\,mag\,dex$^{-1}$
-(\val{d.beta.lamost.Ks.nsig}$\sigma$), with a mean of \val{d.beta.lamost.ir}\,mag\,dex$^{-1}$ across $J$
-through $W2$. Fitting XP \mh{} on the exact same \val{feh.same.xp.N} stars gives an infrared mean of
-\val{d.beta.xp.ir}\,mag\,dex$^{-1}$, while fitting XP \mh{} across all \val{feh.all.xp.N} fit stars yields
+(\val{d.beta.lamost.Ks.nsig}$\sigma$, conditional on exact abundances and the baseline error model), with a mean
+of \val{d.beta.lamost.ir}\,mag\,dex$^{-1}$ across $J$ through $W2$. Fitting XP \mh{} on the exact same
+\val{feh.same.xp.N} stars gives an infrared mean of \val{d.beta.xp.ir}\,mag\,dex$^{-1}$, while fitting XP \mh{}
+across all \val{feh.all.xp.N} fit stars yields
 $\beta_{K_s}=\val{feh.all.xp.Ks.beta}\pm\val{feh.all.xp.Ks.betasd}$\,mag\,dex$^{-1}$
-(\val{d.beta.xpall.Ks.nsig}$\sigma$). In the bluest optical band ($g$) and the noisier mid-infrared band
-($W3$), $\beta_j$ shows no consistent sign across samples.
+(\val{d.beta.xpall.Ks.nsig}$\sigma$, likewise conditional). In the bluest optical band ($g$) and the noisier
+mid-infrared band ($W3$), $\beta_j$ shows no consistent sign across samples.
+
+Because the baseline significances above are conditional on exact abundances and independent per-band residuals,
+we test their robustness under four alternative models. First, adding the \val{c.floor}\,\muas{} parallax floor
+in PyMC leaves the point estimates virtually unchanged ($\beta_{K_s}=\val{r2.feh.lf15.Ks}\pm\val{r2.feh.lf15.Kssd}$
+for LAMOST, $\val{r2.feh.xsf15.Ks}\pm\val{r2.feh.xsf15.Kssd}$ for same-star XP, and
+$\val{r2.feh.xaf15.Ks}\pm\val{r2.feh.xaf15.Kssd}$\,mag\,dex$^{-1}$ for full-sample XP; formal uncertainties
+shrink only because omitting $\tau$ collapses $s_j$). Second, adding an analytically marginalized star-level
+common-mode dispersion $\tau$ in PyMC (Section~\ref{sec:excess}; $\tau=\val{r2.feh.ltau.tau}$\,mag on the LAMOST
+subset) preserves the negative infrared coefficients while widening their posterior uncertainties: LAMOST gives
+$\beta_{K_s}=\val{r2.feh.ltau.Ks}\pm\val{r2.feh.ltau.Kssd}$\,mag\,dex$^{-1}$ (\val{d.r2.feh.ltau.nsig}$\sigma$;
+$J$--$W2$ mean $\val{r2.feh.ltau.ir}\pm\val{r2.feh.ltau.irsd}$, red-optical $r$--$y$ mean
+$\val{r2.feh.ltau.opt}\pm\val{r2.feh.ltau.optsd}$), same-star XP gives
+$\beta_{K_s}=\val{r2.feh.xstau.Ks}\pm\val{r2.feh.xstau.Kssd}$ (\val{d.r2.feh.xstau.nsig}$\sigma$), and
+full-sample XP gives $\beta_{K_s}=\val{r2.feh.xatau.Ks}\pm\val{r2.feh.xatau.Kssd}$
+(\val{d.r2.feh.xatau.nsig}$\sigma$; $J$--$W2$ mean $\val{r2.feh.xatau.ir}\pm\val{r2.feh.xatau.irsd}$, $r$--$y$
+mean $\val{r2.feh.xatau.opt}\pm\val{r2.feh.xatau.optsd}$). Third, propagating the published LAMOST
+uncertainties $e_{\feh}$ inside a hierarchical errors-in-variables (EIV) PyMC model (conditioning each star's
+latent true abundance on $\log P$ to preserve the period--metallicity correlation) paired with common-mode $\tau$
+yields $\beta_{K_s}=\val{r2.feh.leivtau.Ks}\pm\val{r2.feh.leivtau.Kssd}$\,mag\,dex$^{-1}$
+(\val{d.r2.feh.leivtau.nsig}$\sigma$; $J$--$W2$ mean $\val{r2.feh.leivtau.ir}\pm\val{r2.feh.leivtau.irsd}$),
+matching the $\sim\val{d.rev.feh.lamost.pct}\%$ de-attenuation expected below (without $\tau$, the
+independent-band model over-weights the multiband photometry relative to $e_{\feh}$ and pulls $\beta_{K_s}$ to
+$\val{r2.feh.leiv0.Ks}\pm\val{r2.feh.leiv0.Kssd}$, or $\val{r2.feh.leiv15.Ks}\pm\val{r2.feh.leiv15.Kssd}$ with
+the \val{c.floor}\,\muas{} floor). Fourth, to assess spatially correlated residuals, a HEALPix
+($N_{\rm side}=\val{c.rev.nside.lo}$) block bootstrap of the common-mode exact parallax-space ML model gives
+block standard errors on $\beta_{K_s}$ of \val{r2.fehb.lam.tau.sd}\,mag\,dex$^{-1}$ for LAMOST (95\% interval % num-ok: confidence level
+\val{r2.fehb.lam.tau.lo} to \val{r2.fehb.lam.tau.hi}, \val{d.r2.fehb.lam.tau.nsig}$\sigma$),
+\val{r2.fehb.xps.tau.sd} for same-star XP (\val{r2.fehb.xps.tau.lo} to \val{r2.fehb.xps.tau.hi}), and
+\val{r2.fehb.xpa.tau.sd} for full-sample XP (\val{r2.fehb.xpa.tau.lo} to \val{r2.fehb.xpa.tau.hi},
+\val{d.r2.fehb.xpa.tau.nsig}$\sigma$). The negative infrared metallicity dependence is therefore robust in sign
+and amplitude across all tested error models, abundance-error propagation, and spatial blocking, although
+realistic residual covariance moderates the LAMOST detection significance from \val{d.beta.lamost.Ks.nsig}$\sigma$
+to $\sim\val{d.r2.fehb.lam.tau.nsig}$--\val{d.r2.feh.leivtau.nsig}$\sigma$.
 
 The XP-derived infrared metallicity slopes are systematically shallower, at roughly \val{d.beta.ratio} of the
 LAMOST values. One candidate explanation is regression dilution (errors-in-variables attenuation). Because our
@@ -775,38 +921,89 @@ $\Delta$ (comparison minus adopted). Points are colored by DR4 distance; each pa
 the median difference, and the robust scatter $\sigma_{\rm MAD}$. \label{fig:dust}}
 \end{figure*}
 
-\emph{The DR3-to-DR4 distance revision is immaterial for the reddening.} Moving each star from its Table~A.1
+\emph{Reddening-scale normalization and the DR3-to-DR4 distance revision.} Re-querying Bayestar19 in its native
+map units at Table~A.1's DR3 distances reproduces the archived G25 values closely (median difference
+\val{r2.b19.dr3.med}\,mag, median ratio \val{r2.b19.dr3.ratio}), confirming that both G25 Table~A.1 and our
+re-queried Bayestar19 values are on the native Bayestar19 scale $E_{\rm B19}$ (normalized in \citealt{Green2019}
+via $E(g_{\rm P1}-r_{\rm P1})=0.901\,E_{\rm B19}$ to match SFD, whereas the Bayestar19 usage documentation % num-ok: Green+2019 Sect. 2.1 normalization constant
+converts to Landolt $E(B-V)$ via $E(B-V)=\val{c.dust.b19}\,E_{\rm B19}$). Moving each star from its Table~A.1
 distance to its DR4 distance changes the median Bayestar19 value by \val{dust.dr43.med}\,mag, and only
 \val{dust.dr43.pct}\% of stars change by more than \val{c.dust.thresh}\,mag. The adopted values differ from the
 map at the DR4 distance by a median of \val{dust.b19.d}\,mag with a robust scatter of \val{dust.b19.s}\,mag
-(Figure~\ref{fig:dust}(a)), so the reddening priors need no update for DR4, consistent with the
-$\le\val{d.M0.absmax}$\,mag zero-point stability found in Section~\ref{sec:zp}. The independent
-\citet{Edenhofer2024} map agrees closely where it reaches: the median ratio to the adopted values is
-\val{dust.e23.ratio}, with a median difference of \val{dust.e23.d}\,mag and a scatter of \val{dust.e23.s}\,mag
-(Figure~\ref{fig:dust}(b)). GSP-Phot is systematically higher, by a median of \val{dust.gsp.d}\,mag (median
-ratio \val{dust.gsp.ratio}; Figure~\ref{fig:dust}(c)). The 2D map fails in the expected direction: because
-these stars sit inside the dust layer (median height $|z|\approx\val{dust.z.med}$\,pc, with \val{dust.pct.b10}\%
-of them at $|b|<\val{c.dust.b10}^\circ$), the full-column \citet{Schlegel1998} reddening exceeds the adopted
-value by a median factor of \val{dust.sfd.ratio} (\val{dust.sfd.d}\,mag). Distance-resolved extinction is
-therefore a requirement, not a refinement, for disk P--L work.
+(Figure~\ref{fig:dust}(a)), so the DR3-to-DR4 distance revision itself is immaterial for the reddening priors.
+On this native scale, the independent \citet{Edenhofer2024} map agrees closely where it reaches (median ratio
+\val{dust.e23.ratio}, median difference \val{dust.e23.d}\,mag, scatter \val{dust.e23.s}\,mag;
+Figure~\ref{fig:dust}(b)), whereas GSP-Phot is systematically higher (median \val{dust.gsp.d}\,mag, ratio
+\val{dust.gsp.ratio}; Figure~\ref{fig:dust}(c)). Harmonizing Table~A.1 and Bayestar19 to Landolt $E(B-V)$ by
+multiplying by \val{c.dust.b19} pushes \citet{Edenhofer2024} above Bayestar19 (median ratio
+\val{r2.b19.h.e23.ratio}, median difference \val{r2.b19.h.e23.med}\,mag) and GSP-Phot to ratio
+\val{r2.b19.h.gsp.ratio}. In PyMC refits using \val{c.dust.b19}-scaled reddenings with the baseline
+\citet{Cardelli1989} coefficients, DR4 zero points shift fainter by \val{r2.b19.h.g.dM0} ($g$),
+\val{r2.b19.h.r.dM0} ($r$), \val{r2.b19.h.i.dM0} ($i$), \val{r2.b19.h.Ks.dM0} (\Ks), and
+\val{r2.b19.h.W1.dM0}\,mag ($W1$; maximum \val{r2.b19.h.dM0.max}\,mag; slopes shallower by \val{r2.b19.h.g.da}
+in $g$ and \val{r2.b19.h.Ks.da} in \Ks), while DR4$-$DR3 release consistency is unaffected
+($\Delta M_{0,K_s}=\val{r2.b19.h.dr43.Ks}$\,mag). By contrast, pairing native $E_{\rm B19}$ directly with
+\citet[Table~1]{Green2019}'s own native extinction vector ($R_g=\val{c.r2.g19.g}$, $R_r=\val{c.r2.g19.r}$,
+$\dots$, $R_{K_s}=\val{c.r2.g19.Ks}$, with \citealt{WangChen2019} scaled by $A_V/E_{\rm B19}=\val{c.r2.g19.av}$
+for $W1$--$W3$) produces much smaller optical shifts (\val{r2.b19.g19.g.dM0} in $g$, \val{r2.b19.g19.r.dM0} in
+$r$, \val{r2.b19.g19.Ks.dM0} in \Ks, and \val{r2.b19.g19.W3.dM0}\,mag in $W3$; maximum
+\val{r2.b19.g19.max}\,mag), showing that applying \val{c.dust.b19} under \citet{Cardelli1989} undershoots
+Bayestar19's own optical extinction vector. We therefore retain G25's native convention in Table~\ref{tab:pl} for
+reproducibility while documenting these explicit optical-to-infrared scale sensitivities. Meanwhile, the 2D map
+fails in the expected direction: because these stars sit inside the dust layer (median height
+$|z|\approx\val{dust.z.med}$\,pc, with \val{dust.pct.b10}\% at $|b|<\val{c.dust.b10}^\circ$), the full-column
+\citet{Schlegel1998} reddening exceeds the adopted value by a median factor of \val{dust.sfd.ratio}
+(\val{dust.sfd.d}\,mag), confirming that distance-resolved extinction is essential for disk P--L work.
 
-\emph{Each \dsct{} star measures its own distance and reddening.} Equation~\ref{eq:pl} can be inverted star by
-star. Holding $M_{0,j}$, $\alpha_j$, and $s_j$ at their bias-subtracted DR4 values (Table~\ref{tab:pl}), the
-period and multiband magnitudes of star $i$ determine $\mu_i$ and $E(B-V)_i$ through a two-parameter weighted
-linear fit that uses neither the parallax nor the dust map. For the \val{dust.pl.n} stars with at least
-\val{c.dust.minbands} bands spanning the optical to the infrared (median \val{dust.pl.nb} bands), the
-photometric reddening correlates with the adopted map value (Pearson $r=\val{dust.pl.corr}$) with a median
-difference of \val{dust.pl.d}\,mag and a robust scatter of \val{dust.pl.s}\,mag (Figure~\ref{fig:dust}(d)),
-equal within rounding to the median formal uncertainty of \val{dust.pl.formal}\,mag; against the
-\citet{Edenhofer2024} map the scatter is \val{dust.pl.e23.s}\,mag (\val{dust.pl.e23.n} stars). The photometric
-distance moduli agree with the DR4 parallaxes with a median offset of \val{dust.pl.mu.d}\,mag and a robust
-scatter of \val{dust.pl.mu.s}\,mag, i.e., \val{dust.pl.dpct}\% in distance per star. Two caveats apply. The P--L
-coefficients were calibrated on these same stars with the map reddenings as priors, so the mean agreement is
-built in and only the scatter is informative. And the differences between the photometric and map reddenings
-correlate with the corresponding GSP-Phot differences ($r=\val{dust.pl.rgsp}$), so part of the scatter is a
-real star-level signal rather than noise; it may be dust structure below the map resolution or the color
-spread across the instability strip at fixed period, which the present model cannot separate
-(Section~\ref{sec:nextsteps}).
+\emph{Photometric distance and reddening inversion: in-sample comparison and spatially held-out validation.}
+Equation~(\ref{eq:pl}) can be inverted star by star: holding $(M_{0,j}, \alpha_j, s_j)$ fixed, the period and
+multiband magnitudes of star $i$ yield $(\hat{\mu}_i, \hat{E}_i)$ via a two-parameter generalized least-squares
+(GLS) fit using neither the parallax nor the dust map. On the full calibration sample (Figure~\ref{fig:dust}(d);
+\val{dust.pl.n} stars with $\ge\val{c.dust.minbands}$ bands, median \val{dust.pl.nb} bands), this yields in-sample
+comparison scatters of \val{dust.pl.s}\,mag against Table~A.1 (Pearson $r=\val{dust.pl.corr}$, median
+\val{dust.pl.d}\,mag; \val{dust.pl.e23.s}\,mag against \citealt{Edenhofer2024} for \val{dust.pl.e23.n} stars) and
+\val{dust.pl.mu.s}\,mag (\val{dust.pl.dpct}\% in distance, median \val{dust.pl.mu.d}\,mag) against DR4 parallaxes.
+Because those comparison scatters reuse the calibration stars and combine photometric with reference errors, they
+do not by themselves validate individual predictive accuracy or joint error covariance.
+
+We therefore perform \val{c.r2.nfolds}-fold spatially separated cross-validation, partitioning the \val{n.fit}
+fit stars into \val{c.r2.nfolds} disjoint sky folds grouped by HEALPix $N_{\rm side}=\val{c.rev.nside.lo}$ pixels
+(zero pixel overlap between training and test stars), training PyMC DR4 P--L models on each four-fifths training
+set (both baseline independent-band and common-mode $\tau$, where $\Sigma_i=\mathrm{diag}(\sigma_{ij}^2+s_j^2)+\tau^2\mathbf{1}\mathbf{1}^{\top}$ % num-ok: all-ones vector 1 in common-mode covariance
+leaves $(\hat{\mu}_i,\hat{E}_i)$ and $\sigma_{\hat{E}}$ unchanged while adding $\tau^2$ to $\mathrm{Var}(\hat{\mu}_i)$), and inverting the held-out fifth. Across \val{r2.cv.11.b.n}
+held-out stars (all \val{n.bands} bands, median \val{r2.cv.11.b.nb} bands):
+\begin{itemize}
+\item \emph{Reddening recovery and reference deconvolution.} Against Bayestar19 at the DR4 distance, held-out
+inversions have median difference \val{r2.cv.11.b.e.med}\,mag (baseline) and \val{r2.cv.11.t.e.med}\,mag
+(common-mode $\tau$), robust comparison scatter \val{r2.cv.11.b.e.mad} and \val{r2.cv.11.t.e.mad}\,mag, and
+reference-error-deconvolved scatter (subtracting Bayestar19's posterior variance in quadrature) of
+\val{r2.cv.11.b.e.dec} and \val{r2.cv.11.t.e.dec}\,mag. Total-error 68\%/95\% coverage (combining formal % num-ok: confidence levels
+$\sigma_{\hat{E}}$ and Bayestar19 error) is \val{r2.cv.11.b.e.c68}\%/\val{r2.cv.11.b.e.c95}\% under the baseline
+model (median formal $\sigma_{\hat{E}}=\val{r2.cv.11.b.e.form}$\,mag), but drops to
+\val{r2.cv.11.t.e.c68}\%/\val{r2.cv.11.t.e.c95}\% under the common-mode model (median formal
+$\sigma_{\hat{E}}=\val{r2.cv.11.t.e.form}$\,mag), confirming that real star-level color spread across the
+instability strip and/or sub-map dust structure contributes beyond the small residual $s_j$ (consistent with the
+$r=\val{dust.pl.rgsp}$ correlation between P--L and GSP-Phot residuals relative to the map). Against the
+independent \citet{Edenhofer2024} map (\val{r2.cv.11.b.e23.n} held-out stars), the median difference is
+\val{r2.cv.11.b.e23.med} (baseline) and \val{r2.cv.11.t.e23.med}\,mag ($\tau$), with comparison scatter
+\val{r2.cv.11.b.e23.mad} and \val{r2.cv.11.t.e23.mad}\,mag.
+\item \emph{Distance recovery and coverage.} Against DR4 parallaxes, held-out distance moduli show median
+difference \val{r2.cv.11.b.mu.med} (baseline) and \val{r2.cv.11.t.mu.med}\,mag ($\tau$) and robust scatter
+\val{r2.cv.11.b.mu.mad} and \val{r2.cv.11.t.mu.mad}\,mag, corresponding to parallax-error-deconvolved scatter
+of \val{r2.cv.11.b.mu.dec} and \val{r2.cv.11.t.mu.dec}\,mag (\val{r2.cv.11.b.mu.dpct}\% and
+\val{r2.cv.11.t.mu.dpct}\% in distance); restricting to high-S/N DR4 parallaxes ($\varpi/\sigma>\val{c.r2.poe.hi}$,
+\val{r2.cv.11.b.sn.n} stars) gives \val{r2.cv.11.b.sn.dpct}\% and \val{r2.cv.11.t.sn.dpct}\%. Crucially, baseline
+independent-band formal distance uncertainties (median \val{r2.cv.11.b.mu.form}\,mag) severely under-cover
+held-out distances (\val{r2.cv.11.b.mu.c68}\%/\val{r2.cv.11.b.mu.c95}\% for 68\%/95\%), whereas common-mode GLS % num-ok: confidence levels
+(median \val{r2.cv.11.t.mu.form}\,mag) achieves well-calibrated coverage
+(\val{r2.cv.11.t.mu.c68}\%/\val{r2.cv.11.t.mu.c95}\%).
+\item \emph{Distance--reddening error covariance.} Held-out errors $(\Delta\mu, \Delta E)$ are negatively
+correlated as expected from two-parameter inversion: under common-mode GLS, empirical
+$\mathrm{Cov}(\Delta\mu,\Delta E)=\val{r2.cv.11.t.cov.b19}$\,mag$^2$ with Pearson
+$r=\val{r2.cv.11.t.r.b19}$ against Bayestar19 (close to the theoretical GLS value \val{r2.cv.11.t.r.th}, whereas
+independent-band theory predicts \val{r2.cv.11.b.r.th} because it omits $\tau$) and $r=\val{r2.cv.11.t.r.e23}$
+against \citet{Edenhofer2024}.
+\end{itemize}
 
 \begin{figure*}[t!]
 \centering
@@ -843,23 +1040,37 @@ $\rho_s=\val{dust.vd.plmu.rho}$, with medians of \val{dust.vd.plmu.near.med} and
 distance. Over a factor of three in distance, neither the bias nor the scatter of the photometric estimates
 grows materially.
 
-\emph{Utility for 3D dust mapping over large volumes.} These two results together make \dsct{} stars
-attractive dust tracers well beyond the reach of current all-sky methods. Maps anchored on trigonometric
-parallaxes are confined to the volume where parallaxes are precise: the \citet{Edenhofer2024} map ends at
-\val{c.dust.e23max}\,kpc, which already excludes \val{dust.pct.beyond}\% of this bright, nearby sample. Maps
-that extend farther, such as that of \citet{Green2019}, rest on photometric distances to ordinary stars, for
-which spectral type, reddening, and distance are partially degenerate, and 2D emission maps return only the
-total column. A P--L star instead supplies a distance and a reddening from the same photometry, with a
-precision that shows no degradation with distance across this sample (Figure~\ref{fig:dustdist}(e)--(f)). The \val{dust.pl.mu.s}\,mag distance-modulus scatter found here
-equals that of a parallax measured at a signal-to-noise ratio of \val{d.dust.pl.poe}, which a star with this
-sample's median DR4 parallax uncertainty (\val{e4.med}\,\muas) reaches at about \val{d.dust.pl.dcross}\,kpc,
-and fainter stars reach sooner. RR Lyrae stars have long served this role \citep[e.g.,][]{KleinBloom2014}, but
-they belong to old populations of the halo, thick disk, and bulge and are sparse within the thin dust layer,
-so they mostly probe the full column from behind it. \dsct{} stars are young to intermediate-age disk stars,
-far more numerous per unit volume, and embedded in the dust itself, so they sample the extinction
-differentially along each sightline and on finer angular scales. With Rubin/LSST photometry unsaturated to
-tens of kiloparsecs (Section~\ref{sec:disc_lsst}), the same inversion extends distance-resolved dust
-mapping across the far Galactic disk.
+\emph{Band-set ablations and prospects for far-disk 3D dust mapping.} These results highlight why \dsct{} stars
+are attractive candidates for 3D dust mapping beyond the parallax-limited volume: \citet{Edenhofer2024} ends at
+\val{c.dust.e23max}\,kpc (excluding \val{dust.pct.beyond}\% of this nearby sample), full-column 2D maps overestimate
+embedded disk extinction by a factor of \val{dust.sfd.ratio}, and the \val{r2.cv.11.t.mu.dec}\,mag held-out
+deconvolved distance scatter found here matches a parallax measured at signal-to-noise ratio \val{d.dust.pl.poe},
+which a star with this sample's median DR4 parallax uncertainty (\val{e4.med}\,\muas) reaches near
+\val{d.dust.pl.dcross}\,kpc. Moreover, unlike halo/thick-disk RR Lyrae stars \citep[e.g.,][]{KleinBloom2014},
+young-to-intermediate-age \dsct{} stars are dense and embedded within the thin dust layer.
+
+Extending this inversion to the far Galactic disk with Rubin/LSST is, however, a \emph{prospect} rather than a
+demonstrated extension of our nearby \val{r2.cv.11.b.nb}-band test. Restricting our \val{c.r2.nfolds}-fold
+held-out inversion to optical+NIR bands ($grizyJHK_s$, \val{r2.cv.on.t.n} stars) yields
+\val{r2.cv.on.t.e.mad}\,mag scatter against Bayestar19 (\val{r2.cv.on.t.e23.mad}\,mag against
+\citealt{Edenhofer2024}) and \val{r2.cv.on.t.mu.dpct}\% deconvolved distance scatter. Restricting further to
+LSST-like optical-only photometry ($grizy$, \val{r2.cv.opt.t.n} stars) retains \val{r2.cv.opt.t.e.mad}\,mag
+scatter against Bayestar19 and \val{r2.cv.opt.t.mu.dpct}\% in distance within this nearby sample, but degrades
+against independent \citet{Edenhofer2024} to \val{r2.cv.opt.t.e23.mad}\,mag and sharpens the distance--reddening
+error anti-correlation to $r=\val{r2.cv.opt.t.r.b19}$ against Bayestar19 and $r=\val{r2.cv.opt.t.r.e23}$ against
+\citet{Edenhofer2024} (theoretical correlation \val{r2.cv.opt.t.r.th} with $\tau$, \val{r2.cv.opt.b.r.th} without).
+Forward-modeling \val{r2.fd.n} held-out stars placed at a far-disk distance of \val{r2.fd.d}\,kpc under heavy
+extinction ($E(B-V)\in[\val{c.r2.fd.elo},\val{c.r2.fd.ehi}]$\,mag) and realistic LSST/NIR noise shows that under
+fixed $R_V=\val{c.RV}$, optical-only $grizy$ recovers $E(B-V)$ to \val{r2.fd.of.e.mad}\,mag and distance to
+\val{r2.fd.of.mu.dpct}\% ($r=\val{r2.fd.of.r}$); introducing realistic sightline-to-sightline extinction-law
+variation ($\sigma(R_V)=\val{c.r2.rv.sd}$) degrades optical-only reddening scatter to \val{r2.fd.ov.e.mad}\,mag
+(68\%/95\% coverage falling from \val{r2.fd.of.e.c68}\%/\val{r2.fd.of.e.c95}\% to % num-ok: confidence levels
+\val{r2.fd.ov.e.c68}\%/\val{r2.fd.ov.e.c95}\%) and distance scatter to \val{r2.fd.ov.mu.dpct}\%, and degrades
+fixed-$R_V$ optical+NIR reddening scatter to \val{r2.fd.nv.e.mad}\,mag (coverage
+\val{r2.fd.nv.e.c68}\%/\val{r2.fd.nv.e.c95}\%, while distance scatter stays \val{r2.fd.nv.mu.dpct}\%). Crowding,
+blending, faint-end $g$-band dropout, and mode misclassification in dense disk fields will add further challenges.
+Realizing far-disk 3D dust tomography with Rubin/LSST will therefore require modeling $R_V$ variations and
+crowding directly, and will benefit strongly from pairing LSST optical photometry with deep NIR surveys.
 
 \section{Discussion} \label{sec:discussion}
 
@@ -914,54 +1125,105 @@ metallicity, and instability-strip geometry set the P--L slope and intrinsic dis
 
 Because fundamental-mode \dsct{} stars ($M_r=\val{pl.dr4bias.r.M0}$\,mag at $P_0=\val{c.P0}$\,h) are
 intrinsically fainter than classical Cepheids and RR Lyrae stars, Rubin/LSST will observe them without
-saturation across a dynamic range spanning the nearby Galactic disk out to distant halo substructures. At a
-fiducial Galactic halo tidal-stream distance of \val{c.stream.d}\,kpc ($\mu=\val{d.stream.mu}$\,mag), a
-low-extinction fundamental-mode pulsator has $r\approx\val{d.stream.r}$\,mag---safely fainter than the LSST
-single-visit saturation limit ($r\sim\val{lit.lsst.sat.r}$\,mag) yet \val{d.stream.rmargin}\,mag brighter than
-the typical single-visit $5\sigma$ depth ($r\approx\val{lit.lsst.depth.r}$\,mag; \citealt{Ivezic2019}). By % num-ok: 5-sigma detection threshold
-contrast, classical Cepheids and nearby RR Lyrae stars saturate at kiloparsec disk distances, cutting out the
-volume where \gaia{} parallaxes are most precise; \dsct{} pulsators therefore provide a continuous, unsaturated
-standard-candle bridge from \gaia's astrometric neighborhood into the outer halo and nearby Local Group
-satellites.
+saturation well into the outer Galactic disk and halo---but \emph{not} through \gaia's immediate kiloparsec
+neighborhood in standard 30\,s visits. At $P_0$ and zero extinction, a \dsct{} star has % num-ok: standard LSST single-visit exposure time
+$r=\val{r2.lsst.r1kpc}$\,mag at 1\,kpc and saturates standard LSST single visits % num-ok: fiducial 1 kpc reference distance
+($r_{\rm sat}\approx\val{lit.lsst.sat.r}$\,mag; \citealt{Ivezic2019}) inside
+$d_{\rm sat}=\val{r2.lsst.dsat.p0}$\,kpc. Across our fit sample's period distribution
+(\val{per.min}--\val{per.max}\,h; 5th--95th percentiles \val{r2.lsst.per.p05}--\val{r2.lsst.per.p95}\,h) at zero % num-ok: percentile labels
+extinction, $d_{\rm sat}$ spans \val{r2.lsst.dsat.pmin}--\val{r2.lsst.dsat.pmax}\,kpc
+(\val{r2.lsst.dsat.p05}--\val{r2.lsst.dsat.p95}\,kpc for the central 90\%). Interstellar extinction lowers % num-ok: central percentage
+$d_{\rm sat}$ at $P_0$ to \val{r2.lsst.dsat.emed}\,kpc at our sample's median reddening ($E(B-V)=\val{ebv.med}$\,mag),
+\val{r2.lsst.dsat.ep95}\,kpc at the 95th percentile (\val{r2.lsst.ebv.p95}\,mag), and \val{r2.lsst.dsat.e1}\,kpc % num-ok: percentile label
+at $E(B-V)=1.0$\,mag. Indeed, \val{r2.lsst.nsat} of the \val{r2.lsst.nr} fit stars with PS1 $r$ photometry % num-ok: reference extinction value 1.0 mag
+(\val{r2.lsst.pctsat}\%, median $r=\val{r2.lsst.rmed}$\,mag; star-by-star $d_{\rm sat}$ median
+\val{r2.lsst.dsat.stmed}\,kpc, 5th--95th percentiles \val{r2.lsst.dsat.stp05}--\val{r2.lsst.dsat.stp95}\,kpc) % num-ok: percentile labels
+are brighter than $r=\val{lit.lsst.sat.r}$\,mag. Direct LSST observations of nearby \gaia{} calibrators would
+therefore require dedicated short-exposure modes. Crucially, however, calibrating the LSST P--L zero point does
+\emph{not} require unsaturated LSST photometry of nearby \gaia{} stars: trigonometric zero points are anchored in
+unsaturated wide-field surveys in closely matched passbands (such as PS1 $grizy$, \gaia{}, and 2MASS, as
+calibrated here) and transferred into native LSST $ugrizy$ filters via standard photometric color transformations
+calibrated on fainter overlapping stars ($r>\val{lit.lsst.sat.r}$\,mag). Beyond $d_{\rm sat}$, standard LSST
+visits observe \dsct{} stars unsaturated out past a fiducial \val{c.stream.d}\,kpc Galactic halo tidal stream
+($\mu=\val{d.stream.mu}$\,mag), where a low-extinction pivot-period pulsator has $r\approx\val{d.stream.r}$\,mag---still
+\val{d.stream.rmargin}\,mag brighter than the typical single-visit $5\sigma$ depth ($r\approx\val{lit.lsst.depth.r}$\,mag; \citealt{Ivezic2019}). % num-ok: 5-sigma detection threshold
 
-For a well-observed star at \val{c.stream.d}\,kpc, the fractional distance uncertainty inherited from our
-red-optical ($r$--$y$) P--L scatter is \val{d.stream.df.fl.min}--\val{d.stream.df.fl.max}\%
-(\val{d.stream.dkpc.fl.min}--\val{d.stream.dkpc.fl.max}\,kpc) under the \val{c.floor}\,\muas-floor fit, or
-\val{d.stream.df.f0.min}--\val{d.stream.df.f0.max}\%
-(\val{d.stream.dkpc.f0.min}--\val{d.stream.dkpc.f0.max}\,kpc) under the unfloored DR4 scatters---consistent
-with our empirical \val{dust.pl.dpct}\% parallax-free multiband distance scatter (Section~\ref{sec:dust}). As
-shown in Section~\ref{sec:excess}, star-level common-mode dispersion across the instability strip prevents naive
-$N_{\rm band}^{-1/2}$ averaging across filters for a single star. By contrast, our P--L zero-point calibration
-itself contributes only \val{d.stream.zpstat.min}--\val{d.stream.zpstat.max}\% statistically and
-\val{d.stream.zpsys.min}--\val{d.stream.zpsys.max}\% systematically from optical parallax-floor sensitivity
-(with DR4--DR3 internal consistency bounded at $\pm\val{d.rev.margin.all}$\,mag, modulo any calibration bias
-shared by both releases). Consequently, averaging over an ensemble of \dsct{} stars within a stream or dwarf
-galaxy drives statistical distance errors toward the percent level, provided the metallicity term (mean
-$\beta\approx\val{d.beta.lamost.opt}$\,mag\,dex$^{-1}$ in $r$--$y$, or $\sim\val{d.stream.feh.pct}\%$ in
-distance per dex) is calibrated and applied for metal-poor halo populations.
+To forecast single-star distance precision without relying on model-dependent per-band scatters $s_j$
+(Section~\ref{sec:excess}), we evaluate red-optical ($r$--$y$) distance recovery on our \val{c.r2.nfolds}-fold
+spatially held-out calibration stars (\val{r2.halo.tf15.n} stars, using map extinction to mirror low-extinction
+halo sightlines). Combining $r$--$y$ under the baseline independent-band model predicts an over-optimistic
+median uncertainty of \val{r2.halo.base.pred}\% and severely under-covers held-out distances
+(\val{r2.halo.base.c68}\%/\val{r2.halo.base.c95}\% for 68\%/95\% total-error intervals). By contrast, our % num-ok: confidence levels
+\emph{common-mode predictive model} (training-fold mean $\tau=\val{r2.halo.tau.f0}$\,mag at $f=0$, % num-ok: zero floor value
+$\tau=\val{r2.halo.tau.f15}$\,mag with a \val{c.floor}\,\muas{} floor) gives held-out red-optical distances with
+a small bias of \val{r2.halo.tf15.bias}\%, a parallax-error-deconvolved robust scatter of
+\val{r2.halo.tf15.dmad}\% (\val{r2.halo.tf15.sn.dmad}\% on $\varpi/\sigma>\val{c.r2.poe.hi}$), a deconvolved RMS
+of \val{r2.halo.tf15.drms}\% (reflecting heavy non-Gaussian tails), and a median Gaussian predictive width of
+\val{r2.halo.tf15.pred}\% (\val{r2.halo.tf0.pred}\% at $f=0$), achieving well-calibrated tail coverage of % num-ok: zero floor value
+\val{r2.halo.tf15.c68}\%/\val{r2.halo.tf15.c95}\% (\val{r2.halo.tf15.sn.c68}\%/\val{r2.halo.tf15.sn.c95}\% on
+$\varpi/\sigma>\val{c.r2.poe.hi}$). For reference, converting the fitted red-optical per-band scatters $s_j$
+directly gives \val{d.stream.df.fl.min}--\val{d.stream.df.fl.max}\%
+(\val{d.stream.dkpc.fl.min}--\val{d.stream.dkpc.fl.max}\,kpc at \val{c.stream.d}\,kpc) under the
+\val{c.floor}\,\muas-floor fit, or \val{d.stream.df.f0.min}--\val{d.stream.df.f0.max}\%
+(\val{d.stream.dkpc.f0.min}--\val{d.stream.dkpc.f0.max}\,kpc) unfloored; given Section~\ref{sec:excess}, we treat
+those per-band conversions strictly as conditional sensitivity calculations rather than predictive uncertainties.
+
+Extending this predictive model to a \val{c.stream.d}\,kpc halo stream requires separating statistical averaging
+from shared systematic uncertainties and testing performance at low metallicity. On our held-out calibration
+stars, adding 50\,kpc LSST single-visit red-optical photometric noise (\val{r2.s50.phot}\,mag combined across % num-ok: fiducial stream distance matching c.stream.d
+$r$--$y$) is negligible compared to $\tau$; averaging over ensembles of $N=10$, $25$, and $50$ stars drives % num-ok: fiducial ensemble sizes matching exp5_review2
+\emph{statistical} ensemble uncertainties down as $N^{-1/2}$ to \val{r2.s50.N10.rms}\%, \val{r2.s50.N25.rms}\%,
+and \val{r2.s50.N50.rms}\% RMS (\val{r2.s50.N10.med}\%, \val{r2.s50.N25.med}\%, and \val{r2.s50.N50.med}\% for
+ensemble medians, with \val{r2.s50.N50.c95}\% empirical 95\% coverage under the common-mode predictive model). % num-ok: confidence level
+Shared calibration uncertainties, however, do \emph{not} average down with $N$: (i) our red-optical P--L zero
+points carry \val{d.stream.zpstat.min}--\val{d.stream.zpstat.max}\% statistical error and
+\val{d.stream.zpsys.min}--\val{d.stream.zpsys.max}\% optical parallax-floor sensitivity (plus any shared \gaia{}
+zero-point bias); (ii) transferring PS1 zero points into native LSST passbands adds a filter-transformation
+uncertainty of $\sim\val{r2.s50.sys.filt}\%$ per \val{c.r2.filt.mag}\,mag transfer error; and (iii) most
+critically for metal-poor halo populations, our LAMOST ($\beta_{r-y}=\val{r2.s50.sys.blam}$\,mag\,dex$^{-1}$)
+and full-sample XP ($\val{r2.s50.sys.bxp}$\,mag\,dex$^{-1}$) optical metallicity slopes differ by
+\val{r2.s50.sys.bdiff}\,mag\,dex$^{-1}$, or \val{r2.s50.sys.bpct}\% in distance per dex. Held-out tests on the
+metal-poor tail of our disk sample reinforce this caution: for LAMOST stars with $\feh<\val{c.r2.zcut1}$\,dex
+(\val{r2.lz.lm3.n} stars, median \val{r2.lz.lm3.zmed}\,dex), omitting metallicity produces a
+\val{r2.lz.lm3.noz.bias}\% bias (scatter \val{r2.lz.lm3.noz.mad}\%), reduced to \val{r2.lz.lm3.lam.bias}\%
+(scatter \val{r2.lz.lm3.lam.mad}\%) with LAMOST P--L--Z, whereas on the sparser $\feh<\val{c.r2.zcut2}$\,dex
+tail (\val{r2.lz.lm5.n} stars, median \val{r2.lz.lm5.zmed}\,dex), the \val{r2.lz.lm5.noz.bias}\% no-metallicity
+bias drops only partially to \val{r2.lz.lm5.lam.bias}\% (LAMOST) or \val{r2.lz.lm5.xp.bias}\% (XP); on XP stars
+with $\mh<\val{c.r2.zcut1}$ (\val{r2.lz.xm3.n} stars) and $<\val{c.r2.zcut2}$\,dex (\val{r2.lz.xm5.n} stars), the
+no-metallicity bias (\val{r2.lz.xm3.noz.bias}\%, \val{r2.lz.xm5.noz.bias}\%) drops to \val{r2.lz.xm3.xp.bias}\%
+and \val{r2.lz.xm5.xp.bias}\% under XP P--L--Z (\val{r2.lz.xm5.lam.bias}\% under LAMOST P--L--Z). Finally, we
+have not simulated LSST observing cadence, period aliasing, or fundamental-versus-overtone mode misclassification,
+nor tested transfer to genuine metal-poor halo SX~Phoenicis stars. These \val{c.stream.d}\,kpc ensemble precisions
+are therefore \emph{conditional forecasts}, contingent on reliable mode classification, population transfer, and
+direct halo metallicity calibration to control the $\sim\val{r2.s50.sys.bpct}\%$\,dex$^{-1}$ metallicity-slope
+systematic.
 
 \subsection{Caveats and Limitations} \label{sec:disc_limits}
 
 Several limitations should be kept in mind when applying the relations in Table~\ref{tab:pl}. First, G25
 Table~A.1 archives \val{n.stars} of their \val{lit.guo.n} stars, and we evaluate the \citet{Cardelli1989}
-extinction law at single effective wavelengths rather than via bandpass-integrated vectors, so our baseline
-reproduction is close rather than exact. In addition, the Table~A.1
-color excesses are in the native units of the \citet{Green2019} map (normalized via $E(g_{\rm P1}-r_{\rm P1})$
-to match the SFD scale; the accompanying Bayestar19 usage documentation converts to $E(B-V)$ via a factor of
-\val{c.dust.b19}); we follow G25 in using them as $E(B-V)$. The
-\citet{Edenhofer2024} map supports that normalization (Section~\ref{sec:dust}), but the choice is a
-systematic on the extinction scale of order ten percent that we have not propagated, and it matters least
-in the infrared ($R_{K_s}=\val{R.Ks}$). Second,
+extinction law at single effective wavelengths rather than via bandpass-integrated vectors, extrapolating the IR
+power law to $W1$--$W3$ (Section~\ref{sec:model} quantifies shifts of \val{d.r2.wc19.W1.dM0} to
+\val{d.r2.wc19.W3.dM0}\,mag under \citealt{WangChen2019} mid-IR ratios). In addition, Table~A.1 color excesses
+are in the native units of the \citet{Green2019} map; Section~\ref{sec:dust} quantifies the resulting scale
+sensitivity both under the \val{c.dust.b19} Bayestar19-to-$E(B-V)$ conversion (up to \val{r2.b19.h.dM0.max}\,mag
+in $g$, \val{r2.b19.h.Ks.dM0}\,mag in \Ks) and under \citet[Table~1]{Green2019}'s own native extinction vector
+(up to \val{r2.b19.g19.max}\,mag), which matters least in the infrared ($R_{K_s}=\val{R.Ks}$). Second,
 the sample was originally selected on DR3 parallax quality. While the \val{dr4.nnoplx} stars that dropped out of
 the single-star DR4 catalog are astrometric binaries---meaning their removal should reduce binary-induced
 brightening bias---we have not explicitly modeled the selection function across releases. Third, our
 fundamental-mode classifications are inherited directly from G25 without independent re-verification. Fourth,
-our metallicity calibration is limited by sample size for LAMOST (\val{n.fit.lamost} stars) and by abundance
-errors that the fit does not propagate; the XP and LAMOST abundances differ in a way that correlates with
-color and reddening (Section~\ref{sec:feh}). Finally, until the
-\val{pull.ds.clean.all.exc}--\val{pull.ds.all.all.exc}\,\muas{} DR4--DR3 scatter excess is apportioned between
-releases and error correlations, the DR4 slopes and scatters in Table~\ref{tab:pl} carry the caveats of
-Section~\ref{sec:excess}.
+our baseline Table~\ref{tab:plz} metallicity calibration is limited by sample size for LAMOST
+(\val{n.fit.lamost} stars) and by color- and reddening-dependent differences between XP and LAMOST
+(Section~\ref{sec:feh}), though Section~\ref{sec:feh} verifies that the negative infrared slope persists under
+common-mode dispersion, errors-in-variables propagation, and spatial blocking. Fifth, the release-agreement
+margins of Section~\ref{sec:robust} are conditional on fixed $\delta\varpi=0$, the specified error model, and % num-ok: fixed-zero residual offset condition
+the modest anti-conservatism of unequal-cluster spatial bootstraps under strong pixel-scale correlations.
+Finally, until the \val{pull.ds.clean.all.exc}--\val{pull.ds.all.all.exc}\,\muas{} DR4--DR3 scatter excess is
+apportioned between releases and error correlations, the DR4 slopes and scatters in Table~\ref{tab:pl} carry the
+caveats of Section~\ref{sec:excess}, and our far-disk dust and \val{c.stream.d}\,kpc halo-stream forecasts remain
+conditional on cadence, mode classification, extinction-law variations, and population transfer
+(Sections~\ref{sec:dust} and \ref{sec:disc_lsst}).
 
 \section{Conclusions and Future Work} \label{sec:conclusions}
 
@@ -972,16 +1234,23 @@ formal parallax errors by a factor of \val{err.ratio}, raising the median parall
 \val{poe3.med} to \val{poe4.med}), our main conclusions are fivefold:
 
 \begin{enumerate}
-\item \emph{DR4 parallax-bias validation and zero-point consistency.} Applying DR4's per-source \bias{}
+\item \emph{DR4 parallax-bias validation and conditional zero-point consistency.} Applying DR4's per-source \bias{}
 correction (median \val{bias.med}\,\muas) inside a direct parallax-space likelihood is mandatory: omitting it
-shifts $M_{0,K_s}$ brightward by \val{d.raw.dr4}\,mag. Once each release's correction is subtracted, DR4 and
-DR3 P--L zero points are internally consistent within $\pm\val{d.rev.margin.ir}$\,mag in $J$--$W2$ and
-$\pm\val{d.rev.margin.all}$\,mag across all \val{n.bands} baseline bands (paired block-bootstrap 90\% bounds; % num-ok: confidence level
-PyMC point differences are \val{d.M0.Ks}\,mag in \Ks{} and $\le\val{d.M0.absmax}$\,mag overall, while agreement
-at 0.01\,mag is not established). Fitted freely, a global DR4 residual offset is constrained to % num-ok: the reviewer's 0.01 mag margin
-$\delta\varpi=\val{pl.dr4biasdplx.dplx}\pm\val{pl.dr4biasdplx.dplxsd}$\,\muas{} ($<\val{d.dplx.up2}$\,\muas{}
-at $2\sigma$). This demonstrates internal consistency between DR3 $Z_5$ and DR4 \bias{} for bright A--F stars, % num-ok: 2-sigma multiplier in d.dplx.up2
-not absolute accuracy, which requires external distance anchors to rule out a shared bias.
+shifts $M_{0,K_s}$ brightward by \val{d.raw.dr4}\,mag. Once each release's correction is subtracted and residual
+offsets are fixed at $\delta\varpi=0$, DR4 and DR3 P--L zero points agree under the nominal error model within % num-ok: fixed-zero residual offset condition
+$\pm\val{r2.em.nom.mir}$\,mag in $J$--$W2$ and $\pm\val{r2.em.nom.mall}$\,mag across all \val{n.bands} baseline
+bands (exact parallax-space ML paired block-bootstrap 90\% bounds, validated directly against a \val{r2.Bpymc}-draw % num-ok: confidence level
+PyMC block bootstrap giving $\pm\val{r2.pymc.margin.ir}$ and $\pm\val{r2.pymc.margin.all}$\,mag; PyMC point
+differences are \val{d.M0.Ks}\,mag in \Ks{} and $\le\val{d.M0.absmax}$\,mag overall). These margins depend on the
+error model---widening to $\pm\val{r2.em.f15.mir}$ and $\pm\val{r2.em.f15.mall}$\,mag with a \val{c.floor}\,\muas{}
+floor and tightening uniformly to $\pm\val{r2.em.tau.mall}$\,mag under a common-mode $\tau$ model---and on
+fixing $\delta\varpi=0$. Free-$\delta\varpi$ offset-recovery simulations show that the apparent % num-ok: fixed-zero residual offset condition
+$\val{pl.dr3z5dplx.dplx}$\,\muas{} DR3 offset in Table~\ref{tab:zp} is a misspecification artifact of omitting
+$\tau$ and using a flat $\mu_i$ prior; once both $\tau$ and a population distance prior are included, both
+DR3 ($\val{r2.dp.pop.dr3}\pm\val{r2.dp.pop.dr3sd}$\,\muas) and DR4
+($\val{r2.dp.pop.dr4}\pm\val{r2.dp.pop.dr4sd}$\,\muas) are consistent with zero residual offset. This establishes
+conditional internal consistency between DR3 $Z_5$ and DR4 \bias{}, not absolute accuracy, which requires
+external distance anchors.
 
 \item \emph{Gaia-band and Wesenheit calibrations.} We provide DR4-calibrated P--L relations in $G$, \GBP,
 \GRP, and \WG{} (Table~\ref{tab:pl}), with a \WG{} slope ($\val{gb.wg.WG.alpha}\pm\val{gb.wg.WG.alphasd}$)
@@ -989,13 +1258,18 @@ closely matching \Ks. Because \WG{} is not strictly extinction-free under all re
 carry a $\sim\val{rev.wg.dm0.cv18}$\,mag extinction-law systematic (found with \citealt{Casagrande2018}
 coefficients) and match the $R_{\WG}$ convention of the calibration.
 
-\item \emph{Infrared metallicity dependence.} Metal-rich \dsct{} stars are brighter at fixed period, with
-$\beta_{K_s}=\val{feh.same.lamost.Ks.beta}\pm\val{feh.same.lamost.Ks.betasd}$\,mag\,dex$^{-1}$ from LAMOST
-\feh{} (\val{n.fit.lamost} stars, conditional on treating abundances as exact). \gaia{} DR4 XP \mh{} gives the
-same sign across all \val{n.fit.xp} stars, though color- and reddening-dependent differences from LAMOST prevent
-treating it as an independent confirmation, whereas RVS metallicities are unusable for these warm A--F
-pulsators. Accounting for metallicity shifts the \Ks{} period slope by \val{d.feh.alpha.Ks} owing to the
-sample's period--metallicity correlation.
+\item \emph{Infrared metallicity dependence.} Metal-rich \dsct{} stars are brighter at fixed period: LAMOST
+\feh{} (\val{n.fit.lamost} stars) gives
+$\beta_{K_s}=\val{feh.same.lamost.Ks.beta}\pm\val{feh.same.lamost.Ks.betasd}$\,mag\,dex$^{-1}$ under the
+baseline independent-band model, remaining $\val{r2.feh.ltau.Ks}\pm\val{r2.feh.ltau.Kssd}$\,mag\,dex$^{-1}$
+(\val{d.r2.feh.ltau.nsig}$\sigma$) with common-mode dispersion $\tau$,
+$\val{r2.feh.leivtau.Ks}\pm\val{r2.feh.leivtau.Kssd}$\,mag\,dex$^{-1}$ propagating LAMOST abundance errors in a
+conditional EIV model, and having a HEALPix-block standard error of \val{r2.fehb.lam.tau.sd}\,mag\,dex$^{-1}$.
+\gaia{} DR4 XP \mh{} gives the same sign across all \val{n.fit.xp} stars
+($\beta_{K_s}=\val{r2.feh.xatau.Ks}\pm\val{r2.feh.xatau.Kssd}$\,mag\,dex$^{-1}$ with $\tau$), though color- and
+reddening-dependent differences from LAMOST prevent treating it as an independent confirmation, whereas RVS
+metallicities are unusable for warm A--F pulsators. Accounting for metallicity shifts the \Ks{} period slope by
+\val{d.feh.alpha.Ks} owing to the sample's period--metallicity correlation.
 
 \item \emph{Cross-release parallax scatter and P--L width.} Corrected DR4$-$DR3 parallaxes show an excess
 scatter of \val{pull.ds.clean.all.exc}--\val{pull.ds.all.all.exc}\,\muas{} under a nested-data covariance
@@ -1007,17 +1281,23 @@ $\lesssim\val{d.M0.round}$\,mag but sharply reduces $s_j$, and adding a star-lev
 independent-band $s_j$ values therefore should not be read as the intrinsic P--L width, and in this likelihood
 $\tau$ remains degenerate with fractional parallax errors.
 
-\item \emph{Precision distances and 3D dust mapping in the Rubin/LSST era.} Re-evaluating Bayestar19 at DR4
-distances changes reddenings by $>\val{c.dust.thresh}$\,mag for only \val{dust.dr43.pct}\% of stars and agrees
-with \citet{Edenhofer2024} (median ratio \val{dust.e23.ratio}), whereas 2D full-column maps overestimate
-extinction for these in-disk stars by a factor of \val{dust.sfd.ratio}. Inverting the multiband P--L relations
-star by star recovers $E(B-V)$ to \val{dust.pl.s}\,mag and distances to \val{dust.pl.dpct}\% without parallaxes
-or dust maps and with no degradation across distance, establishing embedded \dsct{} stars as high-density 3D
-dust tracers beyond the parallax-limited volume (Section~\ref{sec:dust}). In deep optical surveys, fundamental-mode
-pulsators in a fiducial \val{c.stream.d}\,kpc halo tidal stream ($r\approx\val{d.stream.r}$\,mag) remain
-unsaturated yet bright in Rubin/LSST, delivering \val{d.stream.df.fl.min}--\val{d.stream.df.f0.max}\%
-single-star distance errors across our scatter models and enabling ensemble stream distances approaching the
-percent level once metallicity is accounted for (Section~\ref{sec:disc_lsst}).
+\item \emph{Held-out dust/distance validation and Rubin/LSST forecasts.} Re-evaluating Bayestar19 at DR4
+distances changes reddenings by $>\val{c.dust.thresh}$\,mag for only \val{dust.dr43.pct}\% of stars, whereas
+2D full-column maps overestimate extinction by \val{dust.sfd.ratio} and reddening-scale conventions shift optical
+zero points by up to \val{r2.b19.h.dM0.max}\,mag (\val{r2.b19.g19.max}\,mag with \citealt{Green2019}'s native
+extinction vector). In \val{c.r2.nfolds}-fold spatially held-out cross-validation, multiband inversion shows
+\val{r2.cv.11.t.e.mad}\,mag comparison scatter against Bayestar19 (\val{r2.cv.11.t.e.dec}\,mag deconvolved;
+\val{r2.cv.11.t.e23.mad}\,mag against \citealt{Edenhofer2024}) and \val{r2.cv.11.t.mu.dpct}\% deconvolved
+distance scatter with well-calibrated coverage under common-mode GLS, while far-disk 3D dust mapping with
+optical-only LSST photometry remains a prospect sensitive to $R_V$ variations and crowding (Section~\ref{sec:dust}).
+Because standard LSST visits saturate \dsct{} stars inside $d_{\rm sat}=\val{r2.lsst.dsat.p0}$\,kpc (at $P_0$,
+zero extinction), nearby zero points must be calibrated via unsaturated wide-field surveys in closely matched
+bands and transferred to LSST filters; beyond $d_{\rm sat}$, our common-mode predictive model yields
+\val{r2.halo.tf15.dmad}\% deconvolved single-star red-optical scatter (\val{r2.halo.tf15.pred}\% Gaussian width,
+\val{r2.halo.tf15.c95}\% 95\% coverage) and conditional statistical uncertainties of % num-ok: confidence level
+\val{r2.s50.N10.rms}--\val{r2.s50.N50.rms}\% for 10--50 stars in a \val{c.stream.d}\,kpc halo stream, alongside a % num-ok: fiducial ensemble sizes matching exp5_review2
+shared systematic floor dominated by the $\sim\val{r2.s50.sys.bpct}\%$\,dex$^{-1}$ optical metallicity-slope
+uncertainty (Section~\ref{sec:disc_lsst}).
 \end{enumerate}
 
 \subsection{Next Steps} \label{sec:nextsteps}
@@ -1032,10 +1312,11 @@ globular clusters, detached eclipsing binaries, and quasars) together with the f
 \citet{Lindegren2026}.
 
 \item \emph{Upgraded hierarchical modeling.} Extend the Bayesian framework to (i) pair a star-level common-mode
-term with color/temperature (P--L--C) terms or external distance anchors, breaking the degeneracy between
-instability-strip width and fractional parallax errors (Section~\ref{sec:excess}) and separating intrinsic color
-spread from sub-map dust structure (Section~\ref{sec:dust}); (ii) model abundance uncertainties via an
-errors-in-variables hierarchy; and (iii) replace single-wavelength extinction ratios with spectral-type- and
+term and population distance prior with color/temperature (P--L--C) terms or external distance anchors, breaking
+the degeneracy between instability-strip width and fractional parallax errors (Section~\ref{sec:excess}) and
+separating intrinsic color spread from sub-map dust structure (Section~\ref{sec:dust}); (ii) extend our
+conditional LAMOST errors-in-variables hierarchy to correlated abundance errors across spectroscopic and XP
+catalogs; and (iii) replace single-wavelength extinction ratios with spectral-type-, $R_V$-, and
 reddening-dependent bandpass-integrated extinction vectors.
 
 \item \emph{All-sky DR4 and TESS scaling.} Expand beyond the \val{n.stars}-star G25 subset to the full TMTS
@@ -1043,10 +1324,10 @@ reddening-dependent bandpass-integrated extinction vectors.
 DR4 multi-epoch photometry for homogeneous mode classification and direct tests of low-amplitude \dsct{} versus
 HADS slopes and metallicity sensitivities.
 
-\item \emph{Native Rubin/LSST and halo P--L--Z calibrations.} Translate these multiband relations into native
-Rubin/LSST $ugrizy$ passbands and extend the P--L--Z calibration to metal-poor halo populations (including SX
-Phoenicis stars), enabling uniform 3D Galactic dust tomography and percent-level ensemble distances across Milky
-Way tidal streams and Local Group satellites.
+\item \emph{Native Rubin/LSST, cadence, and halo P--L--Z calibrations.} Transfer these multiband zero points
+into native Rubin/LSST $ugrizy$ passbands, simulate full LSST cadence and mode-classification recovery, and
+calibrate the P--L--Z relation directly on metal-poor halo populations (including SX~Phoenicis stars) while
+modeling $R_V$ variations and crowding for far-disk dust tomography.
 \end{enumerate}
 
 \begin{acknowledgments}

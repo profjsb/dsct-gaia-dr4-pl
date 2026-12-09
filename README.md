@@ -4,7 +4,7 @@ Reproducible analysis code, committed outputs, *Gaia* query tables, LaTeX source
 
 ## Numerical Provenance
 
-Every data number in [`paper/ms.tex`](paper/ms.tex) and the generated LaTeX tables (`paper/tab_*.tex`) is rendered via `\val{key}`, defined in [`paper/macros.tex`](paper/macros.tex) by [`paper/build_macros.py`](paper/build_macros.py). [`paper/provenance.csv`](paper/provenance.csv) traces all 3,300 keys to their exact source:
+Every data number in [`paper/ms.tex`](paper/ms.tex) and the generated LaTeX tables (`paper/tab_*.tex`) is rendered via `\val{key}`, defined in [`paper/macros.tex`](paper/macros.tex) by [`paper/build_macros.py`](paper/build_macros.py). [`paper/provenance.csv`](paper/provenance.csv) traces all 3,934 keys to their exact source:
 
 | `kind` | Source | Traceability fields |
 |---|---|---|
